@@ -7,7 +7,7 @@ merge.breeds <<- FALSE # Do you merge both Indigenous (Bos indicus) and exotic (
 
 # Sub-samples
 n.species <<- 1 # number of species (i.e. sheep, goat, cattle)
-n.ndf <<- 2 # number of NDF levels  (i.e. low, high)
+n.phys.stat <<- 2
 n.sexes <<- 2 # number of sexes (i.e. male, female)
 n.breeds <<- 2 # number of breed types 
 
@@ -35,7 +35,7 @@ fold.by.exp <<- TRUE
 
 
 # GBR compute SEs
-compute.GBR.SEs <<- FALSE ; num.boostraps <<- 25  # Bootstraps must be sufficiently high, e.g. > 20
+compute.GBR.SEs <<- TRUE; num.boostraps <<- 2  # Bootstraps must be sufficiently high, e.g. > 20
 
 # GBR report SEs in coefficients table (excel file)
 report.GBR.stability <<- FALSE
@@ -67,7 +67,7 @@ include.redf <<- FALSE # Include re-defined variables such as NDF x NDF digestib
 n.folds <<- 3 # number of folds 
 min.e.units <<- round ( n.folds * 1.0 , 0 ) # By default, the minimum number of experimental units must be at least as great as number of folds
 n.mod.classes <<- 2 # number of model classes (e.g. GBR, mixed effects, ...)
-n.mod.form <<- 9 # Number of formulae per model class (note: this should be a multiple of 3, i.e. 3, 6, or 9)
+n.mod.form <<- 6 # Number of formulae per model class (note: this should be a multiple of 3, i.e. 3, 6, or 9)
 
 model.classes.all <<- seq( 1 , n.mod.classes )
 
@@ -192,5 +192,6 @@ length(outlier.range.maximum.bv)
 
 stabsel.q.value <<- 4 ; stabsel.cutoff.value <<- 0.9
 
+# Computed settings
 if (n.sexes == 1) {merge.sexes <- TRUE}
-
+n.tiers <<- n.mod.form / 3

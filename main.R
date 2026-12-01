@@ -11,6 +11,7 @@ formulae.defs() # Define formulae
 
 
 
+
 for ( r in 1 : (  nrow(d.reg.out.null)  )  ){
   
 if (r == 1) { d.reg.out <- d.reg.out.null ; start.time <- Sys.time()}
@@ -19,20 +20,19 @@ if (r == 1) { d.reg.out <- d.reg.out.null ; start.time <- Sys.time()}
 
 if (FALSE){
   
-r <- 289
+r <- 1
 
 }
 
-  #if ( r == 289 ){ break }
+#if ( r == 289 ){ break }
 
 {
 
 {
-  
   
 # Current sample identifiers
 species <-   d.reg.out[r, vn.species]   
-ndf  <-   d.reg.out[r, vn.ndf] 
+phys.stat <-   d.reg.out[r, vn.phys.stat] 
 sex <- d.reg.out[r,  vn.sex]  
 breed <- d.reg.out[r,  vn.breed]  
 
@@ -45,13 +45,16 @@ formula <- de.listify( d.reg.out[r,vn.formula])
 
 
 
-sub.sample.text <- print(paste( breed.labels[breed] , '/'  , ndf.levs[which(ndf == ndf.levs)] , 'NDF, ' , sex.labels[sex]    ))
+
+
+
+sub.sample.text <- print(paste( breed.labels[breed] , '/ phys status'  , phys.levs[which(phys.stat == phys.levs)] , ', ' , sex.labels[sex]    ))
 print( paste( 'Iteration' ,r , 'of', nrow(d.reg.out) , 'for model', mv , 'and sub-sample: ',sub.sample.text  ) )
 
 
 cond.ss <-  ( 
                d.reg.out$species == species
-              &  d.reg.out$ndf == ndf 
+              &  d.reg.out$phys.stat == phys.stat 
               
                 & d.reg.out$sex == sex
                 & d.reg.out$breed == breed
@@ -146,7 +149,7 @@ fold.k.condition <- (
 
 #' Ideally the sub-samples defined over folds are identical for the entire loop.
 #' This conditional therefore identifies the model version corresponding to one step in reverse,
-#' for the sample species-NDF-sex-breed combination, formula, class, and fold. 
+#' for the sample species-Phys stat-sex-breed combination, formula, class, and fold. 
 #' The definitions of samples from this previous iteration are then used again in the current iteration
 
 
@@ -259,9 +262,6 @@ test.data <- all.data[  all.data$ut.id %in%  test.ids, ]
 d.reg.out[r, vn.all.treatment.IDs ] <- listify(all.ids)
 
 
-
-
-
 } # Data sub-setting according to train/test 
 
   
@@ -322,6 +322,7 @@ d.reg.out[ mod.vers.form.condition  , vn.mod.object.ws] <- listify ( ws.model )
 
 # Variance inflation factor
 x.vars <- xtract.x.vars(  formula  )
+num.pred.vars <-  length(x.vars) - 1
 cols.2.include <- c( x.vars )
 
 pred.var.df <- all.data[  , which( colnames(all.data) %in%  x.vars      )      ]
@@ -343,42 +344,41 @@ if ( mc == model.class.GBR ){ ws.model.offset <- as.numeric(ws.model$offset)
 
 
   
-if (  mc == model.class.GBR ){ x.vars <- coef( ws.model  )  ; x.vars.se <- gb.boostrap.se(   all.data  ,  formula , d.reg.out[r, 'mod.vers'] , total.animal.sample )
+if (  mc == model.class.GBR ){ x.vars <- coef( ws.model  )  # ; x.vars.se <- gb.boostrap.se(   all.data  ,  formula , d.reg.out[r, 'mod.vers'] , total.animal.sample )
 }else { x.vars <- fixef(ws.model) ; x.vars.se <- sqrt(diag(vcov(ws.model))) }
 
 x.vars.re <- x.vars[ which( str_detect( names(x.vars) , 'ue.'))  ]
   
-  
-# --- Define coefficient values from model output
 
+# --- Define coefficient values from model output
 ordered.var.names.Int <- extract.ordered.vars( pred.var.Intercept , ws.model, mc )
 
-# Intercept
 ws.intercept.coef <- as.numeric(  x.vars[ ordered.var.names.Int[1] ]  ) 
-
-
-# Offset (GBR only)
-ws.offset.coef <- as.numeric(   ws.model.offset  )
-
-
 
 # Store coefficient results
 d.reg.out[ mod.vers.form.condition , vn.coef.ws.intercept ] <-  round( ws.intercept.coef , rd.decs.coefs)
 
 
-
 # Get bootstrap variable standard errors (GBR only)
-if (mc == model.class.GBR ){
+if (  mc == model.class.GBR  ){
   
-  d.reg.out <- gb.boostrap.se(  all.data  ,formula , d.reg.out[r, 'mod.vers'] , mod.vers.form.condition , total.animal.sample )
+  # Offset (GBR only)
+  ws.offset.coef <- as.numeric(   ws.model.offset  )
+  
+  d.reg.out <- gb.boostrap.se(  all.data  ,formula , d.reg.out[r, 'mod.vers'] , mod.vers.form.condition , total.animal.sample , num.pred.vars  )
   
   d.reg.out[ mod.vers.form.condition , vn.coef.ws.offset.plus.intercept ] <- round(  (1) * ws.offset.coef + ws.intercept.coef ,  rd.decs.coefs )
   d.reg.out[ mod.vers.form.condition , vn.coef.ws.offset] <-  round( ws.offset.coef , rd.decs.coefs )
   
 } else if (mc == model.class.ME ) { 
+  
   ws.intercept.coef.se <- as.numeric(  x.vars.se[ ordered.var.names.Int[1] ]  ) 
   d.reg.out[ mod.vers.form.condition , vn.coef.se.ws.intercept ] <-  round( ws.intercept.coef.se , rd.decs.SEs)
  
+  d.reg.out[ mod.vers.form.condition , vn.coef.sign.ws.intercept ] <- stat.significance( ws.intercept.coef , ws.intercept.coef.se , anim.samp  ,  num.pred.vars )
+
+  
+
 }
 
 
@@ -387,6 +387,7 @@ if (mc == model.class.GBR ){
 # Get variable coefficients
 d.reg.out <- extract.coefficients(  d.reg.out , 'whole' , ws.model , mc , mod.vers.form.condition , x.vars , x.vars.se  , VIF.dat , total.animal.sample )
 
+#View(d.reg.out)
 
 
 #d.reg.out$ws.coef.sign.bw_kg
@@ -421,8 +422,8 @@ d.reg.out[ mod.vers.form.condition , vn.ws.rms.residuals] <- listify( sqrt(ws.re
 
 
 # Non-weighted
-d.reg.out[mod.vers.form.condition, vn.ws.R2 ] <- de.listify( gen.eval.metrics( ws.model  , mc  , formula ,  all.data , all.data[,'feed_intake_g_d']  , all.ids , all.ids.exmt , ws.model.offset , 'whole' , r )[[1]] )   
-d.reg.out[mod.vers.form.condition, vn.ws.nRMSE ] <-  de.listify( gen.eval.metrics( ws.model  , mc,formula ,   all.data , test.data[,'feed_intake_g_d']  , all.ids , all.ids.exmt , ws.model.offset , 'whole' , r)[[2]] )  
+d.reg.out[mod.vers.form.condition, vn.ws.R2 ] <- de.listify( gen.eval.metrics( ws.model  , mc  , formula ,  all.data , all.data[, y.var.reg]  , all.ids , all.ids.exmt , ws.model.offset , 'whole' , r )[[1]] )   
+d.reg.out[mod.vers.form.condition, vn.ws.nRMSE ] <-  de.listify( gen.eval.metrics( ws.model  , mc,formula ,   all.data , test.data[,y.var.reg]  , all.ids , all.ids.exmt , ws.model.offset , 'whole' , r)[[2]] )  
 d.reg.out[mod.vers.form.condition, vn.ws.AIC ] <- round( AIC(  ws.model) , rd.decs.AIC )
 
 ccc <- CCC(  as.numeric(ws.predicted.base )  ,  as.numeric(all.data[,y.var.reg] )  , ci = "z-transform", conf.level = 0.95, na.rm = FALSE)
@@ -431,8 +432,8 @@ d.reg.out[mod.vers.form.condition, vn.ws.CCC ] <- round( ccc$rho.c$est  , rd.dec
 
 
 # Weighted
-d.reg.out[mod.vers.form.condition, vn.ws.w.R2  ] <-  de.listify( gen.eval.metrics( ws.model  ,  mc,formula ,  all.data , all.data[,'feed_intake_g_d']  , all.ids  , all.ids.exmt , ws.model.offset, 'whole' , r)[[3]] )   
-d.reg.out[mod.vers.form.condition, vn.ws.w.nRMSE  ] <- de.listify( gen.eval.metrics( ws.model  , mc, formula ,  all.data , all.data[,'feed_intake_g_d']  , all.ids , all.ids.exmt , ws.model.offset , 'whole' , r)[[4]] )  
+d.reg.out[mod.vers.form.condition, vn.ws.w.R2  ] <-  de.listify( gen.eval.metrics( ws.model  ,  mc,formula ,  all.data , all.data[,y.var.reg]  , all.ids  , all.ids.exmt , ws.model.offset, 'whole' , r)[[3]] )   
+d.reg.out[mod.vers.form.condition, vn.ws.w.nRMSE  ] <- de.listify( gen.eval.metrics( ws.model  , mc, formula ,  all.data , all.data[,y.var.reg]  , all.ids , all.ids.exmt , ws.model.offset , 'whole' , r)[[4]] )  
 d.reg.out[mod.vers.form.condition, vn.ws.w.AIC ] <- round( AIC(  ws.model) , rd.decs.AIC )
 d.reg.out[mod.vers.form.condition, vn.ws.w.CCC ] <- round(  ccc$rho.c$est  , rd.decs.CCC )
 
@@ -454,9 +455,12 @@ if ( mc == model.class.ME & !random.exp.int  ){ test.predicted <- predict( model
 if ( mc == model.class.ME & random.exp.int ){   test.predicted <- predict( model , newdata = test.data , re.form = NA ) }
 
 
+  #d.reg.out.t <- extract.coefficients(  d.reg.out , 'test' , ws.model , mc , mod.vers.form.condition , x.vars , x.vars.se  , VIF.dat , total.animal.sample )
+  
+  
 # Unweighted metrics
-d.reg.out[r, vn.test.r2 ] <- de.listify( gen.eval.metrics( model  , mc, formula ,  test.data , test.data[,'feed_intake_g_d']  , test.ids , test.ids.exmt , model.offset , 'test' , r )[[1]] )   
-d.reg.out[r, vn.test.nrmse ] <-  de.listify( gen.eval.metrics( model  , mc,formula ,   test.data , test.data[,'feed_intake_g_d']  , test.ids , test.ids.exmt , model.offset , 'test' , r)[[2]] )  
+d.reg.out[r, vn.test.r2 ] <- de.listify( gen.eval.metrics( model  , mc, formula ,  test.data , test.data[,y.var.reg]  , test.ids , test.ids.exmt , model.offset , 'test' , r )[[1]] )   
+d.reg.out[r, vn.test.nrmse ] <-  de.listify( gen.eval.metrics( model  , mc,formula ,   test.data , test.data[,y.var.reg]  , test.ids , test.ids.exmt , model.offset , 'test' , r)[[2]] )  
 d.reg.out[r, vn.test.aic  ] <- AIC(  model )
 
 ccc <- CCC(  as.numeric(test.predicted)  ,  as.numeric(test.data[,y.var.reg] )  , ci = "z-transform", conf.level = 0.95, na.rm = FALSE)
@@ -464,8 +468,8 @@ ccc <- CCC(  as.numeric(test.predicted)  ,  as.numeric(test.data[,y.var.reg] )  
 d.reg.out[r, vn.test.ccc ] <- ccc$rho.c$est  
 
 # Weighted metrics
-d.reg.out[r, vn.test.w.r2 ] <-  de.listify( gen.eval.metrics( model  ,  mc , formula ,  test.data , test.data[,'feed_intake_g_d']  , test.ids , test.ids.exmt , model.offset , 'test' , r)[[3]] )   
-d.reg.out[r,  vn.test.w.nrmse ] <- de.listify( gen.eval.metrics( model  , mc, formula ,  test.data , test.data[,'feed_intake_g_d']  , test.ids , test.ids.exmt , model.offset , 'test' , r)[[4]] )  
+d.reg.out[r, vn.test.w.r2 ] <-  de.listify( gen.eval.metrics( model  ,  mc , formula ,  test.data , test.data[,y.var.reg]  , test.ids , test.ids.exmt , model.offset , 'test' , r)[[3]] )   
+d.reg.out[r,  vn.test.w.nrmse ] <- de.listify( gen.eval.metrics( model  , mc, formula ,  test.data , test.data[,y.var.reg]  , test.ids , test.ids.exmt , model.offset , 'test' , r)[[4]] )  
 d.reg.out[r, vn.test.w.aic  ] <- AIC(  model )
 d.reg.out[r, vn.test.w.ccc ] <- ccc$rho.c$est  
 
@@ -515,8 +519,7 @@ if ( k == n.folds ) { # If current fold is last of all folds, calculate average 
   
   # Coefficients - means and standard deviations  of coefficients ~ Note: these metrics have little importance and the whole sample metrics are more important
 
-d.reg.out$w.R2.ucb.ur
-  
+
   if (FALSE){ 
   # Average feature importance coefficients
   d.reg.out[ r.cnd.ss.mf.mv , vn.mn.var.imp.int ] <- mean(na.omit(d.reg.out[ r.cnd.ss.mf.mv  , 'var.imp.int']))
@@ -576,7 +579,6 @@ condition.is.final.in.formula <- !(mf %in% mf.later.rows)
 
 
 # Model ranking 1 -- best performing among given formula (i.e. across hyperparameters) and given model class
-
 if  ( condition.is.final.in.formula & mc == n.mod.classes ){ # if current mv is last of its kind
 
   
@@ -589,7 +591,6 @@ if  ( condition.is.final.in.formula & mc == n.mod.classes ){ # if current mv is 
   
 
 }
-
 
 
 # Model ranking 2 -- rankings among formulae in current tier (all classes)
@@ -609,7 +610,6 @@ if ( k == n.folds & mf %% 3 == 0 & mc == n.mod.classes ) {
 }
 
 # Model ranking 3 -- best among all formulae and classes (for given sub sample)
-
 if ( k == n.folds &  mc == n.mod.classes  & mf ==  n.mod.form ){
   
 
@@ -633,7 +633,7 @@ if ( k == n.folds &  mc == n.mod.classes  & mf ==  n.mod.form ){
 } # Optimal model selection criteria
 
 
-if ( r == nrow(d.reg.out)){
+if ( r == nrow(d.reg.out) ){
   
 time.elapsed <-  (Sys.time() - start.time)/60
 print(paste('Evaluation completed in ' , round(time.elapsed ,1), ' minutes.'))
@@ -671,9 +671,13 @@ reg.d.out()
 } # k-fold Cross-validation
 
 
+reg.d.out()
 
 
+View( d.reg.out  )
 
+
+d.reg.out[ d.reg.out$breed == 1 & d.reg.out$sex == 2 & d.reg.out$phys.stat == 1  & d.reg.out$tier == 1 & d.reg.out$rank.among.tier  == 2     , 'mod.form']
 
 
 

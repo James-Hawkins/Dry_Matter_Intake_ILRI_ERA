@@ -2,9 +2,7 @@
 # source(str_c(  results.dir ,'table.coefs.R')  )
 
 
-# Table out
-
-print('Running table coefs out')
+print('GENERATING SUMMARY RESULTS TABLE')
 
 dat.out <-  data.frame(
   species = NA
@@ -17,27 +15,43 @@ if ( LR.only ){ species <- species.cattle } else {   species <- species.srs }
 
 
 for (s in species){
-  for (b in breeds ) {
-    for (sx in sexes  ){
-  for (n in ndf.levs ){
-    for (mf in 1:n.mod.form){
-      #  for (mc in c( model.class.ME , model.class.GBR)){
-      
-      # Test: s <-  species[1] ; n <- ndf.levs[1] ; mf <- 1  ; mc <- 1 ;  b <- breeds[1] ;  sx <- sexes[1]
-      
-        # Test: s <-  species[1] ; n <- ndf.levs[1] ; mf <- 1  ; m2 <- 1
+  
+for (b in breeds ) {
+  
+for (sx in sexes  ){
+  
+for (p in c(1,2) ){
+  
+for ( t in 1 : n.tiers){ 
+  
+for ( r in 1 : 3){  # Rankings among tier (1 to 3)
+
+      if (   FALSE   ){  
         
+ s <-  species[1] ; p <- 1 ; t <- 1; r <- 1 ; mc <- 2 ;  b <- breeds[1] ;  sx <- sexes[1]
+      
+ 
+      }
+  
+  
+  
       print(paste(r.count))
       
       print(paste('Species, breed, sex, ndf, formula are: ' ,s , b , sx, n , mf))
     
-      
-      # Test: r <- 2
+    
       dat.out[ r.count  , 'species'  ] <- s
       dat.out[ r.count  , 'breed'  ] <- b
       dat.out[ r.count  , 'sex'  ] <- sx
-      dat.out[ r.count   , 'ndf'  ] <- n
-      dat.out[ r.count  , 'mod.form'  ] <- mf
+      dat.out[ r.count   , 'phys.stat'  ] <- p
+      
+      
+      
+      
+      #dat.out[ r.count  , 'mod.form'  ] <- mf
+     
+      
+      
      
       
    {
@@ -47,11 +61,18 @@ for (s in species){
         ( 
           d.reg.out$species ==  s 
           &  d.reg.out$breed == b
-         &  d.reg.out$ndf ==  n  
+         &  d.reg.out$phys.stat ==  p
             &  d.reg.out$sex == sx
-           & d.reg.out$mod.form == mf
-             & d.reg.out$is.best.model.in.formula
-         #  & d.reg.out$fold == 1
+          # & d.reg.out$mod.form == mf
+          #  & d.reg.out$is.best.model.in.formula
+         
+         & d.reg.out$tier == t
+         & d.reg.out$rank.among.tier == r
+         & !is.na(d.reg.out$rank.among.tier )
+         
+         
+         
+             & d.reg.out$fold == 1
          #   & d.reg.out$mod.class == mc
         
         )
@@ -60,45 +81,98 @@ for (s in species){
       
       if (  nrow(  dat.row ) == 0 ) { next}
       
-      dat.row <-    dat.row[1,]
-      
-    
-      
-     
+     # dat.row <-    dat.row[1,]
       
       dat.out[ r.count  , 'mod.class'  ] <-  dat.row$mod.class
+      mc <- dat.row$mod.class
     
-      
       formula <- de.listify(   dat.row$form  )
       
-
+      cur.mod <- dat.row$mod.form
+      tier.rank <- dat.row$rank.among.tier
+      
+      dat.out[ r.count  ,'mod.id'] <- gen.gg.model.label(  b, p, sx ,    tier.rank , cur.mod , mc)
+      
+      
+      
+      
+      
+      
+      
       anim.samp <- dat.row$Total.animal.sample
       
       num.rhs.vars <- length(attr(terms( formula), "term.labels"))
       
       
-      
 
         # Coefficient values
-        intercept <- round( dat.row[,vn.coef.ws.intercept ] , 1)
-        offset <- round( dat.row[,vn.coef.ws.offset] , 1)
+        intercept <- round( dat.row[,vn.coef.ws.intercept ] , rd.decs.int)
+        offset <- round( dat.row[,vn.coef.ws.offset] , rd.decs.offs)
         
-        coef.BW <- round( dat.row[,vn.coef.ws.bw] , 1)
-        coef.ADG <- round( dat.row[,vn.coef.ws.ADG], 1)
-        coef.MY <- round( dat.row[,vn.coef.ws.MY], 1)
+        # extract coefs by variable category
+        coefs.BW <- round( dat.row[,  vns.coef.ws.BW[c(1:6)]   ] , rd.decs.coefs)
+        coefs.MBW <- round( dat.row[,  vns.coef.ws.MBW[c(1:6)]   ] , rd.decs.coefs)
+        coefs.ADG <- round( dat.row[,  vns.coef.ws.ADG[c(1:6)]   ] , rd.decs.coefs)
+        coefs.BW_fM <- round( dat.row[,  vns.coef.ws.BW_fM[c(1:6)]   ] , rd.decs.coefs)
+        coefs.MY <- round( dat.row[,  vns.coef.ws.MY[c(1:6)]   ] , rd.decs.coefs)
         
-        coef.NDF <- round( dat.row[,vn.coef.ws.NDF] , 1)
-        coef.ADF <- round( dat.row[,vn.coef.ws.ADF] , 1)
-        coef.ADL <- round( dat.row[,vn.coef.ws.ADL] , 1)
+        coefs.NDF <- round( dat.row[,  vns.coef.ws.NDF[c(1:6)]   ] ,rd.decs.coefs)
+        coefs.ADF <- round( dat.row[,  vns.coef.ws.ADF[c(1:6)]   ] , rd.decs.coefs)
+        coefs.CP <- round( dat.row[,  vns.coef.ws.CP[c(1:6)]   ] , rd.decs.coefs)
+        coefs.EE <- round( dat.row[,  vns.coef.ws.EE[c(1:6)]   ] , rd.decs.coefs)
+        coefs.Ash <- round( dat.row[,  vns.coef.ws.Ash[c(1:6)]   ] , rd.decs.coefs)
+        coefs.ADL <- round( dat.row[,  vns.coef.ws.ADL[c(1:6)]   ] , rd.decs.coefs)
         
-        coef.CP <- round( dat.row[,vn.coef.ws.CP], 1)
-        coef.EE <- round( dat.row[,vn.coef.ws.EE], 1)
-        coef.Ash <- round( dat.row[,vn.coef.ws.Ash], 1)
+
+        coefs.NDF.d <- round( dat.row[,  vns.coef.ws.NDF_Dig[c(1:6)]   ] , rd.decs.coefs)
+        coefs.OM.d <- round( dat.row[,  vns.coef.ws.OM_Digest[c(1:6)]   ] , rd.decs.coefs)
+        coefs.DM.d <- round( dat.row[,  vns.coef.ws.DM_Digest[c(1:6)]   ] , rd.decs.coefs)
         
-        coef.NDF.d <- round( dat.row[,vn.coef.ws.NDF_Dig], 1)
-        coef.OM.d <- round( dat.row[,vn.coef.ws.OM_Dig], 1)
-        coef.DM.d <- round( dat.row[,vn.coef.ws.DM_Dig], 1)
         
+        # extract standard errors by variable category
+        intercept.se <- round( dat.row[,vn.coef.se.ws.intercept] , rd.decs.int)
+        offset.se <- round( dat.row[,vn.coef.se.ws.offset ] , rd.decs.offs)
+
+        coefs.se.BW <- round( dat.row[,  vns.coef.se.ws.BW[c(1:6)]   ] , rd.decs.coefs)
+        coefs.se.MBW <- round( dat.row[,  vns.coef.se.ws.MBW[c(1:6)]   ] , rd.decs.coefs)
+        coefs.se.ADG <- round( dat.row[,  vns.coef.se.ws.ADG[c(1:6)]   ] , rd.decs.coefs)
+        coefs.se.BW_fM <- round( dat.row[,  vns.coef.se.ws.BW_fM[c(1:6)]   ] , rd.decs.coefs)
+        coefs.se.MY <- round( dat.row[,  vns.coef.se.ws.MY[c(1:6)]   ] , rd.decs.coefs)
+        
+        coefs.se.NDF <- round( dat.row[,  vns.coef.se.ws.NDF[c(1:6)]   ] , rd.decs.coefs)
+        coefs.se.ADF <- round( dat.row[,  vns.coef.se.ws.ADF[c(1:6)]   ] , rd.decs.coefs)
+        coefs.se.CP <- round( dat.row[,  vns.coef.se.ws.CP[c(1:6)]   ] , rd.decs.coefs)
+        coefs.se.EE <- round( dat.row[,  vns.coef.se.ws.EE[c(1:6)]   ] , rd.decs.coefs)
+        coefs.se.Ash <- round( dat.row[,  vns.coef.se.ws.Ash[c(1:6)]   ] , rd.decs.coefs)
+        coefs.se.ADL <- round( dat.row[,  vns.coef.se.ws.ADL[c(1:6)]   ] , rd.decs.coefs)
+        
+        
+        coefs.se.NDF.d <- round( dat.row[,  vns.coef.se.ws.NDF_Dig[c(1:6)]   ] , rd.decs.coefs)
+        coefs.se.OM.d <- round( dat.row[,  vns.coef.se.ws.OM_Dig[c(1:6)]   ] , rd.decs.coefs)
+        coefs.se.DM.d <- round( dat.row[,  vns.coef.se.ws.DM_Dig[c(1:6)]   ] , rd.decs.coefs)
+        
+        
+        # EXTRACT SIGNIFICANCE BY VARIABLE CATEGORY
+        intercept.sign <- dat.row[,vn.coef.sign.ws.intercept] 
+        offset.sign <-  dat.row[,vn.coef.sign.ws.offset ] 
+        
+        coefs.sign.BW <- dat.row[,  vns.coef.sign.ws.BW[c(1:6)]   ] 
+        coefs.sign.MBW <- dat.row[,  vns.coef.sign.ws.MBW[c(1:6)]   ] 
+        coefs.sign.ADG <-  dat.row[,  vns.coef.sign.ws.ADG[c(1:6)]   ] 
+         coefs.sign.BW_fM <-  dat.row[,  vns.coef.sign.ws.BW_frac_Mat[c(1:6)]   ] 
+        coefs.sign.MY <- dat.row[,  vns.coef.sign.ws.MY[c(1:6)]   ] 
+        
+        coefs.sign.NDF <- dat.row[,  vns.coef.sign.ws.NDF[c(1:6)]   ] 
+        coefs.sign.ADF <- dat.row[,  vns.coef.sign.ws.ADF[c(1:6)]   ] 
+        coefs.sign.CP <- dat.row[,  vns.coef.sign.ws.CP[c(1:6)]   ] 
+        coefs.sign.EE <-  dat.row[,  vns.coef.sign.ws.EE[c(1:6)]   ] 
+        coefs.sign.Ash <- dat.row[,  vns.coef.sign.ws.Ash[c(1:6)]   ] 
+        coefs.sign.ADL <-  dat.row[,  vns.coef.sign.ws.ADL[c(1:6)]   ] 
+        
+        
+        coefs.sign.NDF.d <-  dat.row[,  vns.coef.sign.ws.NDF_Dig[c(1:6)]   ] 
+        coefs.sign.OM.d <- dat.row[,  vns.coef.sign.ws.OM_Dig[c(1:6)]   ]
+        coefs.sign.DM.d <- dat.row[,  vns.coef.sign.ws.DM_Dig[c(1:6)]   ] 
         
         
         # Standard error of coefficients
@@ -166,113 +240,116 @@ for (s in species){
             
           }
           
+        
+    
+        num.transfs <- 6
+
+        forms.BW <- coefs.BW
+        forms.BW_fM <- coefs.BW_fM
+        forms.MBW <- coefs.MBW
+        
+        forms.ADG <- coefs.ADG
+        forms.MY <- coefs.MY
+        
+        forms.NDF <- coefs.NDF
+        forms.ADF <- coefs.ADF
+        forms.CP <- coefs.CP
+        forms.EE <- coefs.EE
+        forms.Ash <- coefs.Ash
+        forms.ADL <- coefs.ADL
+        
+        forms.NDF.d <- coefs.NDF.d
+        forms.OM.d <- coefs.OM.d
+        forms.DM.d <- coefs.DM.d
+        
+        cl.brck <- ') '  ; op.brck <- ' ('
+        
+        
+for (v in 1 : num.transfs ){  if (  is.na( coefs.BW[v] ) ) {   next } else {  forms.BW[v] <- str_c( coefs.BW[v] ,   op.brck , coefs.se.BW[v] , cl.brck ,   gen.var.alias(all.BW.vars[v] )  )    }   }
+for (v in 1 : num.transfs ){  if (  is.na( coefs.MBW[v] ) ) {   next } else {  forms.MBW[v] <- str_c( coefs.MBW[v] ,  op.brck , coefs.se.MBW[v] , cl.brck ,   gen.var.alias(all.MBW.vars[v] )  )    }   }
+for (v in 1 : num.transfs ){  if (  is.na( coefs.BW_fM[v] ) ) {   next } else {  forms.BW_fM[v] <- str_c( coefs.BW_fM[v] ,   op.brck , coefs.se.BW_fM[v] , cl.brck ,   gen.var.alias(all.BW_frac_Mat.vars[v] )  )    }   }
+
+for (v in 1 : num.transfs ){  if (  is.na( coefs.ADG[v] ) ) {   next } else {  forms.ADG[v] <- str_c( coefs.ADG[v] ,   op.brck , coefs.se.ADG[v] , cl.brck ,   gen.var.alias(all.ADG.vars[v] )  )    }   }
+for (v in 1 : num.transfs ){  if (  is.na( coefs.MY[v] ) ) {   next } else {  forms.MY[v] <- str_c( coefs.MY[v] ,  op.brck , coefs.se.MY[v] , cl.brck ,   gen.var.alias(all.MY.vars[v] )  )    }   }
+
+for (v in 1 : num.transfs ){  if (  is.na( coefs.NDF[v] ) ) {   next } else {  forms.NDF[v] <- str_c( coefs.NDF[v] ,   op.brck , coefs.se.NDF[v] , cl.brck ,   gen.var.alias(all.NDF.vars[v] )  )    }   }
+for (v in 1 : num.transfs ){  if (  is.na( coefs.ADF[v] ) ) {   next } else {  forms.ADF[v] <- str_c( coefs.ADF[v] ,   op.brck , coefs.se.ADF[v] , cl.brck ,   gen.var.alias(all.ADF.vars[v] )  )    }   }
+for (v in 1 : num.transfs ){  if (  is.na( coefs.CP[v] ) ) {   next } else {  forms.CP[v] <- str_c( coefs.CP[v] ,   op.brck , coefs.se.CP[v] , cl.brck ,   gen.var.alias(all.CP.vars[v] )  )    }   }
+for (v in 1 : num.transfs ){  if (  is.na( coefs.EE[v] ) ) {   next } else {  forms.EE[v] <- str_c( coefs.EE[v] ,   op.brck , coefs.se.EE[v] , cl.brck ,   gen.var.alias(all.EE.vars[v] )  )    }   }
+for (v in 1 : num.transfs ){  if (  is.na( coefs.Ash[v] ) ) {   next } else {  forms.Ash[v] <- str_c( coefs.Ash[v] ,   op.brck , coefs.se.Ash[v] , cl.brck ,   gen.var.alias(all.Ash.vars[v] )  )    }   }
+
+        
+for (v in 1 : num.transfs ){  if (  is.na( coefs.NDF.d[v] ) ) {   next } else {  forms.NDF.d[v] <- str_c( coefs.NDF.d[v] ,  op.brck , coefs.se.NDF.d[v] , cl.brck ,   gen.var.alias(all.NDF_digest.vars[v] )  )    }   }
+for (v in 1 : num.transfs ){  if (  is.na( coefs.OM.d[v] ) ) {   next } else {  forms.OM.d[v] <- str_c( coefs.OM.d[v] ,   op.brck , coefs.se.OM.d[v] , cl.brck ,   gen.var.alias(all.OM_digest.vars[v] )  )    }   }
+for (v in 1 : num.transfs ){  if (  is.na( coefs.DM.d[v] ) ) {   next } else {  forms.DM.d[v] <- str_c( coefs.DM.d[v] ,  op.brck , coefs.se.DM.d[v] , cl.brck ,   gen.var.alias(all.DM_digest.vars[v] )  )    }   }
+
+
+        
+        # Remove NA elements
+        forms.BW <- forms.BW[ which( !is.na(forms.BW)  )    ]
+        forms.BW_fM <- forms.BW_fM[ which( !is.na(forms.BW_fM)  )    ]
+        forms.MBW <- forms.MBW[ which( !is.na(forms.MBW)  )    ]
+        
+        forms.ADG <- forms.ADG[ which( !is.na(forms.ADG)  )    ]
+        forms.MY <- forms.MY[ which( !is.na(forms.MY)  )    ]
+        
+        
+        forms.NDF <- forms.NDF[ which( !is.na(forms.NDF)  )    ]
+        forms.ADF <- forms.ADF[ which( !is.na(forms.ADF)  )    ]
+        forms.CP <- forms.CP[ which( !is.na(forms.CP)  )    ]
+        forms.EE <- forms.EE[ which( !is.na(forms.EE)  )    ]
+        forms.Ash <- forms.Ash[ which( !is.na(forms.Ash)  )    ]
+        forms.ADL <- forms.ADL[ which( !is.na(forms.ADL)  )    ]
+        
+        forms.NDF.d <- forms.MY[ which( !is.na(forms.NDF.d)  )    ]
+        forms.OM.d <- forms.MY[ which( !is.na(forms.OM.d)  )    ]
+        forms.DM.d <- forms.MY[ which( !is.na(forms.DM.d)  )    ]
+        
+        
+        # Concatenate formula string
+        pls <- ' + ' ; space <- ' '
+        
+        form.intercept <- str_c( intercept , '(', intercept.se , ')'  )
+        
+        form.str <- str_c( form.intercept   )
+        
+        if ( mc  ==  model.class.GBR ){ 
           
-      intercept.se <- round( dat.row[,vn.coef.se.ws.intercept] , 1)
-      #offset.se <- round( dat.row[,vn.coef.se.ws.offset ] , 2)
+          form.offset <- str_c( offset , '(', offset.se , ')'  )
+          form.str <- str_c( form.str ,  pls ,   form.offset   )       
+          
+          }
+        
+        
+        if (  any(!is.na(forms.BW))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   e   )  } else { form.str <- str_c( form.str , space ,   e   )} }}
+        if (  any(!is.na(forms.BW_fM))  ) { for (e in forms.BW_fM){ if ( str_sub(e, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   e   )  } else { form.str <- str_c( form.str , space ,   e   )} }}
+        if (  any(!is.na(forms.MBW))  ) { for (e in forms.MBW){ if ( str_sub(e, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   e   )  } else { form.str <- str_c( form.str , space ,   e   )} }}
+        
+        if (  any(!is.na(forms.MY))  ) { for (e in forms.MY){ if ( str_sub(e, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   e   )  } else { form.str <- str_c( form.str , space ,   e   )} }}
+        if (  any(!is.na(forms.ADG))  ) { for (e in forms.ADG){ if ( str_sub(e, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   e   )  } else { form.str <- str_c( form.str , space ,   e   )} }}
+        
+        if (  any(!is.na(forms.NDF))  ) { for (e in forms.NDF){ if ( str_sub(e, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   e   )  } else { form.str <- str_c( form.str , space ,   e   )} }}
+        if (  any(!is.na(forms.ADF))  ) { for (e in forms.ADF){ if ( str_sub(e, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   e   )  } else { form.str <- str_c( form.str , space ,   e   )} }}
+        if (  any(!is.na(forms.CP))  ) { for (e in forms.CP){ if ( str_sub(e, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   e   )  } else { form.str <- str_c( form.str , space ,   e   )} }}
+        
+        if (  any(!is.na(forms.EE))  ) { for (e in forms.EE){ if ( str_sub(e, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   e   )  } else { form.str <- str_c( form.str , space ,   e   )} }}
+        if (  any(!is.na(forms.Ash))  ) { for (e in forms.Ash){ if ( str_sub(e, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   e   )  } else { form.str <- str_c( form.str , space ,   e   )} }}
+        if (  any(!is.na(forms.ADL))  ) { for (e in forms.ADL){ if ( str_sub(e, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   e   )  } else { form.str <- str_c( form.str , space ,   e   )} }}
+        
+        if (  any(!is.na(forms.NDF.d))  ) { for (e in forms.NDF.d){ if ( str_sub(e, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   e   )  } else { form.str <- str_c( form.str , space ,   e   )} }}
+        if (  any(!is.na(forms.OM.d))  ) { for (e in forms.OM.d){ if ( str_sub(e, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   e   )  } else { form.str <- str_c( form.str , space ,   e   )} }}
+        if (  any(!is.na(forms.DM.d))  ) { for (e in forms.DM.d){ if ( str_sub(e, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   e   )  } else { form.str <- str_c( form.str , space ,   e   )} }}
+        
+        
+        
       
-      coef.se.BW <- round( dat.row[,  vn.coef.se.ws.bw  ] , 1)
-      coef.se.ADG <- round( dat.row[,vn.coef.se.ws.ADG], 1)
-      coef.se.MY  <- round( dat.row[,vn.coef.se.ws.MY], 1)
-      
-      
-      coef.se.NDF <- round( dat.row[,vn.coef.se.ws.NDF] , 1)
-      coef.se.ADF <- round( dat.row[,vn.coef.se.ws.ADF] , 1)
-      coef.se.ADL <- round( dat.row[,vn.coef.se.ws.ADL] , 1)
-      
-      
-      coef.se.CP <- round( dat.row[,vn.coef.se.ws.CP], 1)
-      coef.se.EE <- round( dat.row[,vn.coef.se.ws.EE], 1)
-      coef.se.Ash <- round( dat.row[,vn.coef.se.ws.Ash], 1)
-      
-      coef.se.NDF.d <- round( dat.row[,vn.coef.se.ws.NDF_Dig], 1)
-      coef.se.OM.d <- round( dat.row[,vn.coef.se.ws.OM_Dig], 1)
-      coef.se.DM.d <- round( dat.row[,vn.coef.se.ws.DM_Dig], 1)
-      
-      
-      
-   
-      
-      
-      if (  !is.na( intercept )  & !is.na( intercept.se) ) { stars.int <- stat.significance( intercept   , intercept.se ,  anim.samp ,  num.rhs.vars  ) } else { stars.bw <- ''}
-      #if (  !is.na( offset)  & !is.na( offset.se) ) { stars.offset <- stat.significance( offset  , offset.se) } else { stars.offset <- ''}
-     
-       if (  !is.na(coef.BW )  & !is.na(coef.se.BW) ) { stars.bw <- stat.significance( coef.BW , coef.se.BW ,  anim.samp ,  num.rhs.vars) } else { stars.bw <- ''}
-      if (  !is.na(coef.ADG )  & !is.na(coef.se.ADG) ) { stars.adg <- stat.significance( coef.ADG  , coef.se.ADG ,  anim.samp ,  num.rhs.vars) } else { stars.adg <- ''}
-      if (  !is.na(coef.MY )  & !is.na(coef.se.MY) ) { stars.MY <- stat.significance( coef.MY  , coef.se.MY ,  anim.samp ,  num.rhs.vars) } else { stars.my <- ''}
-      
-      
-      
-        if (  !is.na(coef.NDF )  & !is.na(coef.se.NDF) ) { stars.ndf <- stat.significance( coef.NDF  , coef.se.NDF ,  anim.samp,  num.rhs.vars ) } else { stars.ndf <- ''}
-      if (  !is.na(coef.ADF )  & !is.na(coef.se.ADF) ) { stars.adf <- stat.significance( coef.ADF  , coef.se.ADF ,  anim.samp,  num.rhs.vars ) } else { stars.adf <- ''}
-      if (  !is.na(coef.ADL )  & !is.na(coef.se.ADL) ) { stars.adl <- stat.significance( coef.ADL  , coef.se.ADL ,  anim.samp,  num.rhs.vars ) } else { stars.adl <- ''}
-      
-      
-       if (  !is.na(coef.CP )  & !is.na(coef.se.CP) ) { stars.cp <-stat.significance( coef.CP  , coef.se.CP ,  anim.samp ,  num.rhs.vars) } else { stars.cp <- ''}
-      if (  !is.na(coef.EE )  & !is.na(coef.se.EE) ) { stars.cp <-stat.significance( coef.EE  , coef.se.EE ,  anim.samp ,  num.rhs.vars) } else { stars.ee <- ''}
-      if (  !is.na(coef.Ash )  & !is.na(coef.se.Ash) ) { stars.ash <-stat.significance( coef.Ash  , coef.se.Ash ,  anim.samp ,  num.rhs.vars) } else { stars.ash <- ''}
-      
-      if (  !is.na(coef.NDF.d )  & !is.na(coef.se.NDF.d) ) { stars.NDF.d  <-stat.significance( coef.NDF.d , coef.se.NDF.d ,  anim.samp ,  num.rhs.vars) } else { stars.NDF.d <- ''}
-      if (  !is.na(coef.OM.d )  & !is.na(coef.se.OM.d) ) { stars.OM.d <-stat.significance( coef.OM.d , coef.se.OM.d ,  anim.samp ,  num.rhs.vars) } else { stars.OM.d <- ''}
-      if (  !is.na(coef.DM.d )  & !is.na(coef.se.DM.d) ) { stars.DM.d <-stat.significance( coef.DM.d , coef.se.DM.d ,  anim.samp ,  num.rhs.vars) } else { stars.DM.d <- ''}
-      
-      
-      
-      
-      pls.mns <- ' \u00B1 '
-      intercept.plus.sd <- str_c(     intercept  , pls.mns ,   intercept.se  , stars.int)
-      offset <-    offset 
-      
-      coef.BW.mn.plus.sd <- str_c( coef.BW  , pls.mns , coef.se.BW   , stars.bw)
-      coef.ADG.mn.plus.sd <- str_c( coef.ADG , pls.mns , coef.se.ADG  , stars.adg)
-      coef.MY.mn.plus.sd <- str_c( coef.MY , pls.mns , coef.se.MY  , stars.my)
-      
-      
-      coef.NDF.mn.plus.sd <- str_c( coef.NDF , pls.mns , coef.se.NDF , stars.ndf)
-      coef.ADF.mn.plus.sd <- str_c( coef.ADF , pls.mns , coef.se.ADF , stars.adf)
-      coef.ADL.mn.plus.sd <- str_c( coef.ADL , pls.mns , coef.se.ADL , stars.adl)
-      
-      
-      coef.CP.mn.plus.sd <- str_c( coef.CP  , pls.mns , coef.se.CP, stars.cp)
-      coef.EE.mn.plus.sd <- str_c( coef.EE  , pls.mns , coef.se.EE, stars.ee)
-      coef.Ash.mn.plus.sd <- str_c( coef.Ash  , pls.mns , coef.se.Ash, stars.ash)
-      
-      coef.NDF.d.mn.plus.sd <- str_c( coef.NDF.d  , pls.mns , coef.se.NDF.d, stars.NDF.d)
-      coef.OM.d.mn.plus.sd <- str_c( coef.DM.d  , pls.mns , coef.se.OM.d, stars.OM.d)
-      coef.DM.d.mn.plus.sd <- str_c( coef.OM.d  , pls.mns , coef.se.DM.d, stars.DM.d)
-      
-      
-      dat.out[ r.count  , 'intercept'  ] <-  intercept.plus.sd 
-      dat.out[ r.count   , 'offset'  ] <-  offset
-      
-      
-      dat.out[ r.count   , 'all.coef.bw.kg'  ] <-  coef.BW.mn.plus.sd
-      dat.out[ r.count   , 'all.coef.adg'  ] <-  coef.ADG.mn.plus.sd
-      dat.out[ r.count   , 'all.coef.my'  ] <-  coef.MY.mn.plus.sd
-      
-      
-      dat.out[ r.count   , 'all.coef.ndf'  ] <-  coef.NDF.mn.plus.sd
-      dat.out[ r.count   , 'all.coef.adf'  ] <-  coef.ADF.mn.plus.sd
-      dat.out[ r.count   , 'all.coef.adl'  ] <-  coef.ADL.mn.plus.sd
-      
-      
-      dat.out[ r.count   , 'all.coef.cp'  ] <-  coef.CP.mn.plus.sd
-      dat.out[ r.count   , 'all.coef.ee'  ] <-  coef.EE.mn.plus.sd
-      dat.out[ r.count   , 'all.coef.ash'  ] <-  coef.Ash.mn.plus.sd
-      
-      
-      dat.out[ r.count   , 'all.coef.ndf.d'  ] <-  coef.NDF.d.mn.plus.sd
-      dat.out[ r.count   , 'all.coef.om.d'  ] <-  coef.OM.d.mn.plus.sd
-      dat.out[ r.count   , 'all.coef.dm.d'  ] <-  coef.DM.d.mn.plus.sd
-      
-     # dat.out[ r.count  , 'sd.coef.bw.kg'  ] <-  coef.BW.se 
-     # dat.out[ r.count  , 'sd.coef.adg.g.d'  ] <-  coef.ADG.se 
-     # dat.out[ r.count  , 'sd.coef.ndf.g.kg'  ] <-  coef.NDF.se 
-     # dat.out[ r.count  , 'sd.coef.cp.g.kg'  ] <-  coef.CP.se 
-      
-      
-      # to add: full formula , feature importance, stars for variable significance
-      
-      
+        dat.out[ r.count  , 'formula'  ] <- form.str 
+        dat.out[ r.count   , 'ccc' ] <-    dat.row[,vn.ws.w.CCC]
+        dat.out[ r.count   , 'r2' ] <-    dat.row[,vn.ws.w.R2] 
+        dat.out[ r.count   , 'r2.ucb' ] <-    dat.row[,vn.R2.ucb ] 
+        dat.out[ r.count   , 'nrmse' ] <-    dat.row[,vn.ws.w.nRMSE] 
+        
+      if (FALSE){
       # stability selection metrics
       dat.out[ r.count  , 'intercept.stability'  ] <-     intercept.stability 
       
@@ -289,9 +366,11 @@ for (s in species){
       dat.out[ r.count  , 'EE.stability'  ] <-     EE.stability 
       dat.out[ r.count  , 'Ash.stability'  ] <-     Ash.stability 
       
+      }
       
-      
-      if ( mc == model.class.ME ){
+        #   if (  mc == model.class.ME ) { break}
+        
+      if ( mc == model.class.ME & FALSE ){
         
       me.mod.obj <- de.listify(dat.row[, vn.mod.object.ws ]) 
       
@@ -383,30 +462,20 @@ for (s in species){
       }  # Data tabulation
 
       r.count <- r.count + 1
-      # if (r.count == 2) { break}
-    }}}}}
+      
+    }}}}}}
 
 
-nrow(dat.out)
-colnames( dat.out)
-
-View(dat.out)
-
-#cols.omit.all <- ('mod.class' )
-
-cols.omit.me <- c( 'offset' , colnames(dat.out)[which( str_detect( colnames(dat.out) ,'stabil'   )  )]  )
-cols.omit.gbr <- c( colnames(dat.out)[which( str_detect( colnames(dat.out) ,'.stat'   )  )]  )
+#nrow(dat.out)
+#colnames( dat.out)
+#View(dat.out)
 
 
-
-
-
-write.xlsx(   dat.out[,  !(names(dat.out) %in% cols.omit.gbr | names(dat.out) %in% cols.omit.me )]
-             , str_c(results.out.dir.bv.data, "coefs.table.all.xlsx")
-             #  ,  sheetName = "Sheet1"
-             #  , col.names = TRUE
-             #  , row.names = TRUE
-             # , append = FALSE
+write.xlsx(   dat.out
+             , str_c(results.out.dir.bv.data, "results.summary.table.xlsx")
+          
 )
+
+
 
 

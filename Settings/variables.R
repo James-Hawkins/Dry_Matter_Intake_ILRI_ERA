@@ -85,6 +85,9 @@ unique.stages.cond <<- c( 'Growing' , 'Mature')
 breed.types <<- c(1,2)
 breed.type.labels.bv <<- c('Bos indicus' , 'Exotic/cross')
 
+# Production systems
+prod.sys.sint <<- "s.int"
+prod.sys.ext <<- "ext"
 
 
 # Sex categories
@@ -148,7 +151,7 @@ y.var[2] <- 'feed_intake_kg_d'
 y.var[3] <- 'feeding.level.g.d.g.bw'
 y.var[4] <- 'feeding.level.g.d.kg.bw'
 
-y.var.reg <<- y.var[1]
+y.var.reg <<- y.var[2]
 
 
 
@@ -218,6 +221,7 @@ suffx.mean.s <<- 'mean.s'
 
 
 ndf.levs <- c( ndf.lev.lo ,ndf.lev.hi )
+phys.levs <<- c(1 , 2)
 ndf.labs <- c( 'low NDF' ,'high NDF')
 
 
@@ -240,6 +244,8 @@ rd.decs.CCC <<- 2
 rd.decs.AIC <<- 0
 rd.decs.VIF <<- 1
 
+rd.decs.int <<- 1
+rd.decs.offs <<- 1
 rd.decs.coefs <<- 1
 rd.decs.SEs <<- 1
 rd.decs.corr <<- 2
@@ -267,6 +273,7 @@ vn.species <<- "species"
 vn.sex <<- 'sex'
 vn.breed <<- 'breed'
 vn.ndf <<- "ndf" 
+vn.phys.stat <<- "phys.stat"
 
 
 vn.formula <<- "formula"
@@ -803,6 +810,10 @@ vn.coef.se.ws.DM.log <<- 'ws.coef.se.DM.log'
 
 
 # Variable names -- coefficient statistical signifiance
+vn.coef.sign.ws.intercept <<- 'ws.coef.sign.intercept'
+vn.coef.sign.ws.offset <<- 'ws.coef.sign.offset'
+
+
 vn.coef.sign.ws.bw <<- 'ws.coef.sign.bw_kg'
 vn.coef.sign.ws.bw.e25 <<- 'ws.coef.sign.bw_kg.e25'
 vn.coef.sign.ws.bw.sqt <<- 'ws.coef.sign.bw_kg.sqt'

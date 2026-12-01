@@ -10,25 +10,24 @@ if (FALSE){
   # SELECT WHICH SAMPLE YOU ARE WORKING WITH
   # Cattle
 
-  current.ds.ids <- ue.ids.bv.lo.ndf.Bind.male 
-  current.ds.ids <- ue.ids.bv.lo.ndf.Btau.male 
+  current.ds.ids <- ue.ids.bv.Bind.castr.male 
+  current.ds.ids <- ue.ids.bv.Bind.non.castr.male 
+  
+  current.ds.ids <- ue.ids.bv.Btau.castr.male 
+  current.ds.ids <- ue.ids.bv.Btau.non.castr.male 
 
-  current.ds.ids <- ue.ids.bv.lo.ndf.Bind.female 
-  current.ds.ids <- ue.ids.bv.lo.ndf.Btau.female 
-
-  current.ds.ids <- ue.ids.bv.hi.ndf.Bind.male 
-  current.ds.ids <- ue.ids.bv.hi.ndf.Btau.male 
-
-  current.ds.ids <- ue.ids.bv.hi.ndf.Bind.female 
-  current.ds.ids <- ue.ids.bv.hi.ndf.Btau.female 
-
+  current.ds.ids <- ue.ids.bv.Bind.lact.female 
+  current.ds.ids <- ue.ids.bv.Bind.non.lact.female 
+  
+  current.ds.ids <- ue.ids.bv.Btau.lact.female 
+  current.ds.ids <- ue.ids.bv.Btau.non.lact.female 
 
 {
 
 nrow(d.reg.in[d.reg.in$ue.id %in% current.ds.ids , ] ) 
 
 
-
+ 
 # NDF
 sum(!is.na(d.reg.in[d.reg.in$ue.id %in% current.ds.ids , 'NDF_nutrition'])) /  nrow((d.reg.in[d.reg.in$ue.id %in% current.ds.ids & !is.na(d.reg.in$breed.type), ])) 
 
@@ -67,13 +66,15 @@ sum(!is.na(d.reg.in[d.reg.in$ue.id %in% current.ds.ids , 'DM_digest'])) /  nrow(
 # all predictor variables to choose from
 all.x.vars
 
+
 x.vars.reg  <- c(
      
   
+  "is.extensive"
   
   # TIER 1 - Animal only 
-   "bw_kg"   
-    ,  "adg_kg_day"  
+   , "bw_kg"   
+     ,  "adg_kg_day"  
    #  , "adg_kg_day.sqd"
    #  ,   "Met_bw_kg"
    #  ,   "BW_frac_Mat"
@@ -95,19 +96,19 @@ x.vars.reg  <- c(
 
   # Digestibility values
   #  ,"NDF_digest"  
-  #  ,"OM_digest" 
+    ,"OM_digest" 
   # ,"DM_digest"
   
   
   # Transformations of main DCC variables
    , "NDF_nutrition.e25" 
-    , "NDF_nutrition.sqt" 
+     , "NDF_nutrition.sqt" 
    , "NDF_nutrition.e75" 
-    , "NDF_nutrition.sqd" 
-    , "NDF_nutrition.cbd" 
-    , "NDF_nutrition.log" 
+      , "NDF_nutrition.sqd" 
+     , "NDF_nutrition.cbd" 
+     , "NDF_nutrition.log" 
   
-  #   , "CP_nutrition.e25" 
+     , "CP_nutrition.e25" 
   #   , "CP_nutrition.sqt" 
   #   , "CP_nutrition.e75" 
   #  , "CP_nutrition.sqd" 
@@ -128,7 +129,7 @@ x.vars.reg  <- c(
   #   , "EE_nutrition.cbd" 
   #   , "EE_nutrition.log" 
   
-  #   , "Ash_nutrition.e25" 
+     , "Ash_nutrition.e25" 
   #   , "Ash_nutrition.sqt" 
   #   , "Ash_nutrition.e75" 
   #   , "Ash_nutrition.sqd" 
@@ -150,7 +151,7 @@ x.vars.reg  <- c(
 {
 for (x in x.vars.reg   ){
      
-     if (x == x.vars.reg[1]) { formula <- paste(    "feed_intake_g_d  ~ ", x.vars.reg[1]) ; next}
+     if (x == x.vars.reg[1]) { formula <- paste(    "feed_intake_kg_d  ~ ", x.vars.reg[1]) ; next}
      
      # x <- x.vars[2]
      
@@ -169,9 +170,9 @@ for (x in x.vars.reg   ){
     
     
 # Generate dataframes for regression and for variance inflation factor (only Xs/predictors)
-reg.data <-  d.reg.in[ d.reg.in$ue.id %in% current.ds.ids    , c('feed_intake_g_d' ,  x.vars.reg ) ]
-reg.data.me <-  d.reg.in[ d.reg.in$ue.id %in% current.ds.ids    , c('feed_intake_g_d' ,  x.vars.reg , 'ue.id' ) ]
-pred.data <-  reg.data[  -( which( colnames(reg.data) == 'feed_intake_g_d') )  ]
+reg.data <-  d.reg.in[ d.reg.in$ue.id %in% current.ds.ids    , c('feed_intake_kg_d' ,  x.vars.reg ) ]
+reg.data.me <-  d.reg.in[ d.reg.in$ue.id %in% current.ds.ids    , c('feed_intake_kg_d' ,  x.vars.reg , 'ue.id' ) ]
+pred.data <-  reg.data[  -( which( colnames(reg.data) == 'feed_intake_kg_d') )  ]
 
 
 } # Generate formula/data
@@ -180,8 +181,10 @@ pred.data <-  reg.data[  -( which( colnames(reg.data) == 'feed_intake_g_d') )  ]
 # Report variance inflation factor on predictor variables
 usdm::vif(       pred.data ) 
 
+
 # GRADIENT BOOSTED REGRESSION
 {
+  
   
 scope.gbr <- glmboost( 
 
@@ -248,7 +251,7 @@ summary(  scope.me)
 AIC( scope.gbr)
 AIC( scope.me)
     
-  
+
   
 
 } # Formula initialisations
@@ -262,248 +265,237 @@ AIC( scope.me)
 
 {
   
-  
-  
-  # LOW NDF
   # Bos indicus
-  # MALE
-  GBR.mod.1.bv.lo.ndf.Bind.male <- as.formula(   feed_intake_g_d ~ bw_kg   )
-  GBR.mod.2.bv.lo.ndf.Bind.male <- as.formula(   feed_intake_g_d ~  bw_kg   + adg_kg_day  +  adg_kg_day.sqd )
-  GBR.mod.3.bv.lo.ndf.Bind.male <- as.formula(  feed_intake_g_d  ~  bw_kg   + adg_kg_day  +  adg_kg_day.sqd  + BW_frac_Mat  )
+  # MALE -  Castrated
+  GBR.mod.1.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~ bw_kg   )
+  GBR.mod.2.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~  bw_kg   + adg_kg_day  +  adg_kg_day.sqd   )
+  GBR.mod.3.bv.Bind.castr.male <- as.formula(  feed_intake_kg_d  ~  bw_kg   + adg_kg_day  +  adg_kg_day.sqd  + BW_frac_Mat   )
   
-  GBR.mod.4.bv.lo.ndf.Bind.male <- as.formula(   feed_intake_g_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd +  CP_nutrition  )
-  GBR.mod.5.bv.lo.ndf.Bind.male <- as.formula(   feed_intake_g_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  Ash_nutrition   )
-  GBR.mod.6.bv.lo.ndf.Bind.male <- as.formula(   feed_intake_g_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  NDF_nutrition )
+  GBR.mod.4.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd +  CP_nutrition  )
+  GBR.mod.5.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  Ash_nutrition   )
+  GBR.mod.6.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  NDF_nutrition )
   
-  GBR.mod.7.bv.lo.ndf.Bind.male <- as.formula(  feed_intake_g_d  ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd +   Ash_nutrition.cbd   )
-  GBR.mod.8.bv.lo.ndf.Bind.male <- as.formula(   feed_intake_g_d  ~ bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  NDF_nutrition.cbd )
-  GBR.mod.9.bv.lo.ndf.Bind.male <- as.formula(   feed_intake_g_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +   CP_nutrition.cbd)
+  GBR.mod.7.bv.Bind.castr.male <- as.formula(  feed_intake_kg_d  ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd +   Ash_nutrition.cbd   )
+  GBR.mod.8.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~ bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  NDF_nutrition.cbd )
+  GBR.mod.9.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +   CP_nutrition.cbd)
+  
+  # MALE -  Non-castrated
+  GBR.mod.1.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~ bw_kg     )
+  GBR.mod.2.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~  bw_kg   + adg_kg_day  +  adg_kg_day.sqd  )
+  GBR.mod.3.bv.Bind.non.castr.male <- as.formula(  feed_intake_kg_d  ~  bw_kg   + adg_kg_day  +  adg_kg_day.sqd  + BW_frac_Mat   )
+  
+  GBR.mod.4.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd   )
+  GBR.mod.5.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd     )
+  GBR.mod.6.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd   )
+  
+  GBR.mod.7.bv.Bind.non.castr.male <- as.formula(  feed_intake_kg_d  ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd +   Ash_nutrition.cbd   )
+  GBR.mod.8.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d  ~ bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  NDF_nutrition.cbd )
+  GBR.mod.9.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +   CP_nutrition.cbd)
   
   
-  # FEMALE
-  GBR.mod.1.bv.lo.ndf.Bind.female <- as.formula(   feed_intake_g_d ~ BW_frac_Mat+ milk_prod_kg_d  )
-  GBR.mod.2.bv.lo.ndf.Bind.female <- as.formula(   feed_intake_g_d ~ BW_frac_Mat + Met_bw_kg + adg_kg_day  + milk_prod_kg_d  )
-  GBR.mod.3.bv.lo.ndf.Bind.female <- as.formula(  feed_intake_g_d  ~  BW_frac_Mat + Met_bw_kg + adg_kg_day  + milk_prod_kg_d  + adg_kg_day.sqd)
   
-  GBR.mod.4.bv.lo.ndf.Bind.female <- as.formula(   feed_intake_g_d  ~ BW_frac_Mat +  adg_kg_day +  NDF_nutrition +  milk_prod_kg_d )
-  GBR.mod.5.bv.lo.ndf.Bind.female <- as.formula(   feed_intake_g_d ~  BW_frac_Mat +  adg_kg_day  +  Ash_nutrition +  milk_prod_kg_d)
-  GBR.mod.6.bv.lo.ndf.Bind.female <- as.formula(   feed_intake_g_d ~  BW_frac_Mat +  adg_kg_day +   EE_nutrition + milk_prod_kg_d)
+  # FEMALE - lactating
+  GBR.mod.1.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~ BW_frac_Mat+ milk_prod_kg_d    )
+  GBR.mod.2.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~ BW_frac_Mat + Met_bw_kg + adg_kg_day  + milk_prod_kg_d  )
+  GBR.mod.3.bv.Bind.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat + Met_bw_kg + adg_kg_day  + milk_prod_kg_d  + adg_kg_day.sqd)
   
-  GBR.mod.7.bv.lo.ndf.Bind.female <- as.formula(  feed_intake_g_d  ~  BW_frac_Mat +  adg_kg_day + Ash_nutrition.cbd  + milk_prod_kg_d)
-  GBR.mod.8.bv.lo.ndf.Bind.female <- as.formula(   feed_intake_g_d  ~ BW_frac_Mat +  adg_kg_day + EE_nutrition.cbd  + milk_prod_kg_d)
-  GBR.mod.9.bv.lo.ndf.Bind.female <- as.formula(   feed_intake_g_d  ~ BW_frac_Mat +  adg_kg_day + NDF_nutrition.cbd +  milk_prod_kg_d)
+  GBR.mod.4.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day +   milk_prod_kg_d )
+  GBR.mod.5.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day  +  milk_prod_kg_d)
+  GBR.mod.6.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day +    milk_prod_kg_d)
+  
+  GBR.mod.7.bv.Bind.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat +  adg_kg_day + Ash_nutrition.cbd  + milk_prod_kg_d)
+  GBR.mod.8.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + EE_nutrition.cbd  + milk_prod_kg_d)
+  GBR.mod.9.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + NDF_nutrition.cbd +  milk_prod_kg_d)
+  
+  # FEMALE - non - lactating
+  GBR.mod.1.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~ BW_frac_Mat  )
+  GBR.mod.2.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~ BW_frac_Mat + Met_bw_kg + adg_kg_day   )
+  GBR.mod.3.bv.Bind.non.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat + Met_bw_kg + adg_kg_day + adg_kg_day.sqd)
+  
+  GBR.mod.4.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  NDF_nutrition )
+  GBR.mod.5.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  CP_nutrition  )
+  GBR.mod.6.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  CP_nutrition.e25 )
+  
+  GBR.mod.7.bv.Bind.non.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat +  adg_kg_day + OM_digest )
+  GBR.mod.8.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + NDF_nutrition.cbd  )
+  GBR.mod.9.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + CP_nutrition.e25 )
+  
   
   # Crossbreds
-  # MALE
-  GBR.mod.1.bv.lo.ndf.Btau.male <- GBR.mod.1.bv.lo.ndf.Bind.male
-  GBR.mod.2.bv.lo.ndf.Btau.male <- GBR.mod.2.bv.lo.ndf.Bind.male
-  GBR.mod.3.bv.lo.ndf.Btau.male <- GBR.mod.3.bv.lo.ndf.Bind.male
+  # MALE - castrrated
+  GBR.mod.1.bv.Btau.castr.male <- GBR.mod.1.bv.Bind.castr.male
+  GBR.mod.2.bv.Btau.castr.male <- GBR.mod.2.bv.Bind.castr.male
+  GBR.mod.3.bv.Btau.castr.male <- GBR.mod.3.bv.Bind.castr.male
   
-  GBR.mod.4.bv.lo.ndf.Btau.male <- GBR.mod.4.bv.lo.ndf.Bind.male
-  GBR.mod.5.bv.lo.ndf.Btau.male <- GBR.mod.5.bv.lo.ndf.Bind.male
-  GBR.mod.6.bv.lo.ndf.Btau.male <- GBR.mod.6.bv.lo.ndf.Bind.male
+  GBR.mod.4.bv.Btau.castr.male <- GBR.mod.4.bv.Bind.castr.male
+  GBR.mod.5.bv.Btau.castr.male <- GBR.mod.5.bv.Bind.castr.male
+  GBR.mod.6.bv.Btau.castr.male <- GBR.mod.6.bv.Bind.castr.male
   
-  GBR.mod.7.bv.lo.ndf.Btau.male <- GBR.mod.7.bv.lo.ndf.Bind.male
-  GBR.mod.8.bv.lo.ndf.Btau.male <- GBR.mod.8.bv.lo.ndf.Bind.male
-  GBR.mod.9.bv.lo.ndf.Btau.male <- GBR.mod.9.bv.lo.ndf.Bind.male
+  GBR.mod.7.bv.Btau.castr.male <- GBR.mod.7.bv.Bind.castr.male
+  GBR.mod.8.bv.Btau.castr.male <- GBR.mod.8.bv.Bind.castr.male
+  GBR.mod.9.bv.Btau.castr.male <- GBR.mod.9.bv.Bind.castr.male
   
+  # MALE - non castrrated
+  GBR.mod.1.bv.Btau.non.castr.male <- GBR.mod.1.bv.Bind.non.castr.male
+  GBR.mod.2.bv.Btau.non.castr.male <- GBR.mod.2.bv.Bind.non.castr.male
+  GBR.mod.3.bv.Btau.non.castr.male <- GBR.mod.3.bv.Bind.non.castr.male
   
-  # FEMALE
-  GBR.mod.1.bv.lo.ndf.Btau.female <- GBR.mod.1.bv.lo.ndf.Bind.female
-  GBR.mod.2.bv.lo.ndf.Btau.female <- GBR.mod.2.bv.lo.ndf.Bind.female
-  GBR.mod.3.bv.lo.ndf.Btau.female <- GBR.mod.3.bv.lo.ndf.Bind.female
+  GBR.mod.4.bv.Btau.non.castr.male <- GBR.mod.4.bv.Bind.non.castr.male
+  GBR.mod.5.bv.Btau.non.castr.male <- GBR.mod.5.bv.Bind.non.castr.male
+  GBR.mod.6.bv.Btau.non.castr.male <- GBR.mod.6.bv.Bind.non.castr.male
   
-  GBR.mod.4.bv.lo.ndf.Btau.female <- GBR.mod.4.bv.lo.ndf.Bind.female
-  GBR.mod.5.bv.lo.ndf.Btau.female <- GBR.mod.5.bv.lo.ndf.Bind.female
-  GBR.mod.6.bv.lo.ndf.Btau.female <- GBR.mod.6.bv.lo.ndf.Bind.female
-  
-  GBR.mod.7.bv.lo.ndf.Btau.female <- GBR.mod.7.bv.lo.ndf.Bind.female
-  GBR.mod.8.bv.lo.ndf.Btau.female <- GBR.mod.8.bv.lo.ndf.Bind.female
-  GBR.mod.9.bv.lo.ndf.Btau.female <- GBR.mod.9.bv.lo.ndf.Bind.female
-  
+  GBR.mod.7.bv.Btau.non.castr.male <- GBR.mod.7.bv.Bind.non.castr.male
+  GBR.mod.8.bv.Btau.non.castr.male <- GBR.mod.8.bv.Bind.non.castr.male
+  GBR.mod.9.bv.Btau.non.castr.male <- GBR.mod.9.bv.Bind.non.castr.male
   
   
-  # High NDF
-  # Bos indicus
-  # MALE
-  GBR.mod.1.bv.hi.ndf.Bind.male <-  GBR.mod.1.bv.lo.ndf.Bind.male
-  GBR.mod.2.bv.hi.ndf.Bind.male <-  GBR.mod.2.bv.lo.ndf.Bind.male
-  GBR.mod.3.bv.hi.ndf.Bind.male <-  GBR.mod.3.bv.lo.ndf.Bind.male
+  # FEMALE - lactating
+  GBR.mod.1.bv.Btau.lact.female <- GBR.mod.1.bv.Bind.lact.female
+  GBR.mod.2.bv.Btau.lact.female <- GBR.mod.2.bv.Bind.lact.female
+  GBR.mod.3.bv.Btau.lact.female <- GBR.mod.3.bv.Bind.lact.female
   
-  GBR.mod.4.bv.hi.ndf.Bind.male <- GBR.mod.4.bv.lo.ndf.Bind.male
-  GBR.mod.5.bv.hi.ndf.Bind.male <- GBR.mod.5.bv.lo.ndf.Bind.male
-  GBR.mod.6.bv.hi.ndf.Bind.male <- GBR.mod.6.bv.lo.ndf.Bind.male
+  GBR.mod.4.bv.Btau.lact.female <- GBR.mod.4.bv.Bind.lact.female
+  GBR.mod.5.bv.Btau.lact.female <- GBR.mod.5.bv.Bind.lact.female
+  GBR.mod.6.bv.Btau.lact.female <- GBR.mod.6.bv.Bind.lact.female
   
-  GBR.mod.7.bv.hi.ndf.Bind.male <- GBR.mod.7.bv.lo.ndf.Bind.male
-  GBR.mod.8.bv.hi.ndf.Bind.male <- GBR.mod.8.bv.lo.ndf.Bind.male
-  GBR.mod.9.bv.hi.ndf.Bind.male <- GBR.mod.9.bv.lo.ndf.Bind.male
+  GBR.mod.7.bv.Btau.lact.female <- GBR.mod.7.bv.Bind.lact.female
+  GBR.mod.8.bv.Btau.lact.female <- GBR.mod.8.bv.Bind.lact.female
+  GBR.mod.9.bv.Btau.lact.female <- GBR.mod.9.bv.Bind.lact.female
   
+  # FEMALE - non -lactating
+  GBR.mod.1.bv.Btau.non.lact.female <- GBR.mod.1.bv.Bind.non.lact.female
+  GBR.mod.2.bv.Btau.non.lact.female <- GBR.mod.2.bv.Bind.non.lact.female
+  GBR.mod.3.bv.Btau.non.lact.female <- GBR.mod.3.bv.Bind.non.lact.female
   
-  # FEMALE
-  GBR.mod.1.bv.hi.ndf.Bind.female <-  GBR.mod.1.bv.lo.ndf.Bind.female
-  GBR.mod.2.bv.hi.ndf.Bind.female <- GBR.mod.2.bv.lo.ndf.Bind.female
-  GBR.mod.3.bv.hi.ndf.Bind.female <- GBR.mod.3.bv.lo.ndf.Bind.female
+  GBR.mod.4.bv.Btau.non.lact.female <- GBR.mod.4.bv.Bind.non.lact.female
+  GBR.mod.5.bv.Btau.non.lact.female <- GBR.mod.5.bv.Bind.non.lact.female
+  GBR.mod.6.bv.Btau.non.lact.female <- GBR.mod.6.bv.Bind.non.lact.female
   
-  GBR.mod.4.bv.hi.ndf.Bind.female <- GBR.mod.4.bv.lo.ndf.Bind.female
-  GBR.mod.5.bv.hi.ndf.Bind.female <- GBR.mod.5.bv.lo.ndf.Bind.female
-  GBR.mod.6.bv.hi.ndf.Bind.female <- GBR.mod.6.bv.lo.ndf.Bind.female
+  GBR.mod.7.bv.Btau.non.lact.female <- GBR.mod.7.bv.Bind.non.lact.female
+  GBR.mod.8.bv.Btau.non.lact.female <- GBR.mod.8.bv.Bind.non.lact.female
+  GBR.mod.9.bv.Btau.non.lact.female <- GBR.mod.9.bv.Bind.non.lact.female
   
-  GBR.mod.7.bv.hi.ndf.Bind.female <- GBR.mod.7.bv.lo.ndf.Bind.female
-  GBR.mod.8.bv.hi.ndf.Bind.female <- GBR.mod.8.bv.lo.ndf.Bind.female
-  GBR.mod.9.bv.hi.ndf.Bind.female <- GBR.mod.9.bv.lo.ndf.Bind.female
-  
-  # Crossbreds
-  # MALE
-  GBR.mod.1.bv.hi.ndf.Btau.male <-  GBR.mod.1.bv.lo.ndf.Btau.male
-  GBR.mod.2.bv.hi.ndf.Btau.male <- GBR.mod.2.bv.lo.ndf.Btau.male
-  GBR.mod.3.bv.hi.ndf.Btau.male <- GBR.mod.3.bv.lo.ndf.Btau.male
-  
-  GBR.mod.4.bv.hi.ndf.Btau.male <- GBR.mod.4.bv.lo.ndf.Btau.male
-  GBR.mod.5.bv.hi.ndf.Btau.male <- GBR.mod.5.bv.lo.ndf.Btau.male
-  GBR.mod.6.bv.hi.ndf.Btau.male <- GBR.mod.6.bv.lo.ndf.Btau.male
-  
-  GBR.mod.7.bv.hi.ndf.Btau.male <- GBR.mod.7.bv.lo.ndf.Btau.male
-  GBR.mod.8.bv.hi.ndf.Btau.male <- GBR.mod.8.bv.lo.ndf.Btau.male
-  GBR.mod.9.bv.hi.ndf.Btau.male <- GBR.mod.9.bv.lo.ndf.Btau.male
-  
-  
-  # FEMALE
-  GBR.mod.1.bv.hi.ndf.Btau.female <-  GBR.mod.1.bv.lo.ndf.Btau.female
-  GBR.mod.2.bv.hi.ndf.Btau.female <-  GBR.mod.2.bv.lo.ndf.Btau.female
-  GBR.mod.3.bv.hi.ndf.Btau.female <-   GBR.mod.3.bv.lo.ndf.Btau.female
-  
-  GBR.mod.4.bv.hi.ndf.Btau.female <-   GBR.mod.4.bv.lo.ndf.Btau.female
-  GBR.mod.5.bv.hi.ndf.Btau.female <-   GBR.mod.5.bv.lo.ndf.Btau.female
-  GBR.mod.6.bv.hi.ndf.Btau.female <-   GBR.mod.6.bv.lo.ndf.Btau.female
-  
-  GBR.mod.7.bv.hi.ndf.Btau.female <-  GBR.mod.7.bv.lo.ndf.Btau.female
-  GBR.mod.8.bv.hi.ndf.Btau.female <-   GBR.mod.8.bv.lo.ndf.Btau.female
-  GBR.mod.9.bv.hi.ndf.Btau.female <-    GBR.mod.9.bv.lo.ndf.Btau.female
   
   }  # GRADIENT BOOSTING
   
 {
-    # LOW NDF
+    
+    
     # Bos indicus
-    # MALE
-  
-  
-  ME.mod.1.bv.lo.ndf.Bind.male  <- as.formula(   feed_intake_g_d ~ bw_kg   )
-  ME.mod.2.bv.lo.ndf.Bind.male  <- GBR.mod.2.bv.lo.ndf.Bind.male
-  ME.mod.3.bv.lo.ndf.Bind.male<- GBR.mod.3.bv.lo.ndf.Bind.male
-  
-    ME.mod.4.bv.lo.ndf.Bind.male <- GBR.mod.4.bv.lo.ndf.Bind.male
-    ME.mod.5.bv.lo.ndf.Bind.male <- GBR.mod.5.bv.lo.ndf.Bind.male
-    ME.mod.6.bv.lo.ndf.Bind.male <- GBR.mod.6.bv.lo.ndf.Bind.male
+    # MALE -  Castrated
+    ME.mod.1.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~ bw_kg   )
+    ME.mod.2.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~  bw_kg   + adg_kg_day  +  adg_kg_day.sqd )
+    ME.mod.3.bv.Bind.castr.male <- as.formula(  feed_intake_kg_d  ~  bw_kg   + adg_kg_day  +  adg_kg_day.sqd  + BW_frac_Mat  )
+    
+    ME.mod.4.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd   )
+    ME.mod.5.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd   )
+    ME.mod.6.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd   )
+    
+    ME.mod.7.bv.Bind.castr.male <- as.formula(  feed_intake_kg_d  ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd +   Ash_nutrition.cbd   )
+    ME.mod.8.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~ bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  NDF_nutrition.cbd )
+    ME.mod.9.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +   CP_nutrition.cbd)
+    
+    # MALE -  Non-castrated
+    ME.mod.1.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~ bw_kg   )
+    ME.mod.2.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~  bw_kg   + adg_kg_day  +  adg_kg_day.sqd )
+    ME.mod.3.bv.Bind.non.castr.male <- as.formula(  feed_intake_kg_d  ~  bw_kg   + adg_kg_day  +  adg_kg_day.sqd  + BW_frac_Mat  )
+    
+    ME.mod.4.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd  )
+    ME.mod.5.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd     )
+    ME.mod.6.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd   )
+    
+    ME.mod.7.bv.Bind.non.castr.male <- as.formula(  feed_intake_kg_d  ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd +   Ash_nutrition.cbd   )
+    ME.mod.8.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d  ~ bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  NDF_nutrition.cbd )
+    ME.mod.9.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +   CP_nutrition.cbd)
     
     
-    ME.mod.7.bv.lo.ndf.Bind.male <- GBR.mod.7.bv.lo.ndf.Bind.male
-    ME.mod.8.bv.lo.ndf.Bind.male <- GBR.mod.8.bv.lo.ndf.Bind.male
-    ME.mod.9.bv.lo.ndf.Bind.male <- GBR.mod.9.bv.lo.ndf.Bind.male
     
-    # FEMALE
-    ME.mod.1.bv.lo.ndf.Bind.female  <- GBR.mod.1.bv.lo.ndf.Bind.female
-    ME.mod.2.bv.lo.ndf.Bind.female  <- GBR.mod.2.bv.lo.ndf.Bind.female
-    ME.mod.3.bv.lo.ndf.Bind.female<- GBR.mod.3.bv.lo.ndf.Bind.female
+    # FEMALE - lactating
+    ME.mod.1.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~ BW_frac_Mat+ milk_prod_kg_d  )
+    ME.mod.2.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~ BW_frac_Mat + Met_bw_kg + adg_kg_day  + milk_prod_kg_d  )
+    ME.mod.3.bv.Bind.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat + Met_bw_kg + adg_kg_day  + milk_prod_kg_d  + adg_kg_day.sqd)
     
-    ME.mod.4.bv.lo.ndf.Bind.female <- GBR.mod.4.bv.lo.ndf.Bind.female
-    ME.mod.5.bv.lo.ndf.Bind.female <- GBR.mod.5.bv.lo.ndf.Bind.female
-    ME.mod.6.bv.lo.ndf.Bind.female <- GBR.mod.6.bv.lo.ndf.Bind.female
+    ME.mod.4.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day )
+    ME.mod.5.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day  )
+    ME.mod.6.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day )
     
-    ME.mod.7.bv.lo.ndf.Bind.female <- GBR.mod.7.bv.lo.ndf.Bind.female
-    ME.mod.8.bv.lo.ndf.Bind.female <- GBR.mod.8.bv.lo.ndf.Bind.female
-    ME.mod.9.bv.lo.ndf.Bind.female <- GBR.mod.9.bv.lo.ndf.Bind.female
+    ME.mod.7.bv.Bind.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat +  adg_kg_day + Ash_nutrition.cbd  + milk_prod_kg_d)
+    ME.mod.8.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + EE_nutrition.cbd  + milk_prod_kg_d)
+    ME.mod.9.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + NDF_nutrition.cbd +  milk_prod_kg_d)
+    
+    # FEMALE - non - lactating
+    ME.mod.1.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~ BW_frac_Mat  )
+    ME.mod.2.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~ BW_frac_Mat + Met_bw_kg + adg_kg_day    )
+    ME.mod.3.bv.Bind.non.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat + Met_bw_kg + adg_kg_day  +  adg_kg_day.sqd)
+    
+    ME.mod.4.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day )
+    ME.mod.5.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day   )
+    ME.mod.6.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day )
+    
+    ME.mod.7.bv.Bind.non.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat +  adg_kg_day + Ash_nutrition.cbd  )
+    ME.mod.8.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + EE_nutrition.cbd  )
+    ME.mod.9.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + NDF_nutrition.cbd )
     
     
     # Crossbreds
-    # MALE
-    ME.mod.1.bv.lo.ndf.Btau.male <- ME.mod.1.bv.lo.ndf.Bind.male
-    ME.mod.2.bv.lo.ndf.Btau.male <- ME.mod.2.bv.lo.ndf.Bind.male
-    ME.mod.3.bv.lo.ndf.Btau.male <- ME.mod.3.bv.lo.ndf.Bind.male
+    # MALE - castrrated
+    ME.mod.1.bv.Btau.castr.male <- ME.mod.1.bv.Bind.castr.male
+    ME.mod.2.bv.Btau.castr.male <- ME.mod.2.bv.Bind.castr.male
+    ME.mod.3.bv.Btau.castr.male <- ME.mod.3.bv.Bind.castr.male
     
-    ME.mod.4.bv.lo.ndf.Btau.male <- ME.mod.4.bv.lo.ndf.Bind.male
-    ME.mod.5.bv.lo.ndf.Btau.male <- ME.mod.5.bv.lo.ndf.Bind.male
-    ME.mod.6.bv.lo.ndf.Btau.male <- ME.mod.6.bv.lo.ndf.Bind.male
+    ME.mod.4.bv.Btau.castr.male <- ME.mod.4.bv.Bind.castr.male
+    ME.mod.5.bv.Btau.castr.male <- ME.mod.5.bv.Bind.castr.male
+    ME.mod.6.bv.Btau.castr.male <- ME.mod.6.bv.Bind.castr.male
     
-    ME.mod.7.bv.lo.ndf.Btau.male <- ME.mod.7.bv.lo.ndf.Bind.male
-    ME.mod.8.bv.lo.ndf.Btau.male <- ME.mod.8.bv.lo.ndf.Bind.male
-    ME.mod.9.bv.lo.ndf.Btau.male <- ME.mod.9.bv.lo.ndf.Bind.male
+    ME.mod.7.bv.Btau.castr.male <- ME.mod.7.bv.Bind.castr.male
+    ME.mod.8.bv.Btau.castr.male <- ME.mod.8.bv.Bind.castr.male
+    ME.mod.9.bv.Btau.castr.male <- ME.mod.9.bv.Bind.castr.male
     
+    # MALE - non-castrrated
+    ME.mod.1.bv.Btau.non.castr.male <- ME.mod.1.bv.Bind.non.castr.male
+    ME.mod.2.bv.Btau.non.castr.male <- ME.mod.2.bv.Bind.non.castr.male
+    ME.mod.3.bv.Btau.non.castr.male <- ME.mod.3.bv.Bind.non.castr.male
     
-    # FEMALE
-    ME.mod.1.bv.lo.ndf.Btau.female <- ME.mod.1.bv.lo.ndf.Bind.female
-    ME.mod.2.bv.lo.ndf.Btau.female <- ME.mod.2.bv.lo.ndf.Bind.female
-    ME.mod.3.bv.lo.ndf.Btau.female <- ME.mod.3.bv.lo.ndf.Bind.female
+    ME.mod.4.bv.Btau.non.castr.male <- ME.mod.4.bv.Bind.non.castr.male
+    ME.mod.5.bv.Btau.non.castr.male <- ME.mod.5.bv.Bind.non.castr.male
+    ME.mod.6.bv.Btau.non.castr.male <- ME.mod.6.bv.Bind.non.castr.male
     
-    ME.mod.4.bv.lo.ndf.Btau.female <- ME.mod.4.bv.lo.ndf.Bind.female
-    ME.mod.5.bv.lo.ndf.Btau.female <- ME.mod.5.bv.lo.ndf.Bind.female
-    ME.mod.6.bv.lo.ndf.Btau.female <- ME.mod.6.bv.lo.ndf.Bind.female
-    
-    ME.mod.7.bv.lo.ndf.Btau.female <- ME.mod.7.bv.lo.ndf.Bind.female
-    ME.mod.8.bv.lo.ndf.Btau.female <- ME.mod.8.bv.lo.ndf.Bind.female
-    ME.mod.9.bv.lo.ndf.Btau.female <- ME.mod.9.bv.lo.ndf.Bind.female
-    
+    ME.mod.7.bv.Btau.non.castr.male <- ME.mod.7.bv.Bind.non.castr.male
+    ME.mod.8.bv.Btau.non.castr.male <- ME.mod.8.bv.Bind.non.castr.male
+    ME.mod.9.bv.Btau.non.castr.male <- ME.mod.9.bv.Bind.non.castr.male
     
     
-    # High NDF
-    # Bos indicus
-    # MALE
-    ME.mod.1.bv.hi.ndf.Bind.male <-  ME.mod.1.bv.lo.ndf.Bind.male
-    ME.mod.2.bv.hi.ndf.Bind.male <-  ME.mod.2.bv.lo.ndf.Bind.male
-    ME.mod.3.bv.hi.ndf.Bind.male <-  ME.mod.3.bv.lo.ndf.Bind.male
     
-    ME.mod.4.bv.hi.ndf.Bind.male <- ME.mod.4.bv.lo.ndf.Bind.male
-    ME.mod.5.bv.hi.ndf.Bind.male <- ME.mod.5.bv.lo.ndf.Bind.male
-    ME.mod.6.bv.hi.ndf.Bind.male <- ME.mod.6.bv.lo.ndf.Bind.male
+    # FEMALE - lactating
+    ME.mod.1.bv.Btau.lact.female <- ME.mod.1.bv.Bind.lact.female
+    ME.mod.2.bv.Btau.lact.female <- ME.mod.2.bv.Bind.lact.female
+    ME.mod.3.bv.Btau.lact.female <- ME.mod.3.bv.Bind.lact.female
     
-    ME.mod.7.bv.hi.ndf.Bind.male <- ME.mod.7.bv.lo.ndf.Bind.male
-    ME.mod.8.bv.hi.ndf.Bind.male <- ME.mod.8.bv.lo.ndf.Bind.male
-    ME.mod.9.bv.hi.ndf.Bind.male <- ME.mod.9.bv.lo.ndf.Bind.male
+    ME.mod.4.bv.Btau.lact.female <- ME.mod.4.bv.Bind.lact.female
+    ME.mod.5.bv.Btau.lact.female <- ME.mod.5.bv.Bind.lact.female
+    ME.mod.6.bv.Btau.lact.female <- ME.mod.6.bv.Bind.lact.female
     
+    ME.mod.7.bv.Btau.lact.female <- ME.mod.7.bv.Bind.lact.female
+    ME.mod.8.bv.Btau.lact.female <- ME.mod.8.bv.Bind.lact.female
+    ME.mod.9.bv.Btau.lact.female <- ME.mod.9.bv.Bind.lact.female
     
-    # FEMALE
-    ME.mod.1.bv.hi.ndf.Bind.female <-  ME.mod.1.bv.lo.ndf.Bind.female
-    ME.mod.2.bv.hi.ndf.Bind.female <- ME.mod.2.bv.lo.ndf.Bind.female
-    ME.mod.3.bv.hi.ndf.Bind.female <- ME.mod.3.bv.lo.ndf.Bind.female
+    # FEMALE - non -lactating
+    ME.mod.1.bv.Btau.non.lact.female <- ME.mod.1.bv.Bind.non.lact.female
+    ME.mod.2.bv.Btau.non.lact.female <- ME.mod.2.bv.Bind.non.lact.female
+    ME.mod.3.bv.Btau.non.lact.female <- ME.mod.3.bv.Bind.non.lact.female
     
-    ME.mod.4.bv.hi.ndf.Bind.female <- ME.mod.4.bv.lo.ndf.Bind.female
-    ME.mod.5.bv.hi.ndf.Bind.female <- ME.mod.5.bv.lo.ndf.Bind.female
-    ME.mod.6.bv.hi.ndf.Bind.female <- ME.mod.6.bv.lo.ndf.Bind.female
+    ME.mod.4.bv.Btau.non.lact.female <- ME.mod.4.bv.Bind.non.lact.female
+    ME.mod.5.bv.Btau.non.lact.female <- ME.mod.5.bv.Bind.non.lact.female
+    ME.mod.6.bv.Btau.non.lact.female <- ME.mod.6.bv.Bind.non.lact.female
     
-    ME.mod.7.bv.hi.ndf.Bind.female <- ME.mod.7.bv.lo.ndf.Bind.female
-    ME.mod.8.bv.hi.ndf.Bind.female <- ME.mod.8.bv.lo.ndf.Bind.female
-    ME.mod.9.bv.hi.ndf.Bind.female <- ME.mod.9.bv.lo.ndf.Bind.female
+    ME.mod.7.bv.Btau.non.lact.female <- ME.mod.7.bv.Bind.non.lact.female
+    ME.mod.8.bv.Btau.non.lact.female <- ME.mod.8.bv.Bind.non.lact.female
+    ME.mod.9.bv.Btau.non.lact.female <- ME.mod.9.bv.Bind.non.lact.female
     
-    # Crossbreds
-    # MALE
-    ME.mod.1.bv.hi.ndf.Btau.male <-  ME.mod.1.bv.lo.ndf.Btau.male
-    ME.mod.2.bv.hi.ndf.Btau.male <- ME.mod.2.bv.lo.ndf.Btau.male
-    ME.mod.3.bv.hi.ndf.Btau.male <- ME.mod.3.bv.lo.ndf.Btau.male
-    
-    ME.mod.4.bv.hi.ndf.Btau.male <- ME.mod.4.bv.lo.ndf.Btau.male
-    ME.mod.5.bv.hi.ndf.Btau.male <- ME.mod.5.bv.lo.ndf.Btau.male
-    ME.mod.6.bv.hi.ndf.Btau.male <- ME.mod.6.bv.lo.ndf.Btau.male
-    
-    ME.mod.7.bv.hi.ndf.Btau.male <- ME.mod.7.bv.lo.ndf.Btau.male
-    ME.mod.8.bv.hi.ndf.Btau.male <- ME.mod.8.bv.lo.ndf.Btau.male
-    ME.mod.9.bv.hi.ndf.Btau.male <- ME.mod.9.bv.lo.ndf.Btau.male
-    
-    
-    # FEMALE
-    ME.mod.1.bv.hi.ndf.Btau.female <-  ME.mod.1.bv.lo.ndf.Btau.female
-    ME.mod.2.bv.hi.ndf.Btau.female <-  ME.mod.2.bv.lo.ndf.Btau.female
-    ME.mod.3.bv.hi.ndf.Btau.female <-   ME.mod.3.bv.lo.ndf.Btau.female
-    
-    ME.mod.4.bv.hi.ndf.Btau.female <-   ME.mod.4.bv.lo.ndf.Btau.female
-    ME.mod.5.bv.hi.ndf.Btau.female <-   ME.mod.5.bv.lo.ndf.Btau.female
-    ME.mod.6.bv.hi.ndf.Btau.female <-   ME.mod.6.bv.lo.ndf.Btau.female
-    
-    ME.mod.7.bv.hi.ndf.Btau.female <-  ME.mod.7.bv.lo.ndf.Btau.female
-    ME.mod.8.bv.hi.ndf.Btau.female <-   ME.mod.8.bv.lo.ndf.Btau.female
-    ME.mod.9.bv.hi.ndf.Btau.female <-    ME.mod.9.bv.lo.ndf.Btau.female
     
   }  # MIXED EFFECTS
   
+
   
   
 } # BOVINES
@@ -512,17 +504,17 @@ AIC( scope.me)
 
 # LOW NDF
 # MALE
-mod.1.sp.lo.ndf.male <- as.formula(   feed_intake_g_d ~  bw_kg  + adg_kg_day  )
-mod.2.sp.lo.ndf.male <- as.formula(   feed_intake_g_d ~  bw_kg + adg_kg_day   )
-mod.3.sp.lo.ndf.male <- as.formula(  feed_intake_g_d  ~  bw_kg + adg_kg_day    )
+mod.1.sp.lo.ndf.male <- as.formula(   feed_intake_kg_d ~  bw_kg  + adg_kg_day  )
+mod.2.sp.lo.ndf.male <- as.formula(   feed_intake_kg_d ~  bw_kg + adg_kg_day   )
+mod.3.sp.lo.ndf.male <- as.formula(  feed_intake_kg_d  ~  bw_kg + adg_kg_day    )
 
-mod.4.sp.lo.ndf.male <- as.formula(   feed_intake_g_d  ~ bw_kg +  adg_kg_day +  ADF_nutrition + NDF_nutrition  )
-mod.5.sp.lo.ndf.male <- as.formula(   feed_intake_g_d ~  bw_kg +  adg_kg_day + CP_nutrition +  ADF_nutrition )
-mod.6.sp.lo.ndf.male <- as.formula(   feed_intake_g_d ~  bw_kg +  adg_kg_day + NDF_nutrition + CP_nutrition )
+mod.4.sp.lo.ndf.male <- as.formula(   feed_intake_kg_d  ~ bw_kg +  adg_kg_day +  ADF_nutrition + NDF_nutrition  )
+mod.5.sp.lo.ndf.male <- as.formula(   feed_intake_kg_d ~  bw_kg +  adg_kg_day + CP_nutrition +  ADF_nutrition )
+mod.6.sp.lo.ndf.male <- as.formula(   feed_intake_kg_d ~  bw_kg +  adg_kg_day + NDF_nutrition + CP_nutrition )
 
-mod.7.sp.lo.ndf.male <- as.formula(  feed_intake_g_d  ~  bw_kg +  adg_kg_day  +  adg_kg_day+ ADF_nutrition + Ash_nutrition  )
-mod.8.sp.lo.ndf.male <- as.formula(   feed_intake_g_d  ~ bw_kg +  adg_kg_day  +  adg_kg_day + ADF_nutrition  + NDF_nutrition + CP_nutrition )
-mod.9.sp.lo.ndf.male <- as.formula(   feed_intake_g_d  ~ bw_kg +  adg_kg_day +  adg_kg_day + Ash_nutrition  + CP_nutrition + ADF_nutrition  + NDF_nutrition)
+mod.7.sp.lo.ndf.male <- as.formula(  feed_intake_kg_d  ~  bw_kg +  adg_kg_day  +  adg_kg_day+ ADF_nutrition + Ash_nutrition  )
+mod.8.sp.lo.ndf.male <- as.formula(   feed_intake_kg_d  ~ bw_kg +  adg_kg_day  +  adg_kg_day + ADF_nutrition  + NDF_nutrition + CP_nutrition )
+mod.9.sp.lo.ndf.male <- as.formula(   feed_intake_kg_d  ~ bw_kg +  adg_kg_day +  adg_kg_day + Ash_nutrition  + CP_nutrition + ADF_nutrition  + NDF_nutrition)
 
 # FEMALE
 mod.1.sp.lo.ndf.female <-   mod.1.sp.lo.ndf.male
@@ -628,198 +620,195 @@ mod.9.gt.hi.ndf.female <- mod.9.sp.hi.ndf.female
 {
   model.cond <- d.reg.out$mod.class == model.class.GBR
   
-  # low NDF - B ind - male & d.reg.out$mod.class == model.class.GBR
-  d.reg.out[reg.out.cond.bv.lo.ndf.Bind.male & d.reg.out$mod.form == 1 &    model.cond , vn.formula] <- listify(  GBR.mod.1.bv.lo.ndf.Bind.male )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Bind.male & d.reg.out$mod.form == 2 &    model.cond, vn.formula] <- listify( GBR.mod.2.bv.lo.ndf.Bind.male )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Bind.male & d.reg.out$mod.form == 3 &    model.cond, vn.formula] <- listify( GBR.mod.3.bv.lo.ndf.Bind.male )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Bind.male & d.reg.out$mod.form == 4 &    model.cond, vn.formula] <- listify( GBR.mod.4.bv.lo.ndf.Bind.male )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Bind.male & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  GBR.mod.5.bv.lo.ndf.Bind.male )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Bind.male & d.reg.out$mod.form == 6 &    model.cond, vn.formula] <- listify( GBR.mod.6.bv.lo.ndf.Bind.male )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Bind.male & d.reg.out$mod.form == 7 &    model.cond, vn.formula] <- listify( GBR.mod.7.bv.lo.ndf.Bind.male )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Bind.male & d.reg.out$mod.form == 8 &    model.cond, vn.formula] <- listify( GBR.mod.8.bv.lo.ndf.Bind.male )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Bind.male & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( GBR.mod.9.bv.lo.ndf.Bind.male )
+  #  B ind - male castrates
+  d.reg.out[reg.out.cond.bv.Bind.castr.male & d.reg.out$mod.form == 1 &    model.cond , vn.formula] <- listify(  GBR.mod.1.bv.Bind.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.castr.male & d.reg.out$mod.form == 2 &    model.cond, vn.formula] <- listify( GBR.mod.2.bv.Bind.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.castr.male & d.reg.out$mod.form == 3 &    model.cond, vn.formula] <- listify( GBR.mod.3.bv.Bind.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.castr.male & d.reg.out$mod.form == 4 &    model.cond, vn.formula] <- listify( GBR.mod.4.bv.Bind.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.castr.male & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  GBR.mod.5.bv.Bind.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.castr.male & d.reg.out$mod.form == 6 &    model.cond, vn.formula] <- listify( GBR.mod.6.bv.Bind.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.castr.male & d.reg.out$mod.form == 7 &    model.cond, vn.formula] <- listify( GBR.mod.7.bv.Bind.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.castr.male & d.reg.out$mod.form == 8 &    model.cond, vn.formula] <- listify( GBR.mod.8.bv.Bind.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.castr.male & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( GBR.mod.9.bv.Bind.castr.male )
   
-  # low NDF - B ind - female
-  d.reg.out[reg.out.cond.bv.lo.ndf.Bind.female & d.reg.out$mod.form == 1 &    model.cond, vn.formula] <- listify(  GBR.mod.1.bv.lo.ndf.Bind.female )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Bind.female & d.reg.out$mod.form == 2 &    model.cond , vn.formula] <- listify( GBR.mod.2.bv.lo.ndf.Bind.female )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Bind.female & d.reg.out$mod.form == 3 &    model.cond , vn.formula] <- listify( GBR.mod.3.bv.lo.ndf.Bind.female )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Bind.female & d.reg.out$mod.form == 4 &    model.cond , vn.formula] <- listify( GBR.mod.4.bv.lo.ndf.Bind.female )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Bind.female & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  GBR.mod.5.bv.lo.ndf.Bind.female )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Bind.female & d.reg.out$mod.form == 6 &    model.cond , vn.formula] <- listify( GBR.mod.6.bv.lo.ndf.Bind.female )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Bind.female & d.reg.out$mod.form == 7 &    model.cond , vn.formula] <- listify( GBR.mod.7.bv.lo.ndf.Bind.female )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Bind.female & d.reg.out$mod.form == 8 &    model.cond , vn.formula] <- listify( GBR.mod.8.bv.lo.ndf.Bind.female )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Bind.female & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( GBR.mod.9.bv.lo.ndf.Bind.female )
+  #  B ind - male non-castrates
+  d.reg.out[reg.out.cond.bv.Bind.non.castr.male & d.reg.out$mod.form == 1 &    model.cond , vn.formula] <- listify(  GBR.mod.1.bv.Bind.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.non.castr.male & d.reg.out$mod.form == 2 &    model.cond, vn.formula] <- listify( GBR.mod.2.bv.Bind.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.non.castr.male & d.reg.out$mod.form == 3 &    model.cond, vn.formula] <- listify( GBR.mod.3.bv.Bind.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.non.castr.male & d.reg.out$mod.form == 4 &    model.cond, vn.formula] <- listify( GBR.mod.4.bv.Bind.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.non.castr.male & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  GBR.mod.5.bv.Bind.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.non.castr.male & d.reg.out$mod.form == 6 &    model.cond, vn.formula] <- listify( GBR.mod.6.bv.Bind.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.non.castr.male & d.reg.out$mod.form == 7 &    model.cond, vn.formula] <- listify( GBR.mod.7.bv.Bind.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.non.castr.male & d.reg.out$mod.form == 8 &    model.cond, vn.formula] <- listify( GBR.mod.8.bv.Bind.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.non.castr.male & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( GBR.mod.9.bv.Bind.non.castr.male )
   
+  #  B ind - lactating female
+  d.reg.out[reg.out.cond.bv.Bind.lact.female & d.reg.out$mod.form == 1 &    model.cond, vn.formula] <- listify(  GBR.mod.1.bv.Bind.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.lact.female & d.reg.out$mod.form == 2 &    model.cond , vn.formula] <- listify( GBR.mod.2.bv.Bind.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.lact.female & d.reg.out$mod.form == 3 &    model.cond , vn.formula] <- listify( GBR.mod.3.bv.Bind.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.lact.female & d.reg.out$mod.form == 4 &    model.cond , vn.formula] <- listify( GBR.mod.4.bv.Bind.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.lact.female & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  GBR.mod.5.bv.Bind.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.lact.female & d.reg.out$mod.form == 6 &    model.cond , vn.formula] <- listify( GBR.mod.6.bv.Bind.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.lact.female & d.reg.out$mod.form == 7 &    model.cond , vn.formula] <- listify( GBR.mod.7.bv.Bind.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.lact.female & d.reg.out$mod.form == 8 &    model.cond , vn.formula] <- listify( GBR.mod.8.bv.Bind.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.lact.female & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( GBR.mod.9.bv.Bind.lact.female )
   
-  
-  # low NDF - B tau - male
-  d.reg.out[reg.out.cond.bv.lo.ndf.Btau.male & d.reg.out$mod.form == 1 &    model.cond, vn.formula] <- listify(  GBR.mod.1.bv.lo.ndf.Btau.male )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Btau.male & d.reg.out$mod.form == 2  &    model.cond, vn.formula] <- listify( GBR.mod.2.bv.lo.ndf.Btau.male )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Btau.male & d.reg.out$mod.form == 3  &    model.cond, vn.formula] <- listify( GBR.mod.3.bv.lo.ndf.Btau.male )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Btau.male & d.reg.out$mod.form == 4 &    model.cond , vn.formula] <- listify( GBR.mod.4.bv.lo.ndf.Btau.male )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Btau.male & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  GBR.mod.5.bv.lo.ndf.Btau.male )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Btau.male & d.reg.out$mod.form == 6  &    model.cond, vn.formula] <- listify( GBR.mod.6.bv.lo.ndf.Btau.male )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Btau.male & d.reg.out$mod.form == 7  &    model.cond, vn.formula] <- listify( GBR.mod.7.bv.lo.ndf.Btau.male )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Btau.male & d.reg.out$mod.form == 8  &    model.cond, vn.formula] <- listify( GBR.mod.8.bv.lo.ndf.Btau.male )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Btau.male & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( GBR.mod.9.bv.lo.ndf.Btau.male )
-  
-  # low NDF - B tau - female
-  d.reg.out[reg.out.cond.bv.lo.ndf.Btau.female & d.reg.out$mod.form == 1 &    model.cond, vn.formula] <- listify(  GBR.mod.1.bv.lo.ndf.Btau.female )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Btau.female & d.reg.out$mod.form == 2 &    model.cond , vn.formula] <- listify( GBR.mod.2.bv.lo.ndf.Btau.female )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Btau.female & d.reg.out$mod.form == 3 &    model.cond , vn.formula] <- listify( GBR.mod.3.bv.lo.ndf.Btau.female )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Btau.female & d.reg.out$mod.form == 4  &    model.cond, vn.formula] <- listify( GBR.mod.4.bv.lo.ndf.Btau.female )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Btau.female & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  GBR.mod.5.bv.lo.ndf.Btau.female )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Btau.female & d.reg.out$mod.form == 6  &    model.cond, vn.formula] <- listify( GBR.mod.6.bv.lo.ndf.Btau.female )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Btau.female & d.reg.out$mod.form == 7  &    model.cond, vn.formula] <- listify( GBR.mod.7.bv.lo.ndf.Btau.female )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Btau.female & d.reg.out$mod.form == 8  &    model.cond, vn.formula] <- listify( GBR.mod.8.bv.lo.ndf.Btau.female )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Btau.female & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( GBR.mod.9.bv.lo.ndf.Btau.female )
+  #  B ind - non-lactating female
+  d.reg.out[reg.out.cond.bv.Bind.non.lact.female & d.reg.out$mod.form == 1 &    model.cond, vn.formula] <- listify(  GBR.mod.1.bv.Bind.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.non.lact.female & d.reg.out$mod.form == 2 &    model.cond , vn.formula] <- listify( GBR.mod.2.bv.Bind.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.non.lact.female & d.reg.out$mod.form == 3 &    model.cond , vn.formula] <- listify( GBR.mod.3.bv.Bind.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.non.lact.female & d.reg.out$mod.form == 4 &    model.cond , vn.formula] <- listify( GBR.mod.4.bv.Bind.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.non.lact.female & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  GBR.mod.5.bv.Bind.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.non.lact.female & d.reg.out$mod.form == 6 &    model.cond , vn.formula] <- listify( GBR.mod.6.bv.Bind.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.non.lact.female & d.reg.out$mod.form == 7 &    model.cond , vn.formula] <- listify( GBR.mod.7.bv.Bind.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.non.lact.female & d.reg.out$mod.form == 8 &    model.cond , vn.formula] <- listify( GBR.mod.8.bv.Bind.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.non.lact.female & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( GBR.mod.9.bv.Bind.non.lact.female )
   
   
-  # High NDF - B ind - male
-  d.reg.out[reg.out.cond.bv.hi.ndf.Bind.male & d.reg.out$mod.form == 1 &    model.cond, vn.formula] <- listify(  GBR.mod.1.bv.hi.ndf.Bind.male )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Bind.male & d.reg.out$mod.form == 2 &    model.cond , vn.formula] <- listify( GBR.mod.2.bv.hi.ndf.Bind.male )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Bind.male & d.reg.out$mod.form == 3  &    model.cond, vn.formula] <- listify( GBR.mod.3.bv.hi.ndf.Bind.male )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Bind.male & d.reg.out$mod.form == 4  &    model.cond, vn.formula] <- listify( GBR.mod.4.bv.hi.ndf.Bind.male )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Bind.male & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  GBR.mod.5.bv.hi.ndf.Bind.male )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Bind.male & d.reg.out$mod.form == 6  &    model.cond, vn.formula] <- listify( GBR.mod.6.bv.hi.ndf.Bind.male )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Bind.male & d.reg.out$mod.form == 7  &    model.cond, vn.formula] <- listify( GBR.mod.7.bv.hi.ndf.Bind.male )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Bind.male & d.reg.out$mod.form == 8  &    model.cond, vn.formula] <- listify( GBR.mod.8.bv.hi.ndf.Bind.male )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Bind.male & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( GBR.mod.9.bv.hi.ndf.Bind.male )
+  # B tau - castrated male
+  d.reg.out[reg.out.cond.bv.Btau.castr.male & d.reg.out$mod.form == 1 &    model.cond, vn.formula] <- listify(  GBR.mod.1.bv.Btau.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.castr.male & d.reg.out$mod.form == 2  &    model.cond, vn.formula] <- listify( GBR.mod.2.bv.Btau.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.castr.male & d.reg.out$mod.form == 3  &    model.cond, vn.formula] <- listify( GBR.mod.3.bv.Btau.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.castr.male & d.reg.out$mod.form == 4 &    model.cond , vn.formula] <- listify( GBR.mod.4.bv.Btau.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.castr.male & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  GBR.mod.5.bv.Btau.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.castr.male & d.reg.out$mod.form == 6  &    model.cond, vn.formula] <- listify( GBR.mod.6.bv.Btau.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.castr.male & d.reg.out$mod.form == 7  &    model.cond, vn.formula] <- listify( GBR.mod.7.bv.Btau.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.castr.male & d.reg.out$mod.form == 8  &    model.cond, vn.formula] <- listify( GBR.mod.8.bv.Btau.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.castr.male & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( GBR.mod.9.bv.Btau.castr.male )
   
-  # low NDF - B ind - female
-  d.reg.out[reg.out.cond.bv.hi.ndf.Bind.female & d.reg.out$mod.form == 1 &    model.cond, vn.formula] <- listify(  GBR.mod.1.bv.hi.ndf.Bind.female )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Bind.female & d.reg.out$mod.form == 2 &    model.cond , vn.formula] <- listify( GBR.mod.2.bv.hi.ndf.Bind.female )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Bind.female & d.reg.out$mod.form == 3  &    model.cond, vn.formula] <- listify( GBR.mod.3.bv.hi.ndf.Bind.female )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Bind.female & d.reg.out$mod.form == 4 &    model.cond , vn.formula] <- listify( GBR.mod.4.bv.hi.ndf.Bind.female )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Bind.female & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  GBR.mod.5.bv.hi.ndf.Bind.female )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Bind.female & d.reg.out$mod.form == 6  &    model.cond, vn.formula] <- listify( GBR.mod.6.bv.hi.ndf.Bind.female )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Bind.female & d.reg.out$mod.form == 7  &    model.cond, vn.formula] <- listify( GBR.mod.7.bv.hi.ndf.Bind.female )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Bind.female & d.reg.out$mod.form == 8  &    model.cond, vn.formula] <- listify( GBR.mod.8.bv.hi.ndf.Bind.female )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Bind.female & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( GBR.mod.9.bv.hi.ndf.Bind.female )
+  # Non castrated
+  d.reg.out[reg.out.cond.bv.Btau.non.castr.male & d.reg.out$mod.form == 1 &    model.cond, vn.formula] <- listify(  GBR.mod.1.bv.Btau.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.non.castr.male & d.reg.out$mod.form == 2  &    model.cond, vn.formula] <- listify( GBR.mod.2.bv.Btau.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.non.castr.male & d.reg.out$mod.form == 3  &    model.cond, vn.formula] <- listify( GBR.mod.3.bv.Btau.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.non.castr.male & d.reg.out$mod.form == 4 &    model.cond , vn.formula] <- listify( GBR.mod.4.bv.Btau.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.non.castr.male & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  GBR.mod.5.bv.Btau.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.non.castr.male & d.reg.out$mod.form == 6  &    model.cond, vn.formula] <- listify( GBR.mod.6.bv.Btau.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.non.castr.male & d.reg.out$mod.form == 7  &    model.cond, vn.formula] <- listify( GBR.mod.7.bv.Btau.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.non.castr.male & d.reg.out$mod.form == 8  &    model.cond, vn.formula] <- listify( GBR.mod.8.bv.Btau.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.non.castr.male & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( GBR.mod.9.bv.Btau.non.castr.male )
   
   
+  # B tau - lactating female
+  d.reg.out[reg.out.cond.bv.Btau.lact.female & d.reg.out$mod.form == 1 &    model.cond, vn.formula] <- listify(  GBR.mod.1.bv.Btau.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.lact.female & d.reg.out$mod.form == 2 &    model.cond , vn.formula] <- listify( GBR.mod.2.bv.Btau.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.lact.female & d.reg.out$mod.form == 3 &    model.cond , vn.formula] <- listify( GBR.mod.3.bv.Btau.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.lact.female & d.reg.out$mod.form == 4  &    model.cond, vn.formula] <- listify( GBR.mod.4.bv.Btau.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.lact.female & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  GBR.mod.5.bv.Btau.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.lact.female & d.reg.out$mod.form == 6  &    model.cond, vn.formula] <- listify( GBR.mod.6.bv.Btau.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.lact.female & d.reg.out$mod.form == 7  &    model.cond, vn.formula] <- listify( GBR.mod.7.bv.Btau.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.lact.female & d.reg.out$mod.form == 8  &    model.cond, vn.formula] <- listify( GBR.mod.8.bv.Btau.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.lact.female & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( GBR.mod.9.bv.Btau.lact.female )
   
-  # low NDF - B tau - male
-  d.reg.out[reg.out.cond.bv.hi.ndf.Btau.male & d.reg.out$mod.form == 1 &    model.cond, vn.formula] <- listify(  GBR.mod.1.bv.hi.ndf.Btau.male )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Btau.male & d.reg.out$mod.form == 2  &    model.cond, vn.formula] <- listify( GBR.mod.2.bv.hi.ndf.Btau.male )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Btau.male & d.reg.out$mod.form == 3  &    model.cond, vn.formula] <- listify( GBR.mod.3.bv.hi.ndf.Btau.male )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Btau.male & d.reg.out$mod.form == 4  &    model.cond, vn.formula] <- listify( GBR.mod.4.bv.hi.ndf.Btau.male )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Btau.male & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  GBR.mod.5.bv.hi.ndf.Btau.male )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Btau.male & d.reg.out$mod.form == 6  &    model.cond, vn.formula] <- listify( GBR.mod.6.bv.hi.ndf.Btau.male )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Btau.male & d.reg.out$mod.form == 7  &    model.cond, vn.formula] <- listify( GBR.mod.7.bv.hi.ndf.Btau.male )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Btau.male & d.reg.out$mod.form == 8  &    model.cond, vn.formula] <- listify( GBR.mod.8.bv.hi.ndf.Btau.male )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Btau.male & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( GBR.mod.9.bv.hi.ndf.Btau.male )
   
-  # low NDF - B ind - female
-  d.reg.out[reg.out.cond.bv.hi.ndf.Btau.female & d.reg.out$mod.form == 1 &    model.cond, vn.formula] <- listify(  GBR.mod.1.bv.hi.ndf.Btau.female )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Btau.female & d.reg.out$mod.form == 2  &    model.cond, vn.formula] <- listify( GBR.mod.2.bv.hi.ndf.Btau.female )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Btau.female & d.reg.out$mod.form == 3  &    model.cond, vn.formula] <- listify( GBR.mod.3.bv.hi.ndf.Btau.female )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Btau.female & d.reg.out$mod.form == 4  &    model.cond, vn.formula] <- listify( GBR.mod.4.bv.hi.ndf.Btau.female )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Btau.female & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  GBR.mod.5.bv.hi.ndf.Btau.female )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Btau.female & d.reg.out$mod.form == 6  &    model.cond, vn.formula] <- listify( GBR.mod.6.bv.hi.ndf.Btau.female )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Btau.female & d.reg.out$mod.form == 7  &    model.cond, vn.formula] <- listify( GBR.mod.7.bv.hi.ndf.Btau.female )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Btau.female & d.reg.out$mod.form == 8  &    model.cond, vn.formula] <- listify( GBR.mod.8.bv.hi.ndf.Btau.female )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Btau.female & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( GBR.mod.9.bv.hi.ndf.Btau.female )
+  # B tau - non-lactating female
+  d.reg.out[reg.out.cond.bv.Btau.non.lact.female & d.reg.out$mod.form == 1 &    model.cond, vn.formula] <- listify(  GBR.mod.1.bv.Btau.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.non.lact.female & d.reg.out$mod.form == 2 &    model.cond , vn.formula] <- listify( GBR.mod.2.bv.Btau.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.non.lact.female & d.reg.out$mod.form == 3 &    model.cond , vn.formula] <- listify( GBR.mod.3.bv.Btau.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.non.lact.female & d.reg.out$mod.form == 4  &    model.cond, vn.formula] <- listify( GBR.mod.4.bv.Btau.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.non.lact.female & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  GBR.mod.5.bv.Btau.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.non.lact.female & d.reg.out$mod.form == 6  &    model.cond, vn.formula] <- listify( GBR.mod.6.bv.Btau.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.non.lact.female & d.reg.out$mod.form == 7  &    model.cond, vn.formula] <- listify( GBR.mod.7.bv.Btau.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.non.lact.female & d.reg.out$mod.form == 8  &    model.cond, vn.formula] <- listify( GBR.mod.8.bv.Btau.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.non.lact.female & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( GBR.mod.9.bv.Btau.non.lact.female )
   
   
   }  # GRADIENT BOOSTING
   
 {
     model.cond <- d.reg.out$mod.class == model.class.ME
-    
-    # low NDF - B ind - male & d.reg.out$mod.class == model.class.ME
-    d.reg.out[reg.out.cond.bv.lo.ndf.Bind.male & d.reg.out$mod.form == 1 &    model.cond , vn.formula] <- listify(  ME.mod.1.bv.lo.ndf.Bind.male )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Bind.male & d.reg.out$mod.form == 2 &    model.cond, vn.formula] <- listify( ME.mod.2.bv.lo.ndf.Bind.male )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Bind.male & d.reg.out$mod.form == 3 &    model.cond, vn.formula] <- listify( ME.mod.3.bv.lo.ndf.Bind.male )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Bind.male & d.reg.out$mod.form == 4 &    model.cond, vn.formula] <- listify( ME.mod.4.bv.lo.ndf.Bind.male )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Bind.male & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  ME.mod.5.bv.lo.ndf.Bind.male )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Bind.male & d.reg.out$mod.form == 6 &    model.cond, vn.formula] <- listify( ME.mod.6.bv.lo.ndf.Bind.male )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Bind.male & d.reg.out$mod.form == 7 &    model.cond, vn.formula] <- listify( ME.mod.7.bv.lo.ndf.Bind.male )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Bind.male & d.reg.out$mod.form == 8 &    model.cond, vn.formula] <- listify( ME.mod.8.bv.lo.ndf.Bind.male )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Bind.male & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( ME.mod.9.bv.lo.ndf.Bind.male )
-    
-    # low NDF - B ind - female
-    d.reg.out[reg.out.cond.bv.lo.ndf.Bind.female & d.reg.out$mod.form == 1 &    model.cond, vn.formula] <- listify(  ME.mod.1.bv.lo.ndf.Bind.female )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Bind.female & d.reg.out$mod.form == 2 &    model.cond , vn.formula] <- listify( ME.mod.2.bv.lo.ndf.Bind.female )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Bind.female & d.reg.out$mod.form == 3 &    model.cond , vn.formula] <- listify( ME.mod.3.bv.lo.ndf.Bind.female )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Bind.female & d.reg.out$mod.form == 4 &    model.cond , vn.formula] <- listify( ME.mod.4.bv.lo.ndf.Bind.female )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Bind.female & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  ME.mod.5.bv.lo.ndf.Bind.female )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Bind.female & d.reg.out$mod.form == 6 &    model.cond , vn.formula] <- listify( ME.mod.6.bv.lo.ndf.Bind.female )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Bind.female & d.reg.out$mod.form == 7 &    model.cond , vn.formula] <- listify( ME.mod.7.bv.lo.ndf.Bind.female )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Bind.female & d.reg.out$mod.form == 8 &    model.cond , vn.formula] <- listify( ME.mod.8.bv.lo.ndf.Bind.female )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Bind.female & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( ME.mod.9.bv.lo.ndf.Bind.female )
-    
-    
-    
-    # low NDF - B tau - male
-    d.reg.out[reg.out.cond.bv.lo.ndf.Btau.male & d.reg.out$mod.form == 1 &    model.cond, vn.formula] <- listify(  ME.mod.1.bv.lo.ndf.Btau.male )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Btau.male & d.reg.out$mod.form == 2  &    model.cond, vn.formula] <- listify( ME.mod.2.bv.lo.ndf.Btau.male )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Btau.male & d.reg.out$mod.form == 3  &    model.cond, vn.formula] <- listify( ME.mod.3.bv.lo.ndf.Btau.male )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Btau.male & d.reg.out$mod.form == 4 &    model.cond , vn.formula] <- listify( ME.mod.4.bv.lo.ndf.Btau.male )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Btau.male & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  ME.mod.5.bv.lo.ndf.Btau.male )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Btau.male & d.reg.out$mod.form == 6  &    model.cond, vn.formula] <- listify( ME.mod.6.bv.lo.ndf.Btau.male )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Btau.male & d.reg.out$mod.form == 7  &    model.cond, vn.formula] <- listify( ME.mod.7.bv.lo.ndf.Btau.male )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Btau.male & d.reg.out$mod.form == 8  &    model.cond, vn.formula] <- listify( ME.mod.8.bv.lo.ndf.Btau.male )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Btau.male & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( ME.mod.9.bv.lo.ndf.Btau.male )
-    
-    # low NDF - B tau - female
-    d.reg.out[reg.out.cond.bv.lo.ndf.Btau.female & d.reg.out$mod.form == 1 &    model.cond, vn.formula] <- listify(  ME.mod.1.bv.lo.ndf.Btau.female )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Btau.female & d.reg.out$mod.form == 2 &    model.cond , vn.formula] <- listify( ME.mod.2.bv.lo.ndf.Btau.female )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Btau.female & d.reg.out$mod.form == 3 &    model.cond , vn.formula] <- listify( ME.mod.3.bv.lo.ndf.Btau.female )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Btau.female & d.reg.out$mod.form == 4  &    model.cond, vn.formula] <- listify( ME.mod.4.bv.lo.ndf.Btau.female )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Btau.female & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  ME.mod.5.bv.lo.ndf.Btau.female )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Btau.female & d.reg.out$mod.form == 6  &    model.cond, vn.formula] <- listify( ME.mod.6.bv.lo.ndf.Btau.female )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Btau.female & d.reg.out$mod.form == 7  &    model.cond, vn.formula] <- listify( ME.mod.7.bv.lo.ndf.Btau.female )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Btau.female & d.reg.out$mod.form == 8  &    model.cond, vn.formula] <- listify( ME.mod.8.bv.lo.ndf.Btau.female )
-    d.reg.out[reg.out.cond.bv.lo.ndf.Btau.female & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( ME.mod.9.bv.lo.ndf.Btau.female )
-    
-    
-    # High NDF - B ind - male
-    d.reg.out[reg.out.cond.bv.hi.ndf.Bind.male & d.reg.out$mod.form == 1 &    model.cond, vn.formula] <- listify(  ME.mod.1.bv.hi.ndf.Bind.male )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Bind.male & d.reg.out$mod.form == 2 &    model.cond , vn.formula] <- listify( ME.mod.2.bv.hi.ndf.Bind.male )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Bind.male & d.reg.out$mod.form == 3  &    model.cond, vn.formula] <- listify( ME.mod.3.bv.hi.ndf.Bind.male )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Bind.male & d.reg.out$mod.form == 4  &    model.cond, vn.formula] <- listify( ME.mod.4.bv.hi.ndf.Bind.male )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Bind.male & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  ME.mod.5.bv.hi.ndf.Bind.male )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Bind.male & d.reg.out$mod.form == 6  &    model.cond, vn.formula] <- listify( ME.mod.6.bv.hi.ndf.Bind.male )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Bind.male & d.reg.out$mod.form == 7  &    model.cond, vn.formula] <- listify( ME.mod.7.bv.hi.ndf.Bind.male )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Bind.male & d.reg.out$mod.form == 8  &    model.cond, vn.formula] <- listify( ME.mod.8.bv.hi.ndf.Bind.male )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Bind.male & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( ME.mod.9.bv.hi.ndf.Bind.male )
-    
-    # low NDF - B ind - female
-    d.reg.out[reg.out.cond.bv.hi.ndf.Bind.female & d.reg.out$mod.form == 1 &    model.cond, vn.formula] <- listify(  ME.mod.1.bv.hi.ndf.Bind.female )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Bind.female & d.reg.out$mod.form == 2 &    model.cond , vn.formula] <- listify( ME.mod.2.bv.hi.ndf.Bind.female )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Bind.female & d.reg.out$mod.form == 3  &    model.cond, vn.formula] <- listify( ME.mod.3.bv.hi.ndf.Bind.female )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Bind.female & d.reg.out$mod.form == 4 &    model.cond , vn.formula] <- listify( ME.mod.4.bv.hi.ndf.Bind.female )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Bind.female & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  ME.mod.5.bv.hi.ndf.Bind.female )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Bind.female & d.reg.out$mod.form == 6  &    model.cond, vn.formula] <- listify( ME.mod.6.bv.hi.ndf.Bind.female )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Bind.female & d.reg.out$mod.form == 7  &    model.cond, vn.formula] <- listify( ME.mod.7.bv.hi.ndf.Bind.female )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Bind.female & d.reg.out$mod.form == 8  &    model.cond, vn.formula] <- listify( ME.mod.8.bv.hi.ndf.Bind.female )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Bind.female & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( ME.mod.9.bv.hi.ndf.Bind.female )
-    
-    
-    
-    # low NDF - B tau - male
-    d.reg.out[reg.out.cond.bv.hi.ndf.Btau.male & d.reg.out$mod.form == 1 &    model.cond, vn.formula] <- listify(  ME.mod.1.bv.hi.ndf.Btau.male )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Btau.male & d.reg.out$mod.form == 2  &    model.cond, vn.formula] <- listify( ME.mod.2.bv.hi.ndf.Btau.male )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Btau.male & d.reg.out$mod.form == 3  &    model.cond, vn.formula] <- listify( ME.mod.3.bv.hi.ndf.Btau.male )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Btau.male & d.reg.out$mod.form == 4  &    model.cond, vn.formula] <- listify( ME.mod.4.bv.hi.ndf.Btau.male )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Btau.male & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  ME.mod.5.bv.hi.ndf.Btau.male )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Btau.male & d.reg.out$mod.form == 6  &    model.cond, vn.formula] <- listify( ME.mod.6.bv.hi.ndf.Btau.male )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Btau.male & d.reg.out$mod.form == 7  &    model.cond, vn.formula] <- listify( ME.mod.7.bv.hi.ndf.Btau.male )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Btau.male & d.reg.out$mod.form == 8  &    model.cond, vn.formula] <- listify( ME.mod.8.bv.hi.ndf.Btau.male )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Btau.male & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( ME.mod.9.bv.hi.ndf.Btau.male )
-    
-    # low NDF - B ind - female
-    d.reg.out[reg.out.cond.bv.hi.ndf.Btau.female & d.reg.out$mod.form == 1 &    model.cond, vn.formula] <- listify(  ME.mod.1.bv.hi.ndf.Btau.female )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Btau.female & d.reg.out$mod.form == 2  &    model.cond, vn.formula] <- listify( ME.mod.2.bv.hi.ndf.Btau.female )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Btau.female & d.reg.out$mod.form == 3  &    model.cond, vn.formula] <- listify( ME.mod.3.bv.hi.ndf.Btau.female )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Btau.female & d.reg.out$mod.form == 4  &    model.cond, vn.formula] <- listify( ME.mod.4.bv.hi.ndf.Btau.female )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Btau.female & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  ME.mod.5.bv.hi.ndf.Btau.female )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Btau.female & d.reg.out$mod.form == 6  &    model.cond, vn.formula] <- listify( ME.mod.6.bv.hi.ndf.Btau.female )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Btau.female & d.reg.out$mod.form == 7  &    model.cond, vn.formula] <- listify( ME.mod.7.bv.hi.ndf.Btau.female )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Btau.female & d.reg.out$mod.form == 8  &    model.cond, vn.formula] <- listify( ME.mod.8.bv.hi.ndf.Btau.female )
-    d.reg.out[reg.out.cond.bv.hi.ndf.Btau.female & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( ME.mod.9.bv.hi.ndf.Btau.female )
-    
+  
+  #  B ind - male castrates
+  d.reg.out[reg.out.cond.bv.Bind.castr.male & d.reg.out$mod.form == 1 &    model.cond , vn.formula] <- listify(  ME.mod.1.bv.Bind.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.castr.male & d.reg.out$mod.form == 2 &    model.cond, vn.formula] <- listify( ME.mod.2.bv.Bind.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.castr.male & d.reg.out$mod.form == 3 &    model.cond, vn.formula] <- listify( ME.mod.3.bv.Bind.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.castr.male & d.reg.out$mod.form == 4 &    model.cond, vn.formula] <- listify( ME.mod.4.bv.Bind.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.castr.male & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  ME.mod.5.bv.Bind.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.castr.male & d.reg.out$mod.form == 6 &    model.cond, vn.formula] <- listify( ME.mod.6.bv.Bind.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.castr.male & d.reg.out$mod.form == 7 &    model.cond, vn.formula] <- listify( ME.mod.7.bv.Bind.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.castr.male & d.reg.out$mod.form == 8 &    model.cond, vn.formula] <- listify( ME.mod.8.bv.Bind.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.castr.male & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( ME.mod.9.bv.Bind.castr.male )
+  
+  #  B ind - male non-castrates
+  d.reg.out[reg.out.cond.bv.Bind.non.castr.male & d.reg.out$mod.form == 1 &    model.cond , vn.formula] <- listify(  ME.mod.1.bv.Bind.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.non.castr.male & d.reg.out$mod.form == 2 &    model.cond, vn.formula] <- listify( ME.mod.2.bv.Bind.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.non.castr.male & d.reg.out$mod.form == 3 &    model.cond, vn.formula] <- listify( ME.mod.3.bv.Bind.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.non.castr.male & d.reg.out$mod.form == 4 &    model.cond, vn.formula] <- listify( ME.mod.4.bv.Bind.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.non.castr.male & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  ME.mod.5.bv.Bind.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.non.castr.male & d.reg.out$mod.form == 6 &    model.cond, vn.formula] <- listify( ME.mod.6.bv.Bind.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.non.castr.male & d.reg.out$mod.form == 7 &    model.cond, vn.formula] <- listify( ME.mod.7.bv.Bind.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.non.castr.male & d.reg.out$mod.form == 8 &    model.cond, vn.formula] <- listify( ME.mod.8.bv.Bind.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Bind.non.castr.male & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( ME.mod.9.bv.Bind.non.castr.male )
+  
+  #  B ind - lactating female
+  d.reg.out[reg.out.cond.bv.Bind.lact.female & d.reg.out$mod.form == 1 &    model.cond, vn.formula] <- listify(  ME.mod.1.bv.Bind.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.lact.female & d.reg.out$mod.form == 2 &    model.cond , vn.formula] <- listify( ME.mod.2.bv.Bind.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.lact.female & d.reg.out$mod.form == 3 &    model.cond , vn.formula] <- listify( ME.mod.3.bv.Bind.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.lact.female & d.reg.out$mod.form == 4 &    model.cond , vn.formula] <- listify( ME.mod.4.bv.Bind.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.lact.female & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  ME.mod.5.bv.Bind.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.lact.female & d.reg.out$mod.form == 6 &    model.cond , vn.formula] <- listify( ME.mod.6.bv.Bind.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.lact.female & d.reg.out$mod.form == 7 &    model.cond , vn.formula] <- listify( ME.mod.7.bv.Bind.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.lact.female & d.reg.out$mod.form == 8 &    model.cond , vn.formula] <- listify( ME.mod.8.bv.Bind.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.lact.female & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( ME.mod.9.bv.Bind.lact.female )
+  
+  #  B ind - non-lactating female
+  d.reg.out[reg.out.cond.bv.Bind.non.lact.female & d.reg.out$mod.form == 1 &    model.cond, vn.formula] <- listify(  ME.mod.1.bv.Bind.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.non.lact.female & d.reg.out$mod.form == 2 &    model.cond , vn.formula] <- listify( ME.mod.2.bv.Bind.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.non.lact.female & d.reg.out$mod.form == 3 &    model.cond , vn.formula] <- listify( ME.mod.3.bv.Bind.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.non.lact.female & d.reg.out$mod.form == 4 &    model.cond , vn.formula] <- listify( ME.mod.4.bv.Bind.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.non.lact.female & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  ME.mod.5.bv.Bind.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.non.lact.female & d.reg.out$mod.form == 6 &    model.cond , vn.formula] <- listify( ME.mod.6.bv.Bind.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.non.lact.female & d.reg.out$mod.form == 7 &    model.cond , vn.formula] <- listify( ME.mod.7.bv.Bind.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.non.lact.female & d.reg.out$mod.form == 8 &    model.cond , vn.formula] <- listify( ME.mod.8.bv.Bind.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Bind.non.lact.female & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( ME.mod.9.bv.Bind.non.lact.female )
+  
+  
+  # B tau - castrated male
+  d.reg.out[reg.out.cond.bv.Btau.castr.male & d.reg.out$mod.form == 1 &    model.cond, vn.formula] <- listify(  ME.mod.1.bv.Btau.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.castr.male & d.reg.out$mod.form == 2  &    model.cond, vn.formula] <- listify( ME.mod.2.bv.Btau.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.castr.male & d.reg.out$mod.form == 3  &    model.cond, vn.formula] <- listify( ME.mod.3.bv.Btau.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.castr.male & d.reg.out$mod.form == 4 &    model.cond , vn.formula] <- listify( ME.mod.4.bv.Btau.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.castr.male & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  ME.mod.5.bv.Btau.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.castr.male & d.reg.out$mod.form == 6  &    model.cond, vn.formula] <- listify( ME.mod.6.bv.Btau.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.castr.male & d.reg.out$mod.form == 7  &    model.cond, vn.formula] <- listify( ME.mod.7.bv.Btau.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.castr.male & d.reg.out$mod.form == 8  &    model.cond, vn.formula] <- listify( ME.mod.8.bv.Btau.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.castr.male & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( ME.mod.9.bv.Btau.castr.male )
+  
+  # Non castrated
+  d.reg.out[reg.out.cond.bv.Btau.non.castr.male & d.reg.out$mod.form == 1 &    model.cond, vn.formula] <- listify(  ME.mod.1.bv.Btau.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.non.castr.male & d.reg.out$mod.form == 2  &    model.cond, vn.formula] <- listify( ME.mod.2.bv.Btau.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.non.castr.male & d.reg.out$mod.form == 3  &    model.cond, vn.formula] <- listify( ME.mod.3.bv.Btau.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.non.castr.male & d.reg.out$mod.form == 4 &    model.cond , vn.formula] <- listify( ME.mod.4.bv.Btau.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.non.castr.male & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  ME.mod.5.bv.Btau.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.non.castr.male & d.reg.out$mod.form == 6  &    model.cond, vn.formula] <- listify( ME.mod.6.bv.Btau.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.non.castr.male & d.reg.out$mod.form == 7  &    model.cond, vn.formula] <- listify( ME.mod.7.bv.Btau.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.non.castr.male & d.reg.out$mod.form == 8  &    model.cond, vn.formula] <- listify( ME.mod.8.bv.Btau.non.castr.male )
+  d.reg.out[reg.out.cond.bv.Btau.non.castr.male & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( ME.mod.9.bv.Btau.non.castr.male )
+  
+  
+  # B tau - lactating female
+  d.reg.out[reg.out.cond.bv.Btau.lact.female & d.reg.out$mod.form == 1 &    model.cond, vn.formula] <- listify(  ME.mod.1.bv.Btau.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.lact.female & d.reg.out$mod.form == 2 &    model.cond , vn.formula] <- listify( ME.mod.2.bv.Btau.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.lact.female & d.reg.out$mod.form == 3 &    model.cond , vn.formula] <- listify( ME.mod.3.bv.Btau.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.lact.female & d.reg.out$mod.form == 4  &    model.cond, vn.formula] <- listify( ME.mod.4.bv.Btau.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.lact.female & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  ME.mod.5.bv.Btau.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.lact.female & d.reg.out$mod.form == 6  &    model.cond, vn.formula] <- listify( ME.mod.6.bv.Btau.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.lact.female & d.reg.out$mod.form == 7  &    model.cond, vn.formula] <- listify( ME.mod.7.bv.Btau.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.lact.female & d.reg.out$mod.form == 8  &    model.cond, vn.formula] <- listify( ME.mod.8.bv.Btau.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.lact.female & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( ME.mod.9.bv.Btau.lact.female )
+  
+  
+  # B tau - non-lactating female
+  d.reg.out[reg.out.cond.bv.Btau.non.lact.female & d.reg.out$mod.form == 1 &    model.cond, vn.formula] <- listify(  ME.mod.1.bv.Btau.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.non.lact.female & d.reg.out$mod.form == 2 &    model.cond , vn.formula] <- listify( ME.mod.2.bv.Btau.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.non.lact.female & d.reg.out$mod.form == 3 &    model.cond , vn.formula] <- listify( ME.mod.3.bv.Btau.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.non.lact.female & d.reg.out$mod.form == 4  &    model.cond, vn.formula] <- listify( ME.mod.4.bv.Btau.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.non.lact.female & d.reg.out$mod.form == 5 &    model.cond, vn.formula] <- listify(  ME.mod.5.bv.Btau.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.non.lact.female & d.reg.out$mod.form == 6  &    model.cond, vn.formula] <- listify( ME.mod.6.bv.Btau.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.non.lact.female & d.reg.out$mod.form == 7  &    model.cond, vn.formula] <- listify( ME.mod.7.bv.Btau.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.non.lact.female & d.reg.out$mod.form == 8  &    model.cond, vn.formula] <- listify( ME.mod.8.bv.Btau.non.lact.female )
+  d.reg.out[reg.out.cond.bv.Btau.non.lact.female & d.reg.out$mod.form == 9 &    model.cond, vn.formula] <- listify( ME.mod.9.bv.Btau.non.lact.female )
+  
+  
     
   }  # MIXED EFFECTS
   
@@ -827,7 +816,7 @@ mod.9.gt.hi.ndf.female <- mod.9.sp.hi.ndf.female
 
 
 
-{
+if (FALSE) {
   # Sheep low NDF male
   d.reg.out[reg.out.cond.shp.lo.ndf.male & d.reg.out$mod.form == 1, vn.formula] <- listify(  mod.1.sp.lo.ndf.male )
   d.reg.out[reg.out.cond.shp.lo.ndf.male & d.reg.out$mod.form == 2 , vn.formula] <- listify( mod.2.sp.lo.ndf.male )
@@ -876,7 +865,7 @@ mod.9.gt.hi.ndf.female <- mod.9.sp.hi.ndf.female
   
 } # SHEEP
 
-{
+if (FALSE) {
   
   d.reg.out[ reg.out.cond.gt.lo.ndf.male & d.reg.out$mod.form == 1, vn.formula] <- listify( mod.1.gt.lo.ndf.male)
   d.reg.out[ reg.out.cond.gt.lo.ndf.male  & d.reg.out$mod.form == 2, vn.formula] <-  listify( mod.2.gt.lo.ndf.male)

@@ -3,44 +3,35 @@
 { 
   
   
-  # If NDF categories are merged into one, all values get collapsed into 'low' category
-if (  n.ndf == 1 ) { d.reg.in$ndf.level <- ndf.lev.lo }
+{
   
-
-d.reg.in.min.vars <-  ( !is.na(d.reg.in$feed_intake_g_d) & !is.na(d.reg.in$bw_kg) &  !is.na(d.reg.in$adg_kg_day) &  !is.na(d.reg.in$Sample.size)  )
+d.reg.in.min.vars <-  ( !is.na(d.reg.in$feed_intake_g_d) & !is.na(d.reg.in$bw_kg) &  !is.na(d.reg.in$adg_kg_day) &  !is.na(d.reg.in$Sample.size)  & !is.na(d.reg.in$prod.sys ))
   
 
 d.reg.in.dont.exclude <- ( d.reg.in.min.vars )
   
   # handle outliers
-  cnd.sp.lo.ndf.male.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.sheep  & d.reg.in$sex %in% sex.male & d.reg.in$ndf.level == ndf.lev.lo & d.reg.in.dont.exclude & !is.na(d.reg.in$ndf.level)) 
-  cnd.sp.lo.ndf.female.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.sheep  & d.reg.in$sex %in% sex.female & d.reg.in$ndf.level == ndf.lev.lo & d.reg.in.dont.exclude & !is.na(d.reg.in$ndf.level)) 
+  cnd.sp.male.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.sheep  & d.reg.in$sex %in% sex.male &  d.reg.in.dont.exclude ) 
+  cnd.sp.female.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.sheep  & d.reg.in$sex %in% sex.female &  d.reg.in.dont.exclude ) 
   
-  cnd.sp.hi.ndf.male.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.sheep & d.reg.in$sex %in% sex.male  & d.reg.in$ndf.level == ndf.lev.hi & d.reg.in.dont.exclude & !is.na(d.reg.in$ndf.level)) 
-  cnd.sp.hi.ndf.female.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.sheep &d.reg.in$sex %in% sex.female & d.reg.in$ndf.level == ndf.lev.hi & d.reg.in.dont.exclude & !is.na(d.reg.in$ndf.level)) 
-  
-  cnd.gt.lo.ndf.male.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.goat & d.reg.in$sex %in% sex.male  & d.reg.in$ndf.level == ndf.lev.lo & d.reg.in.dont.exclude & !is.na(d.reg.in$ndf.level)) 
-  cnd.gt.lo.ndf.female.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.goat & d.reg.in$sex %in% sex.female & d.reg.in$ndf.level == ndf.lev.lo & d.reg.in.dont.exclude & !is.na(d.reg.in$ndf.level)) 
-  
-  cnd.gt.hi.ndf.male.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.goat & d.reg.in$sex %in% sex.male  & d.reg.in$ndf.level == ndf.lev.hi & d.reg.in.dont.exclude & !is.na(d.reg.in$ndf.level)) 
-  cnd.gt.hi.ndf.female.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.goat & d.reg.in$sex %in% sex.female & d.reg.in$ndf.level == ndf.lev.hi & d.reg.in.dont.exclude & !is.na(d.reg.in$ndf.level)) 
+  cnd.gt.male.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.goat & d.reg.in$sex %in% sex.male  &  d.reg.in.dont.exclude ) 
+  cnd.gt.female.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.goat & d.reg.in$sex %in% sex.female & d.reg.in.dont.exclude) 
   
   # Bovines
-  cnd.bv.lo.ndf.Bind.male.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.cattle & d.reg.in$sex %in% sex.male  & d.reg.in$ndf.level == ndf.lev.lo & d.reg.in$breed.type %in% breed.indig & d.reg.in.dont.exclude & !is.na(d.reg.in$ndf.level)) 
-  cnd.bv.lo.ndf.Btau.male.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.cattle & d.reg.in$sex %in% sex.male  & d.reg.in$ndf.level == ndf.lev.lo & d.reg.in$breed.type %in% breed.cbred & d.reg.in.dont.exclude & !is.na(d.reg.in$ndf.level)) 
+  cnd.bv.Bind.castr.male.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.cattle & d.reg.in$sex %in% sex.male  &  d.reg.in$is_castrate  & d.reg.in$breed.type %in% breed.indig & d.reg.in.dont.exclude ) 
+  cnd.bv.Bind.non.castr.male.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.cattle & d.reg.in$sex %in% sex.male  &  !d.reg.in$is_castrate  & d.reg.in$breed.type %in% breed.indig & d.reg.in.dont.exclude ) 
   
-  cnd.bv.lo.ndf.Bind.female.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.cattle & d.reg.in$sex %in% sex.female & d.reg.in$ndf.level == ndf.lev.lo & d.reg.in$breed.type  %in% breed.indig & d.reg.in.dont.exclude & !is.na(d.reg.in$ndf.level)) 
-  cnd.bv.lo.ndf.Btau.female.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.cattle & d.reg.in$sex %in% sex.female  & d.reg.in$ndf.level == ndf.lev.lo & d.reg.in$breed.type  %in% breed.cbred & d.reg.in.dont.exclude & !is.na(d.reg.in$ndf.level)) 
-  
-  cnd.bv.hi.ndf.Bind.male.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.cattle & d.reg.in$sex %in% sex.male  & d.reg.in$ndf.level == ndf.lev.hi & d.reg.in$breed.type %in% breed.indig & d.reg.in.dont.exclude & !is.na(d.reg.in$ndf.level)) 
-  cnd.bv.hi.ndf.Btau.male.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.cattle & d.reg.in$sex %in% sex.male  & d.reg.in$ndf.level == ndf.lev.hi & d.reg.in$breed.type %in% breed.cbred & d.reg.in.dont.exclude & !is.na(d.reg.in$ndf.level)) 
-  
-  cnd.bv.hi.ndf.Bind.female.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.cattle & d.reg.in$sex %in% sex.female  & d.reg.in$ndf.level == ndf.lev.hi & d.reg.in$breed.type %in% breed.indig & d.reg.in.dont.exclude & !is.na(d.reg.in$ndf.level)) 
-  cnd.bv.hi.ndf.Btau.female.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.cattle & d.reg.in$sex %in% sex.female  & d.reg.in$ndf.level == ndf.lev.hi & d.reg.in$breed.type  %in% breed.cbred & d.reg.in.dont.exclude & !is.na(d.reg.in$ndf.level)) 
+  cnd.bv.Btau.castr.male.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.cattle & d.reg.in$sex %in% sex.male  &  d.reg.in$is_castrate  &  d.reg.in$breed.type %in% breed.cbred & d.reg.in.dont.exclude ) 
+  cnd.bv.Btau.non.castr.male.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.cattle & d.reg.in$sex %in% sex.male  &  !d.reg.in$is_castrate  &  d.reg.in$breed.type %in% breed.cbred & d.reg.in.dont.exclude ) 
   
   
-
-
+  cnd.bv.Bind.lact.female.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.cattle & d.reg.in$sex %in% sex.female & d.reg.in$is_lactating    &  d.reg.in$breed.type  %in% breed.indig & d.reg.in.dont.exclude ) 
+  cnd.bv.Bind.non.lact.female.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.cattle & d.reg.in$sex %in% sex.female & !d.reg.in$is_lactating   & d.reg.in$breed.type  %in% breed.indig & d.reg.in.dont.exclude ) 
+  
+  cnd.bv.Btau.lact.female.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.cattle & d.reg.in$sex %in% sex.female  & d.reg.in$is_lactating  & d.reg.in$breed.type  %in% breed.cbred & d.reg.in.dont.exclude ) 
+  cnd.bv.Btau.non.lact.female.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.cattle & d.reg.in$sex %in% sex.female & !d.reg.in$is_lactating   & d.reg.in$breed.type  %in% breed.cbred & d.reg.in.dont.exclude ) 
+  
+  
 
   #  ~ ~ - - - - - - Outlier control --
   d.reg.in[,ol.status.residual.method.var.name] <- FALSE
@@ -49,31 +40,25 @@ d.reg.in.dont.exclude <- ( d.reg.in.min.vars )
   # Categorize rows according to outlier method -- regression residual method
   if (  remove.outliers & remove.outliers.residual.method  ) { 
     
-  d.reg.in <- ols.status.residual.method( cnd.sp.lo.ndf.male.pre.ol )
-  d.reg.in <- ols.status.residual.method( cnd.sp.lo.ndf.female.pre.ol )
+  d.reg.in <- ols.status.residual.method( cnd.sp.male.pre.ol )
+  d.reg.in <- ols.status.residual.method( cnd.sp.female.pre.ol )
   
-  d.reg.in <- ols.status.residual.method( cnd.sp.hi.ndf.male.pre.ol )
-  d.reg.in <- ols.status.residual.method( cnd.sp.hi.ndf.female.pre.ol )
+  d.reg.in <- ols.status.residual.method( cnd.gt.male.pre.ol )
+  d.reg.in <- ols.status.residual.method( cnd.gt.female.pre.ol )
   
-  d.reg.in <- ols.status.residual.method( cnd.gt.lo.ndf.male.pre.ol )
-  d.reg.in <- ols.status.residual.method( cnd.gt.lo.ndf.female.pre.ol )
-  
-  d.reg.in <- ols.status.residual.method( cnd.gt.hi.ndf.male.pre.ol )
-  d.reg.in <- ols.status.residual.method( cnd.gt.hi.ndf.female.pre.ol )
   
   # Bovines 
-  d.reg.in <- ols.status.residual.method( cnd.bv.lo.ndf.Bind.male.pre.ol )
-  d.reg.in <- ols.status.residual.method( cnd.bv.lo.ndf.Btau.male.pre.ol )
+  d.reg.in <- ols.status.residual.method( cnd.bv.Bind.castr.male.pre.ol )
+  d.reg.in <- ols.status.residual.method( cnd.bv.Bind.non.castr.male.pre.ol )
   
-  d.reg.in <- ols.status.residual.method( cnd.bv.lo.ndf.Bind.female.pre.ol )
-  d.reg.in <- ols.status.residual.method( cnd.bv.lo.ndf.Btau.female.pre.ol )
+  d.reg.in <- ols.status.residual.method( cnd.bv.Btau.castr.male.pre.ol )
+  d.reg.in <- ols.status.residual.method( cnd.bv.Btau.non.castr.male.pre.ol )
   
-  d.reg.in <- ols.status.residual.method( cnd.bv.hi.ndf.Bind.male.pre.ol )
-  d.reg.in <- ols.status.residual.method( cnd.bv.hi.ndf.Btau.male.pre.ol )
+  d.reg.in <- ols.status.residual.method( cnd.bv.Bind.lact.female.pre.ol )
+  d.reg.in <- ols.status.residual.method( cnd.bv.Bind.non.lact.female.pre.ol )
   
-  d.reg.in <- ols.status.residual.method( cnd.bv.hi.ndf.Bind.female.pre.ol )
-  d.reg.in <- ols.status.residual.method( cnd.bv.hi.ndf.Btau.female.pre.ol )
-  
+  d.reg.in <- ols.status.residual.method( cnd.bv.Btau.lact.female.pre.ol )
+  d.reg.in <- ols.status.residual.method( cnd.bv.Btau.non.lact.female.pre.ol )
   
   }
   
@@ -81,98 +66,81 @@ d.reg.in.dont.exclude <- ( d.reg.in.min.vars )
   
   if (  remove.outliers & remove.outliers.range.method ){ 
     
-  d.reg.in <- ols.status.variable.range.method( cnd.sp.lo.ndf.male.pre.ol )
-  d.reg.in <- ols.status.variable.range.method( cnd.sp.lo.ndf.female.pre.ol )
+  d.reg.in <- ols.status.variable.range.method( cnd.sp.male.pre.ol )
+  d.reg.in <- ols.status.variable.range.method( cnd.sp.female.pre.ol )
   
-  d.reg.in <- ols.status.variable.range.method( cnd.sp.hi.ndf.male.pre.ol )
-  d.reg.in <- ols.status.variable.range.method( cnd.sp.hi.ndf.female.pre.ol )
   
-  d.reg.in <- ols.status.variable.range.method( cnd.gt.lo.ndf.male.pre.ol )
-  d.reg.in <- ols.status.variable.range.method( cnd.gt.lo.ndf.female.pre.ol )
+  d.reg.in <- ols.status.variable.range.method( cnd.gt.male.pre.ol )
+  d.reg.in <- ols.status.variable.range.method( cnd.gt.female.pre.ol )
   
-  d.reg.in <- ols.status.variable.range.method( cnd.gt.hi.ndf.male.pre.ol )
-  d.reg.in <- ols.status.variable.range.method( cnd.gt.hi.ndf.female.pre.ol )
   
   # Bovines 
-  d.reg.in <- ols.status.variable.range.method( cnd.bv.lo.ndf.Bind.male.pre.ol )
-  d.reg.in <- ols.status.variable.range.method( cnd.bv.lo.ndf.Btau.male.pre.ol )
+  d.reg.in <- ols.status.variable.range.method( cnd.bv.Bind.castr.male.pre.ol)
+  d.reg.in <- ols.status.variable.range.method( cnd.bv.Bind.non.castr.male.pre.ol)
   
-  d.reg.in <- ols.status.variable.range.method( cnd.bv.lo.ndf.Bind.female.pre.ol )
-  d.reg.in <- ols.status.variable.range.method( cnd.bv.lo.ndf.Btau.female.pre.ol )
+  d.reg.in <- ols.status.variable.range.method( cnd.bv.Btau.castr.male.pre.ol )
+  d.reg.in <- ols.status.variable.range.method( cnd.bv.Btau.non.castr.male.pre.ol )
   
-  d.reg.in <- ols.status.variable.range.method( cnd.bv.hi.ndf.Bind.male.pre.ol )
-  d.reg.in <- ols.status.variable.range.method( cnd.bv.hi.ndf.Btau.male.pre.ol )
+  d.reg.in <- ols.status.variable.range.method( cnd.bv.Bind.lact.female.pre.ol )
+  d.reg.in <- ols.status.variable.range.method( cnd.bv.Bind.non.lact.female.pre.ol )
   
-  d.reg.in <- ols.status.variable.range.method( cnd.bv.hi.ndf.Bind.female.pre.ol )
-  d.reg.in <- ols.status.variable.range.method( cnd.bv.hi.ndf.Btau.female.pre.ol )
+  d.reg.in <- ols.status.variable.range.method( cnd.bv.Btau.lact.female.pre.ol )
+  d.reg.in <- ols.status.variable.range.method( cnd.bv.Btau.non.lact.female.pre.ol )
   
   
   }
   
   d.reg.in.variable.redfd <<- ( d.reg.in$NDF_digest.redf | d.reg.in$NDF_nutrition.redf ) 
   
-  cnd.sp.lo.ndf.male <- (cnd.sp.lo.ndf.male.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
-  cnd.sp.lo.ndf.female <- (cnd.sp.lo.ndf.female.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
+  cnd.sp.male <- (cnd.sp.male.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
+  cnd.sp.female <- (cnd.sp.female.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
   
-  cnd.sp.hi.ndf.male <- (cnd.sp.hi.ndf.male.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
-  cnd.sp.hi.ndf.female <- (cnd.sp.hi.ndf.female.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
-  
-  cnd.gt.lo.ndf.male <- (cnd.gt.lo.ndf.male.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
-  cnd.gt.lo.ndf.female <- (cnd.gt.lo.ndf.female.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
-  
-  cnd.gt.hi.ndf.male <- (cnd.gt.hi.ndf.male.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
-  cnd.gt.hi.ndf.female <- (cnd.gt.hi.ndf.female.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
+  cnd.gt.male <- (cnd.gt.male.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
+  cnd.gt.female <- (cnd.gt.female.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
   
   # Bovines
-  cnd.bv.lo.ndf.Bind.male <- (cnd.bv.lo.ndf.Bind.male.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
-  cnd.bv.lo.ndf.Btau.male <- (cnd.bv.lo.ndf.Btau.male.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
+  cnd.bv.Bind.castr.male <- (cnd.bv.Bind.castr.male.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
+  cnd.bv.Bind.non.castr.male <- (cnd.bv.Bind.non.castr.male.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
   
-  cnd.bv.lo.ndf.Bind.female <- (cnd.bv.lo.ndf.Bind.female.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
-  cnd.bv.lo.ndf.Btau.female <- (cnd.bv.lo.ndf.Btau.female.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
   
-  cnd.bv.hi.ndf.Bind.male <- (cnd.bv.hi.ndf.Bind.male.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
-  cnd.bv.hi.ndf.Btau.male <- (cnd.bv.hi.ndf.Btau.male.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
+  cnd.bv.Btau.castr.male <- (cnd.bv.Btau.castr.male.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
+  cnd.bv.Btau.non.castr.male <- (cnd.bv.Btau.non.castr.male.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
   
-  cnd.bv.hi.ndf.Bind.female <- (cnd.bv.hi.ndf.Bind.female.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
-  cnd.bv.hi.ndf.Btau.female <- (cnd.bv.hi.ndf.Btau.female.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
+  
+  cnd.bv.Bind.lact.female <- (cnd.bv.Bind.lact.female.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
+  cnd.bv.Bind.non.lact.female <- (cnd.bv.Bind.non.lact.female.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
+  
+  cnd.bv.Btau.lact.female <- (cnd.bv.Btau.lact.female.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
+  cnd.bv.Btau.non.lact.female <- (cnd.bv.Btau.non.lact.female.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
   
 
-  
   if ( include.redf ){
     
-    cnd.sp.lo.ndf.male <- (cnd.sp.lo.ndf.male  & !d.reg.in.variable.redfd)
-    cnd.sp.lo.ndf.female <- (cnd.sp.lo.ndf.female  & !d.reg.in.variable.redfd)
+    cnd.sp.male <- (cnd.sp.male  & !d.reg.in.variable.redfd)
+    cnd.sp.female <- (cnd.sp.female  & !d.reg.in.variable.redfd)
     
-    cnd.sp.hi.ndf.male <- (cnd.sp.hi.ndf.male  & !d.reg.in.variable.redfd)
-    cnd.sp.hi.ndf.female <- (cnd.sp.hi.ndf.female  & !d.reg.in.variable.redfd)
+    cnd.gt.male <- (cnd.gt.male  & !d.reg.in.variable.redfd)
+    cnd.gt.female <- (cnd.gt.female  & !d.reg.in.variable.redfd)
     
-    cnd.gt.lo.ndf.male <- (cnd.gt.lo.ndf.male  & !d.reg.in.variable.redfd)
-    cnd.gt.lo.ndf.female <- (cnd.gt.lo.ndf.female  & !d.reg.in.variable.redfd)
+    cnd.bv.Bind.castr.male <- ( cnd.bv.Bind.castr.male & !d.reg.in.variable.redfd)
+    cnd.bv.Bind.non.castr.male <- ( cnd.bv.Bind.non.castr.male & !d.reg.in.variable.redfd)
     
-    cnd.gt.hi.ndf.male <- (cnd.gt.hi.ndf.male  & !d.reg.in.variable.redfd)
-    cnd.gt.hi.ndf.female <- (cnd.gt.hi.ndf.female  & !d.reg.in.variable.redfd)
+    cnd.bv.Btau.castr.male <- ( cnd.bv.Btau.castr.male & !d.reg.in.variable.redfd)
+    cnd.bv.Btau.non.castr.male <- ( cnd.bv.Btau.non.castr.male & !d.reg.in.variable.redfd)
     
-    cnd.bv.lo.ndf.Bind.male <- ( cnd.bv.lo.ndf.Bind.male & !d.reg.in.variable.redfd)
-    cnd.bv.lo.ndf.Btau.male <- ( cnd.bv.lo.ndf.Btau.male & !d.reg.in.variable.redfd)
+    cnd.bv.Bind.lact.female <- ( cnd.bv.Bind.lact.female & !d.reg.in.variable.redfd)
+    cnd.bv.Bind.non.lact.female <- ( cnd.bv.Bind.non.lact.female & !d.reg.in.variable.redfd)
     
-    cnd.bv.lo.ndf.Bind.female <- ( cnd.bv.lo.ndf.Bind.female & !d.reg.in.variable.redfd)
-    cnd.bv.lo.ndf.Btau.female <- ( cnd.bv.lo.ndf.Btau.female & !d.reg.in.variable.redfd)
-    
-    cnd.bv.hi.ndf.Bind.male <- ( cnd.bv.hi.ndf.Bind.male & !d.reg.in.variable.redfd)
-    cnd.bv.hi.ndf.Btau.male <- ( cnd.bv.hi.ndf.Btau.male & !d.reg.in.variable.redfd)
-    
-    cnd.bv.hi.ndf.Bind.female <- ( cnd.bv.hi.ndf.Bind.female & !d.reg.in.variable.redfd)
-    cnd.bv.hi.ndf.Btau.female <- ( cnd.bv.hi.ndf.Btau.female & !d.reg.in.variable.redfd)
-    
-    
+    cnd.bv.Btau.lact.female <- ( cnd.bv.Btau.lact.female & !d.reg.in.variable.redfd)
+    cnd.bv.Btau.non.lact.female <- ( cnd.bv.Btau.non.lact.female & !d.reg.in.variable.redfd)
+
     
   }
   
   
-  #summary(d.reg.in[cnd.sp.lo.ndf , 'ol.status'])
-  #summary(d.reg.in[cnd.sp.hi.ndf , 'ol.status'])
-  #summary(d.reg.in[cnd.gt.lo.ndf , 'ol.status'])
-  #summary(d.reg.in[cnd.gt.hi.ndf , 'ol.status'])
+  
+
+} # OUTLIER CONTROL
   
   
 {
@@ -224,104 +192,104 @@ for (b in 1 :   n.breeds) {
   
   
 {
-  n.rows <- n.folds  * n.ndf * n.sexes * n.breeds * n.mod.vers * n.mod.form  * n.species 
-  
-  
-  col.k <- c(  rep ( seq(1,n.folds,by=1), n.ndf * n.sexes * n.breeds * n.species * n.mod.vers * n.mod.form  ))
-  col.ndf <- c(  rep ( c( rep(ndf.levs[1] , n.folds  )  , rep(ndf.levs[2], n.folds  )) , n.species * n.mod.vers  * n.mod.form * n.sexes * n.breeds ))
-  
-  col.sexes <- rep ( c(rep( sex.levels[1]   , n.folds * n.ndf ) , rep( sex.levels[2]   , n.folds * n.ndf ))  , n.species * n.mod.vers * n.mod.form * n.breeds ) 
-  col.breeds <- rep ( c(rep( breed.levels[1]  , n.folds * n.ndf * n.sexes ) , rep( breed.levels[2]   , n.folds * n.ndf * n.sexes  ))  , n.species * n.mod.vers * n.mod.form  ) 
-  
-
-  # If merging NDF, default to just NDF == 'low'
-  if ( n.ndf == 1 ){  col.ndf <-   col.ndf[ which( col.ndf == ndf.lev.lo) ]  } 
-  
-  # If merging sexes, default to just sex == 1
-  if ( merge.sexes ){ col.sexes <-  col.sexes[ which(col.sexes != 2) ]  } 
-  
-
-
-  col.mf <-  rep(1,   n.folds * n.ndf * n.sexes * n.breeds * n.mod.vers  ) 
-  
-  if (n.mod.form >1){ col.mf <- c(col.mf, rep(2,   n.folds * n.ndf * n.mod.vers  * n.sexes * n.breeds )  ) }
-  if (n.mod.form >2){ col.mf <- c(col.mf, rep(3,   n.folds * n.ndf * n.mod.vers * n.sexes * n.breeds )  ) }
-  if (n.mod.form >3){ col.mf <- c(col.mf, rep(4,   n.folds * n.ndf * n.mod.vers * n.sexes * n.breeds )  ) }
-  if (n.mod.form >4){ col.mf <- c(col.mf, rep(5,   n.folds * n.ndf * n.mod.vers * n.sexes * n.breeds )  ) }
-  if (n.mod.form >5){ col.mf <- c(col.mf, rep(6,   n.folds * n.ndf * n.mod.vers * n.sexes * n.breeds )  ) }
-  if (n.mod.form >6){ col.mf <- c(col.mf, rep(7,   n.folds * n.ndf * n.mod.vers * n.sexes * n.breeds )  ) }
-  if (n.mod.form >7){ col.mf <- c(col.mf, rep(8,   n.folds * n.ndf * n.mod.vers * n.sexes * n.breeds )  ) }
-  if (n.mod.form >8){ col.mf <- c(col.mf, rep(9,   n.folds * n.ndf * n.mod.vers * n.sexes * n.breeds )  ) }
-  if (n.mod.form >9){ col.mf <- c(col.mf, rep(10,   n.folds * n.ndf * n.mod.vers * n.sexes * n.breeds )  ) }
-  
-  col.mf <- c( rep(col.mf ,n.species) )
-  
-  
-  if ( !LR.only ){ # If small ruminants
+    n.rows <- n.folds  * n.phys.stat * n.sexes * n.breeds * n.mod.vers * n.mod.form  * n.species 
     
-    col.species <- c( rep(species.sheep , n.rows/n.species )  )
     
-  if (n.species == 2){ col.species <- c( col.species , rep(species.goat, n.rows/n.species) ) } 
-  
-  } else { # If large ruminants
+    col.k <- c(  rep ( seq(1,n.folds,by=1), n.phys.stat * n.sexes * n.breeds * n.species * n.mod.vers * n.mod.form  ))
+    col.phys.stat <- c(  rep ( c( rep(phys.levs[1] , n.folds  )  , rep(phys.levs[2], n.folds  )) , n.species * n.mod.vers  * n.mod.form * n.sexes * n.breeds ))
     
-    col.species <- c( rep(species.cattle , n.rows/n.species )  )
+    col.sexes <- rep ( c(rep( sex.levels[1]   , n.folds * n.phys.stat ) , rep( sex.levels[2]   , n.folds * n.phys.stat ))  , n.species * n.mod.vers * n.mod.form * n.breeds ) 
+    col.breeds <- rep ( c(rep( breed.levels[1]  , n.folds * n.phys.stat * n.sexes ) , rep( breed.levels[2]   , n.folds * n.phys.stat * n.sexes  ))  , n.species * n.mod.vers * n.mod.form  ) 
     
-  }
-  
-  # Check to confirm that all columns are equal length
-  length(  col.k  )
-  length(  col.ndf  )
-  length(  col.mf  )
-  length(  col.species  )
-  length(  col.sexes )
-  length(  col.breeds )
-  
-  # Define column of model version IDs
-  col.mod.vers <- c()
-  seq.start.indx <- 1
-  
-  for (mv in 1:length(n.mod.v.ids)){
     
-    #  mv <- 1
+    # If merging Physio statuses,, default to level 1 
+    if ( n.phys.stat == 1 ){  col.phys.stat <-   col.phys.stat[ which( col.phys.stat == phys.levs[1]) ]  } 
     
-    sequence.2.add <- rep(n.mod.v.ids[mv], times = (n.folds * n.ndf ) )
+    # If merging sexes, default to just sex == 1
+    if ( merge.sexes ){ col.sexes <-  col.sexes[ which(col.sexes != 2) ]  } 
     
-    seq.end.indx <-  seq.start.indx + length( sequence.2.add  ) - 1
     
-    col.mod.vers[ seq(from = seq.start.indx , to = (seq.end.indx ) )  ] <- sequence.2.add
     
-    seq.start.indx <- seq.end.indx +1 
+    col.mf <-  rep(1,   n.folds * n.phys.stat * n.sexes * n.breeds * n.mod.vers  ) 
     
-  }
-  
-  col.mod.vers <<- c( rep (col.mod.vers , n.mod.form  * n.species ) )
-  col.mod.class <-  as.numeric(substr( col.mod.vers , start = 1, stop = 1))
-  
-  
-  length(col.species)
-  length(col.breeds)
-  length(col.ndf )
-  length(col.k)
-  length(col.mod.vers)
-  
-  
-  d.reg.out <- data.frame( matrix(NA, nrow = n.rows, ncol = 1) )
-  
-
-  for (r in 1:length( model.variables.all  )){
+    if (n.mod.form >1){ col.mf <- c(col.mf, rep(2,   n.folds * n.phys.stat * n.mod.vers  * n.sexes * n.breeds )  ) }
+    if (n.mod.form >2){ col.mf <- c(col.mf, rep(3,   n.folds * n.phys.stat * n.mod.vers * n.sexes * n.breeds )  ) }
+    if (n.mod.form >3){ col.mf <- c(col.mf, rep(4,   n.folds * n.phys.stat * n.mod.vers * n.sexes * n.breeds )  ) }
+    if (n.mod.form >4){ col.mf <- c(col.mf, rep(5,   n.folds * n.phys.stat * n.mod.vers * n.sexes * n.breeds )  ) }
+    if (n.mod.form >5){ col.mf <- c(col.mf, rep(6,   n.folds * n.phys.stat * n.mod.vers * n.sexes * n.breeds )  ) }
+    if (n.mod.form >6){ col.mf <- c(col.mf, rep(7,   n.folds * n.phys.stat * n.mod.vers * n.sexes * n.breeds )  ) }
+    if (n.mod.form >7){ col.mf <- c(col.mf, rep(8,   n.folds * n.phys.stat * n.mod.vers * n.sexes * n.breeds )  ) }
+    if (n.mod.form >8){ col.mf <- c(col.mf, rep(9,   n.folds * n.phys.stat * n.mod.vers * n.sexes * n.breeds )  ) }
+    if (n.mod.form >9){ col.mf <- c(col.mf, rep(10,   n.folds * n.phys.stat * n.mod.vers * n.sexes * n.breeds )  ) }
     
-    var.name <- model.variables.all[r]
+    col.mf <- c( rep(col.mf ,n.species) )
     
-    d.reg.out[  ,  var.name  ] <- NA
     
-  }
-  
+    if ( !LR.only ){ # If small ruminants
+      
+      col.species <- c( rep(species.sheep , n.rows/n.species )  )
+      
+      if (n.species == 2){ col.species <- c( col.species , rep(species.goat, n.rows/n.species) ) } 
+      
+    } else { # If large ruminants
+      
+      col.species <- c( rep(species.cattle , n.rows/n.species )  )
+      
+    }
+    
+    # Check to confirm that all columns are equal length
+    length(  col.k  )
+    length(  col.phys.stat   )
+    length(  col.mf  )
+    length(  col.species  )
+    length(  col.sexes )
+    length(  col.breeds )
+    
+    # Define column of model version IDs
+    col.mod.vers <- c()
+    seq.start.indx <- 1
+    
+    for (mv in 1:length(n.mod.v.ids)){
+      
+      #  mv <- 1
+      
+      sequence.2.add <- rep(n.mod.v.ids[mv], times = (n.folds * n.phys.stat ) )
+      
+      seq.end.indx <-  seq.start.indx + length( sequence.2.add  ) - 1
+      
+      col.mod.vers[ seq(from = seq.start.indx , to = (seq.end.indx ) )  ] <- sequence.2.add
+      
+      seq.start.indx <- seq.end.indx +1 
+      
+    }
+    
+    col.mod.vers <<- c( rep (col.mod.vers , n.mod.form  * n.species ) )
+    col.mod.class <-  as.numeric(substr( col.mod.vers , start = 1, stop = 1))
+    
+    
+    length(col.species)
+    length(col.breeds)
+    length(col.phys.stat )
+    length(col.k)
+    length(col.mod.vers)
+    
+    
+    d.reg.out <- data.frame( matrix(NA, nrow = n.rows, ncol = 1) )
+    
+    
+    for (r in 1:length( model.variables.all  )){
+      
+      var.name <- model.variables.all[r]
+      
+      d.reg.out[  ,  var.name  ] <- NA
+      
+    }
+    
     d.reg.out[ , vn.iter.is.NULL ] <- FALSE
     
     d.reg.out[, vn.species ] <- col.species
     d.reg.out[, vn.breed ] <- col.breeds
-    d.reg.out[, vn.ndf ] <- col.ndf
+    d.reg.out[, vn.phys.stat ] <- col.phys.stat
     
     d.reg.out[, vn.mod.vers  ] <- col.mod.vers
     d.reg.out[, vn.mod.class ] <- col.mod.class
@@ -336,213 +304,184 @@ for (b in 1 :   n.breeds) {
     
     
     
-  # For model class = 3 --> Mixed effect model, omit duplicates since there are no hyperparameters to tune
+    # For model class = 3 --> Mixed effect model, omit duplicates since there are no hyperparameters to tune
+    
+    
+    for (s in c(species.sheep , species.goat , species.cattle)){
+      for ( f in seq(1,n.mod.form)  ){
+        for (k in 1:n.folds ){
+          for (p in c(1 ,2) ){
+            for (s in c(1 , 2) ){
+              
+              print(paste(k))
+              
+              # test: f <- 1; k <- 1; s <- 'Sheep'
+              
+              cond <- (d.reg.out$mod.class == 3 & d.reg.out$mod.form == f & d.reg.out$fold == k & d.reg.out$species == s & d.reg.out$phys.stat == p & d.reg.out$sex == s)
+              
+              d.reg.out <- d.reg.out[!(cond & duplicated(cond)), ]
+              
+              
+            }}}}}
+    
+    
+    
+} # Generate regression out dataframe
   
-
-for (s in c(species.sheep , species.goat , species.cattle)){
-    for ( f in seq(1,n.mod.form)  ){
-       for (k in 1:n.folds ){
-         for (n in c(ndf.lev.lo , ndf.lev.hi) ){
-           for (s in c(1 , 2) ){
-         
-         print(paste(k))
-         
-         # test: f <- 1; k <- 1; s <- 'Sheep'
-      
-      cond <- (d.reg.out$mod.class == 3 & d.reg.out$mod.form == f & d.reg.out$fold == k & d.reg.out$species == s & d.reg.out$ndf == n & d.reg.out$sex == s)
-      
-      d.reg.out <- d.reg.out[!(cond & duplicated(cond)), ]
-      
-      
-    }}}}}
-    
-
-    
-} # Generate regression out dataframe (for storing regression results)
-    
+ 
+  
+  
   
   # Define row conditions for regression dataframe
-  reg.out.cond.shp.lo.ndf.male <- (d.reg.out$species == species.sheep & d.reg.out$ndf == ndf.lev.lo & d.reg.out$sex %in% sex.male  )
-  reg.out.cond.shp.lo.ndf.female <- (d.reg.out$species == species.sheep & d.reg.out$ndf == ndf.lev.lo  & d.reg.out$sex %in% sex.female )
+  reg.out.cond.shp.male <- (d.reg.out$species == species.sheep & d.reg.out$sex %in% sex.male  )
+  reg.out.cond.shp.female <- (d.reg.out$species == species.sheep & d.reg.out$sex %in% sex.female )
   
-  reg.out.cond.shp.hi.ndf.male <- (d.reg.out$species == species.sheep & d.reg.out$ndf == ndf.lev.hi & d.reg.out$sex %in% sex.male  )
-  reg.out.cond.shp.hi.ndf.female <- (d.reg.out$species == species.sheep & d.reg.out$ndf == ndf.lev.hi  & d.reg.out$sex %in% sex.female)
+  reg.out.cond.gt.male <- (d.reg.out$species == species.goat & d.reg.out$sex %in% sex.male )
+  reg.out.cond.gt.female <- (d.reg.out$species == species.goat &  d.reg.out$sex %in% sex.female)
   
-  reg.out.cond.gt.lo.ndf.male <- (d.reg.out$species == species.goat & d.reg.out$ndf == ndf.lev.lo & d.reg.out$sex %in% sex.male )
-  reg.out.cond.gt.lo.ndf.female <- (d.reg.out$species == species.goat & d.reg.out$ndf == ndf.lev.lo  & d.reg.out$sex %in% sex.female)
-  
-  reg.out.cond.gt.hi.ndf.male <- (d.reg.out$species == species.goat & d.reg.out$ndf == ndf.lev.hi & d.reg.out$sex %in% sex.male )
-  reg.out.cond.gt.hi.ndf.female <- (d.reg.out$species == species.goat & d.reg.out$ndf == ndf.lev.hi  & d.reg.out$sex %in% sex.female)
-  
+
   
   # Bovines
-  reg.out.cond.bv.lo.ndf.Bind.male <- (d.reg.out$species == species.cattle & d.reg.out$ndf == ndf.lev.lo & d.reg.out$sex %in% sex.male & d.reg.out$breed %in% breed.indig & !is.na(d.reg.out$breed) ) 
-  reg.out.cond.bv.lo.ndf.Btau.male <- (d.reg.out$species == species.cattle & d.reg.out$ndf == ndf.lev.lo & d.reg.out$sex %in% sex.male & d.reg.out$breed %in% breed.cbred & !is.na(d.reg.out$breed))
+  reg.out.cond.bv.Bind.castr.male <- (d.reg.out$species == species.cattle & d.reg.out$sex %in% sex.male & d.reg.out$phys.stat == 1  & d.reg.out$breed %in% breed.indig & !is.na(d.reg.out$breed) ) 
+  reg.out.cond.bv.Bind.non.castr.male <- (d.reg.out$species == species.cattle & d.reg.out$sex %in% sex.male & d.reg.out$phys.stat == 2  & d.reg.out$breed %in% breed.indig & !is.na(d.reg.out$breed) ) 
   
-  reg.out.cond.bv.lo.ndf.Bind.female <- (d.reg.out$species == species.cattle & d.reg.out$ndf == ndf.lev.lo & d.reg.out$sex %in% sex.female & d.reg.out$breed %in% breed.indig & !is.na(d.reg.out$breed))
-  reg.out.cond.bv.lo.ndf.Btau.female <- (d.reg.out$species == species.cattle & d.reg.out$ndf == ndf.lev.lo & d.reg.out$sex %in% sex.female & d.reg.out$breed %in% breed.cbred & !is.na(d.reg.out$breed))
+  reg.out.cond.bv.Btau.castr.male <- (d.reg.out$species == species.cattle & d.reg.out$phys.stat == 1 &  d.reg.out$sex %in% sex.male & d.reg.out$breed %in% breed.cbred & !is.na(d.reg.out$breed))
+  reg.out.cond.bv.Btau.non.castr.male <- (d.reg.out$species == species.cattle & d.reg.out$phys.stat == 2 &  d.reg.out$sex %in% sex.male & d.reg.out$breed %in% breed.cbred & !is.na(d.reg.out$breed))
   
-  reg.out.cond.bv.hi.ndf.Bind.male <- (d.reg.out$species == species.cattle & d.reg.out$ndf == ndf.lev.hi & d.reg.out$sex %in% sex.male & d.reg.out$breed %in% breed.indig & !is.na(d.reg.out$breed))
-  reg.out.cond.bv.hi.ndf.Btau.male <- (d.reg.out$species == species.cattle & d.reg.out$ndf == ndf.lev.hi & d.reg.out$sex %in% sex.male & d.reg.out$breed %in% breed.cbred & !is.na(d.reg.out$breed))
+  reg.out.cond.bv.Bind.lact.female <- (d.reg.out$species == species.cattle &  d.reg.out$sex %in% sex.female & d.reg.out$phys.stat == 1 &  d.reg.out$breed %in% breed.indig & !is.na(d.reg.out$breed) )
+  reg.out.cond.bv.Bind.non.lact.female <- (d.reg.out$species == species.cattle &  d.reg.out$sex %in% sex.female & d.reg.out$phys.stat == 2 & d.reg.out$breed %in% breed.indig & !is.na(d.reg.out$breed))
   
-  reg.out.cond.bv.hi.ndf.Bind.female <- (d.reg.out$species == species.cattle & d.reg.out$ndf == ndf.lev.hi & d.reg.out$sex %in% sex.female & d.reg.out$breed %in% breed.indig & !is.na(d.reg.out$breed))
-  reg.out.cond.bv.hi.ndf.Btau.female <- (d.reg.out$species == species.cattle & d.reg.out$ndf == ndf.lev.hi & d.reg.out$sex %in% sex.female & d.reg.out$breed %in% breed.cbred & !is.na(d.reg.out$breed))
+  reg.out.cond.bv.Btau.lact.female <- (d.reg.out$species == species.cattle &  d.reg.out$sex %in% sex.female & d.reg.out$phys.stat == 1 & d.reg.out$breed %in% breed.cbred & !is.na(d.reg.out$breed))
+  reg.out.cond.bv.Btau.non.lact.female <- (d.reg.out$species == species.cattle &  d.reg.out$sex %in% sex.female & d.reg.out$phys.stat == 2 & d.reg.out$breed %in% breed.cbred & !is.na(d.reg.out$breed))
+  
   
   # Reg in conditions
 
   
-  
-
-  
   # Bovines
-  reg.in.cond.bv.lo.ndf.Bind.male <<- (d.reg.in$Species ==  species.cattle & d.reg.in$ndf == ndf.lev.lo & d.reg.in$sex %in% sex.male & d.reg.in$breed.type %in% breed.indig & !is.na(d.reg.in$breed.type))
-  reg.in.cond.bv.lo.ndf.Btau.male <<- (d.reg.in$Species ==  species.cattle & d.reg.in$ndf == ndf.lev.lo & d.reg.in$sex %in% sex.male & d.reg.in$breed.type %in% breed.cbred & !is.na(d.reg.in$breed.type))
+  # reg.in.cond.bv.Bind.castr.male <<- (d.reg.in$Species ==  species.cattle & d.reg.in$is_castrate  & d.reg.in$sex %in% sex.male & d.reg.in$breed.type %in% breed.indig & !is.na(d.reg.in$breed.type))
+  # reg.in.cond.bv.Bind.non.castr.male <<- (d.reg.in$Species ==  species.cattle & !d.reg.in$is_castrate  & d.reg.in$sex %in% sex.male & d.reg.in$breed.type %in% breed.indig & !is.na(d.reg.in$breed.type))
   
-  reg.in.cond.bv.lo.ndf.Bind.female <<- (d.reg.in$Species ==  species.cattle & d.reg.in$ndf == ndf.lev.lo & d.reg.in$sex %in% sex.female & d.reg.in$breed.type %in% breed.indig & !is.na(d.reg.in$breed.type))
-  reg.in.cond.bv.lo.ndf.Btau.female <<-(d.reg.in$Species ==  species.cattle & d.reg.in$ndf == ndf.lev.lo & d.reg.in$sex %in% sex.female & d.reg.in$breed.type %in% breed.cbred & !is.na(d.reg.in$breed.type))
+  # reg.in.cond.bv.Btau.castr.male <<- (d.reg.in$Species ==  species.cattle & d.reg.in$is_castrate & d.reg.in$sex %in% sex.male & d.reg.in$breed.type %in% breed.cbred & !is.na(d.reg.in$breed.type))
+  # reg.in.cond.bv.Btau.non.castr.male <<- (d.reg.in$Species ==  species.cattle & !d.reg.in$is_castrate  & d.reg.in$sex %in% sex.male & d.reg.in$breed.type %in% breed.cbred & !is.na(d.reg.in$breed.type))
   
-  reg.in.cond.bv.hi.ndf.Bind.male <<- (d.reg.in$Species ==  species.cattle & d.reg.in$ndf == ndf.lev.hi & d.reg.in$sex %in% sex.male & d.reg.in$breed.type %in% breed.indig & !is.na(d.reg.in$breed.type))
-  reg.in.cond.bv.hi.ndf.Btau.male <<- (d.reg.in$Species ==  species.cattle & d.reg.in$ndf == ndf.lev.hi & d.reg.in$sex %in% sex.male & d.reg.in$breed.type %in% breed.cbred & !is.na(d.reg.in$breed.type))
   
-  reg.in.cond.bv.hi.ndf.Bind.female <<- (d.reg.in$Species ==  species.cattle & d.reg.in$ndf == ndf.lev.hi & d.reg.in$sex %in% sex.female & d.reg.in$breed.type %in% breed.indig & !is.na(d.reg.in$breed.type))
-  reg.in.cond.bv.hi.ndf.Btau.female <<- (d.reg.in$Species ==  species.cattle & d.reg.in$ndf == ndf.lev.hi & d.reg.in$sex %in% sex.female & d.reg.in$breed.type %in% breed.cbred & !is.na(d.reg.in$breed.type))
+  
+  # reg.in.cond.bv.Bind.lact.female <<- (d.reg.in$Species ==  species.cattle & d.reg.in$is_lactating & d.reg.in$sex %in% sex.female & d.reg.in$breed.type %in% breed.indig & !is.na(d.reg.in$breed.type))
+  
+  #  reg.in.cond.bv.Btau.female <<- (d.reg.in$Species ==  species.cattle & d.reg.in$ndf == ndf.lev.lo & d.reg.in$sex %in% sex.female & d.reg.in$breed.type %in% breed.cbred & !is.na(d.reg.in$breed.type))
   
   
   # Reg out row conditions
-  d.reg.out[ reg.out.cond.shp.lo.ndf.male , 'r.cond'] <- listify( cnd.sp.lo.ndf.male)
-  d.reg.out[ reg.out.cond.shp.lo.ndf.female , 'r.cond'] <- listify( cnd.sp.lo.ndf.female)
+  d.reg.out[ reg.out.cond.shp.male , 'r.cond'] <- listify( cnd.sp.male)
+  d.reg.out[ reg.out.cond.shp.female , 'r.cond'] <- listify( cnd.sp.female)
   
-  d.reg.out[ reg.out.cond.shp.hi.ndf.male , 'r.cond'] <- listify( cnd.sp.hi.ndf.male)
-  d.reg.out[ reg.out.cond.shp.hi.ndf.female , 'r.cond'] <-listify( cnd.sp.hi.ndf.female)
-  
-  d.reg.out[ reg.out.cond.gt.lo.ndf.male , 'r.cond'] <- listify( cnd.sp.lo.ndf.male)
-  d.reg.out[ reg.out.cond.gt.lo.ndf.female , 'r.cond'] <- listify( cnd.sp.lo.ndf.female)
-  
-  d.reg.out[ reg.out.cond.gt.hi.ndf.male , 'r.cond'] <- listify( cnd.sp.hi.ndf.male)
-  d.reg.out[ reg.out.cond.gt.hi.ndf.female , 'r.cond'] <-listify( cnd.sp.hi.ndf.female)
+  d.reg.out[ reg.out.cond.gt.male , 'r.cond'] <- listify( cnd.sp.male)
+  d.reg.out[ reg.out.cond.gt.female , 'r.cond'] <- listify( cnd.sp.female)
   
   # Bovines
-  d.reg.out[ reg.out.cond.bv.lo.ndf.Bind.male, 'r.cond'] <-  listify( cnd.bv.lo.ndf.Bind.male  )
-  d.reg.out[ reg.out.cond.bv.lo.ndf.Btau.male, 'r.cond'] <-  listify( cnd.bv.lo.ndf.Btau.male  )
+  d.reg.out[ reg.out.cond.bv.Bind.castr.male, 'r.cond'] <-  listify( cnd.bv.Bind.castr.male  )
+  d.reg.out[ reg.out.cond.bv.Bind.non.castr.male, 'r.cond'] <-  listify( cnd.bv.Bind.non.castr.male  )
   
-  d.reg.out[ reg.out.cond.bv.lo.ndf.Bind.female, 'r.cond'] <-  listify( cnd.bv.lo.ndf.Bind.female  )
-  d.reg.out[ reg.out.cond.bv.lo.ndf.Btau.female, 'r.cond'] <-  listify( cnd.bv.lo.ndf.Btau.female  )
-  
-  d.reg.out[ reg.out.cond.bv.hi.ndf.Bind.male, 'r.cond'] <-  listify( cnd.bv.hi.ndf.Bind.male  )
-  d.reg.out[ reg.out.cond.bv.hi.ndf.Btau.male, 'r.cond'] <-  listify( cnd.bv.hi.ndf.Btau.male  )
-  
-  d.reg.out[ reg.out.cond.bv.hi.ndf.Bind.female, 'r.cond'] <-  listify( cnd.bv.hi.ndf.Bind.female  )
-  d.reg.out[ reg.out.cond.bv.hi.ndf.Btau.female, 'r.cond'] <-  listify( cnd.bv.hi.ndf.Btau.female  )
+  d.reg.out[ reg.out.cond.bv.Btau.castr.male, 'r.cond'] <-  listify( cnd.bv.Btau.castr.male  )
+  d.reg.out[ reg.out.cond.bv.Btau.non.castr.male, 'r.cond'] <-  listify( cnd.bv.Btau.non.castr.male  )
   
   
+  d.reg.out[ reg.out.cond.bv.Bind.lact.female , 'r.cond'] <-  listify( cnd.bv.Bind.lact.female  )
+  d.reg.out[ reg.out.cond.bv.Bind.non.lact.female , 'r.cond'] <-  listify( cnd.bv.Bind.non.lact.female  )
   
-  ue.ids.sp.lo.ndf.male <- unique(d.reg.in[ cnd.sp.lo.ndf.male , 'ue.id'])
-  ue.ids.sp.lo.ndf.female <- unique(d.reg.in[ cnd.sp.lo.ndf.female , 'ue.id'])
   
-  ue.ids.sp.hi.ndf.male <- unique(d.reg.in[ cnd.sp.hi.ndf.male , 'ue.id'])
-  ue.ids.sp.hi.ndf.female <- unique(d.reg.in[ cnd.sp.hi.ndf.female , 'ue.id'])
+  d.reg.out[ reg.out.cond.bv.Btau.lact.female, 'r.cond'] <-  listify( cnd.bv.Btau.lact.female  )
+  d.reg.out[ reg.out.cond.bv.Btau.non.lact.female, 'r.cond'] <-  listify( cnd.bv.Btau.non.lact.female  )
   
-  ue.ids.gt.lo.ndf.male <- unique(d.reg.in[ cnd.gt.lo.ndf.male , 'ue.id'])
-  ue.ids.gt.lo.ndf.female <- unique(d.reg.in[ cnd.gt.lo.ndf.female , 'ue.id'])
-  
-  ue.ids.gt.hi.ndf.male <- unique(d.reg.in[ cnd.gt.hi.ndf.male , 'ue.id'])
-  ue.ids.gt.hi.ndf.female <- unique(d.reg.in[ cnd.gt.hi.ndf.female , 'ue.id'])
 
-  ue.ids.bv.lo.ndf.Bind.male <- unique(d.reg.in[ cnd.bv.lo.ndf.Bind.male , 'ue.id'])
-  ue.ids.bv.lo.ndf.Btau.male <- unique(d.reg.in[ cnd.bv.lo.ndf.Btau.male , 'ue.id'])
+
   
-  ue.ids.bv.lo.ndf.Bind.female <- unique(d.reg.in[ cnd.bv.lo.ndf.Bind.female , 'ue.id'])
-  ue.ids.bv.lo.ndf.Btau.female <- unique(d.reg.in[ cnd.bv.lo.ndf.Btau.female , 'ue.id'])
+  ue.ids.sp.male <- unique(d.reg.in[ cnd.sp.male , 'ue.id'])
+  ue.ids.sp.female <- unique(d.reg.in[ cnd.sp.female , 'ue.id'])
   
-  ue.ids.bv.hi.ndf.Bind.male <- unique(d.reg.in[ cnd.bv.hi.ndf.Bind.male , 'ue.id'])
-  ue.ids.bv.hi.ndf.Btau.male <- unique(d.reg.in[ cnd.bv.hi.ndf.Btau.male , 'ue.id'])
+  ue.ids.gt.male <- unique(d.reg.in[ cnd.gt.male , 'ue.id'])
+  ue.ids.gt.female <- unique(d.reg.in[ cnd.gt.female , 'ue.id'])
   
-  ue.ids.bv.hi.ndf.Bind.female <- unique(d.reg.in[ cnd.bv.hi.ndf.Bind.female , 'ue.id'])
-  ue.ids.bv.hi.ndf.Btau.female <- unique(d.reg.in[ cnd.bv.hi.ndf.Btau.female , 'ue.id'])
+  ue.ids.bv.Bind.castr.male <- unique(d.reg.in[ cnd.bv.Bind.castr.male , 'ue.id'])
+  ue.ids.bv.Bind.non.castr.male <- unique(d.reg.in[ cnd.bv.Bind.non.castr.male , 'ue.id'])
   
+  ue.ids.bv.Btau.castr.male <- unique(d.reg.in[ cnd.bv.Btau.castr.male , 'ue.id'])
+  ue.ids.bv.Btau.non.castr.male <- unique(d.reg.in[ cnd.bv.Btau.non.castr.male , 'ue.id'])
+  
+  ue.ids.bv.Bind.lact.female <- unique(d.reg.in[ cnd.bv.Bind.lact.female , 'ue.id'])
+  ue.ids.bv.Bind.non.lact.female <- unique(d.reg.in[ cnd.bv.Bind.non.lact.female , 'ue.id'])
+  
+  ue.ids.bv.Btau.lact.female <- unique(d.reg.in[ cnd.bv.Btau.lact.female , 'ue.id'])
+  ue.ids.bv.Btau.non.lact.female <- unique(d.reg.in[ cnd.bv.Btau.non.lact.female , 'ue.id'])
 
   
   # Treatment Id lists
-  d.reg.out[reg.out.cond.shp.lo.ndf.male  , vn.all.treatment.IDs] <- listify(  unique(d.reg.in[ cnd.sp.lo.ndf.male , 'ut.id'])  )
-  d.reg.out[reg.out.cond.shp.lo.ndf.female  ,vn.all.treatment.IDs] <- listify( unique(d.reg.in[ cnd.sp.lo.ndf.female , 'ut.id'])  )
+  d.reg.out[reg.out.cond.shp.male  , vn.all.treatment.IDs] <- listify(  unique(d.reg.in[ cnd.sp.male , 'ut.id'])  )
+  d.reg.out[reg.out.cond.shp.female  ,vn.all.treatment.IDs] <- listify( unique(d.reg.in[ cnd.sp.female , 'ut.id'])  )
   
-  d.reg.out[reg.out.cond.shp.hi.ndf.male  , vn.all.treatment.IDs] <- listify( unique(d.reg.in[ cnd.sp.hi.ndf.male , 'ut.id'])  )
-  d.reg.out[reg.out.cond.shp.hi.ndf.female  , vn.all.treatment.IDs] <- listify( unique(d.reg.in[ cnd.sp.hi.ndf.female , 'ut.id'])  )
-  
-  d.reg.out[reg.out.cond.gt.lo.ndf.male  , vn.all.treatment.IDs] <- listify( unique(d.reg.in[ cnd.gt.lo.ndf.male , 'ut.id'])  )
-  d.reg.out[reg.out.cond.gt.lo.ndf.female  , vn.all.treatment.IDs] <- listify(  unique(d.reg.in[ cnd.gt.lo.ndf.female , 'ut.id'])  )
-  
-  d.reg.out[reg.out.cond.gt.hi.ndf.male  , vn.all.treatment.IDs] <- listify(  unique(d.reg.in[ cnd.gt.hi.ndf.male , 'ut.id'])  )
-  d.reg.out[reg.out.cond.gt.hi.ndf.female  , vn.all.treatment.IDs] <- listify( unique(d.reg.in[ cnd.gt.hi.ndf.female , 'ut.id'])  )
-  
-  # Bovines
-  d.reg.out[reg.out.cond.bv.lo.ndf.Bind.male  , vn.all.treatment.IDs] <- listify(  unique(d.reg.in[ cnd.bv.lo.ndf.Bind.male , 'ut.id'])  )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Btau.male  , vn.all.treatment.IDs] <- listify(  unique(d.reg.in[ cnd.bv.lo.ndf.Btau.male , 'ut.id'])  )
-  
-  d.reg.out[reg.out.cond.bv.lo.ndf.Bind.female  , vn.all.treatment.IDs] <- listify(  unique(d.reg.in[ cnd.bv.lo.ndf.Bind.female , 'ut.id'])  )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Btau.female  , vn.all.treatment.IDs] <- listify(  unique(d.reg.in[ cnd.bv.lo.ndf.Btau.female , 'ut.id'])  )
-  
-  d.reg.out[reg.out.cond.bv.hi.ndf.Bind.male  , vn.all.treatment.IDs] <- listify(  unique(d.reg.in[ cnd.bv.hi.ndf.Bind.male , 'ut.id'])  )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Btau.male  , vn.all.treatment.IDs] <- listify(  unique(d.reg.in[ cnd.bv.hi.ndf.Btau.male , 'ut.id'])  )
-  
-  d.reg.out[reg.out.cond.bv.hi.ndf.Bind.female  , vn.all.treatment.IDs] <- listify(  unique(d.reg.in[ cnd.bv.hi.ndf.Bind.female , 'ut.id'])  )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Btau.female  , vn.all.treatment.IDs] <- listify(  unique(d.reg.in[ cnd.bv.hi.ndf.Btau.female , 'ut.id'])  )
+  d.reg.out[reg.out.cond.gt.male  , vn.all.treatment.IDs] <- listify( unique(d.reg.in[ cnd.gt.male , 'ut.id'])  )
+  d.reg.out[reg.out.cond.gt.female  , vn.all.treatment.IDs] <- listify(  unique(d.reg.in[ cnd.gt.female , 'ut.id'])  )
   
 
+  # Bovines
+  d.reg.out[reg.out.cond.bv.Bind.castr.male  , vn.all.treatment.IDs] <- listify(  unique(d.reg.in[ cnd.bv.Bind.castr.male , 'ut.id'])  )
+  d.reg.out[reg.out.cond.bv.Bind.non.castr.male  , vn.all.treatment.IDs] <- listify(  unique(d.reg.in[ cnd.bv.Bind.non.castr.male , 'ut.id'])  )
+  
+  d.reg.out[reg.out.cond.bv.Btau.castr.male  , vn.all.treatment.IDs] <- listify(  unique(d.reg.in[ cnd.bv.Btau.castr.male , 'ut.id'])  )
+  d.reg.out[reg.out.cond.bv.Btau.non.castr.male  , vn.all.treatment.IDs] <- listify(  unique(d.reg.in[ cnd.bv.Btau.non.castr.male , 'ut.id'])  )
+  
+  d.reg.out[reg.out.cond.bv.Bind.lact.female  , vn.all.treatment.IDs] <- listify(  unique(d.reg.in[ cnd.bv.Bind.lact.female , 'ut.id'])  )
+  d.reg.out[reg.out.cond.bv.Bind.non.lact.female  , vn.all.treatment.IDs] <- listify(  unique(d.reg.in[ cnd.bv.Bind.lact.female , 'ut.id'])  )
+  
+  d.reg.out[reg.out.cond.bv.Btau.lact.female  , vn.all.treatment.IDs] <- listify(  unique(d.reg.in[ cnd.bv.Btau.lact.female , 'ut.id'])  )
+  d.reg.out[reg.out.cond.bv.Btau.non.lact.female  , vn.all.treatment.IDs] <- listify(  unique(d.reg.in[ cnd.bv.Btau.non.lact.female , 'ut.id'])  )
+  
  
   # Experiment Id lists
-  d.reg.out[reg.out.cond.shp.lo.ndf.male  , vn.all.experiment.IDs] <- listify(unique(d.reg.in[ cnd.sp.lo.ndf.male , 'ue.id'])  )
-  d.reg.out[reg.out.cond.shp.lo.ndf.female  , vn.all.experiment.IDs] <- listify(unique(d.reg.in[ cnd.sp.lo.ndf.female , 'ue.id'])  )
+  d.reg.out[reg.out.cond.shp.male  , vn.all.experiment.IDs] <- listify(unique(d.reg.in[ cnd.sp.male , 'ue.id'])  )
+  d.reg.out[reg.out.cond.shp.female  , vn.all.experiment.IDs] <- listify(unique(d.reg.in[ cnd.sp.female , 'ue.id'])  )
   
-  d.reg.out[reg.out.cond.shp.hi.ndf.male  , vn.all.experiment.IDs] <- listify(unique(d.reg.in[ cnd.sp.hi.ndf.male , 'ue.id'])  )
-  d.reg.out[reg.out.cond.shp.hi.ndf.female  , vn.all.experiment.IDs] <- listify(unique(d.reg.in[ cnd.sp.hi.ndf.female , 'ue.id'])  )
+  d.reg.out[reg.out.cond.gt.male  , vn.all.experiment.IDs] <- listify(unique(d.reg.in[ cnd.gt.male , 'ue.id'])  )
+  d.reg.out[reg.out.cond.gt.female  , vn.all.experiment.IDs] <- listify(unique(d.reg.in[ cnd.gt.female , 'ue.id'])  )
   
-  d.reg.out[reg.out.cond.gt.lo.ndf.male  , vn.all.experiment.IDs] <- listify(unique(d.reg.in[ cnd.gt.lo.ndf.male , 'ue.id'])  )
-  d.reg.out[reg.out.cond.gt.lo.ndf.female  , vn.all.experiment.IDs] <- listify(unique(d.reg.in[ cnd.gt.lo.ndf.female , 'ue.id'])  )
+  # BOVINES
+  d.reg.out[reg.out.cond.bv.Bind.castr.male  , vn.all.experiment.IDs ] <- listify(  unique(d.reg.in[ cnd.bv.Bind.castr.male , 'ue.id'])  )
+  d.reg.out[reg.out.cond.bv.Bind.non.castr.male  , vn.all.experiment.IDs ] <- listify(  unique(d.reg.in[ cnd.bv.Bind.non.castr.male , 'ue.id'])  )
   
-  d.reg.out[reg.out.cond.gt.hi.ndf.male  , vn.all.experiment.IDs] <- listify(unique(d.reg.in[ cnd.gt.hi.ndf.male , 'ue.id'])  )
-  d.reg.out[reg.out.cond.gt.hi.ndf.female  , vn.all.experiment.IDs] <- listify(unique(d.reg.in[ cnd.gt.hi.ndf.female , 'ue.id'])  )
+  d.reg.out[reg.out.cond.bv.Btau.castr.male  , vn.all.experiment.IDs ] <- listify(  unique(d.reg.in[ cnd.bv.Btau.castr.male , 'ue.id'])  )
+  d.reg.out[reg.out.cond.bv.Btau.non.castr.male  , vn.all.experiment.IDs ] <- listify(  unique(d.reg.in[ cnd.bv.Btau.non.castr.male , 'ue.id'])  )
   
-  d.reg.out[reg.out.cond.bv.lo.ndf.Bind.male  , vn.all.experiment.IDs ] <- listify(  unique(d.reg.in[ cnd.bv.lo.ndf.Bind.male , 'ue.id'])  )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Btau.male  , vn.all.experiment.IDs ] <- listify(  unique(d.reg.in[ cnd.bv.lo.ndf.Btau.male , 'ue.id'])  )
+  d.reg.out[reg.out.cond.bv.Bind.lact.female  , vn.all.experiment.IDs ] <- listify(  unique(d.reg.in[ cnd.bv.Bind.lact.female , 'ue.id'])  )
+  d.reg.out[reg.out.cond.bv.Bind.non.lact.female  , vn.all.experiment.IDs ] <- listify(  unique(d.reg.in[ cnd.bv.Bind.non.lact.female , 'ue.id'])  )
   
-  d.reg.out[reg.out.cond.bv.lo.ndf.Bind.female  , vn.all.experiment.IDs ] <- listify(  unique(d.reg.in[ cnd.bv.lo.ndf.Bind.female , 'ue.id'])  )
-  d.reg.out[reg.out.cond.bv.lo.ndf.Btau.female  , vn.all.experiment.IDs ] <- listify(  unique(d.reg.in[ cnd.bv.lo.ndf.Btau.female , 'ue.id'])  )
+  d.reg.out[reg.out.cond.bv.Btau.lact.female  , vn.all.experiment.IDs ] <- listify(  unique(d.reg.in[ cnd.bv.Btau.lact.female , 'ue.id'])  )
+  d.reg.out[reg.out.cond.bv.Btau.non.lact.female  , vn.all.experiment.IDs ] <- listify(  unique(d.reg.in[ cnd.bv.Btau.non.lact.female , 'ue.id'])  )
   
-  d.reg.out[reg.out.cond.bv.hi.ndf.Bind.male  , vn.all.experiment.IDs ] <- listify(  unique(d.reg.in[ cnd.bv.hi.ndf.Bind.male , 'ue.id'])  )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Btau.male  , vn.all.experiment.IDs ] <- listify(  unique(d.reg.in[ cnd.bv.hi.ndf.Btau.male , 'ue.id'])  )
-  
-  d.reg.out[reg.out.cond.bv.hi.ndf.Bind.female  , vn.all.experiment.IDs ] <- listify(  unique(d.reg.in[ cnd.bv.hi.ndf.Bind.female , 'ue.id'])  )
-  d.reg.out[reg.out.cond.bv.hi.ndf.Btau.female  , vn.all.experiment.IDs ] <- listify(  unique(d.reg.in[ cnd.bv.hi.ndf.Btau.female , 'ue.id'])  )
-  
-  
+
   
   # Sample sizes per species-ndf level
-  d.reg.out[ reg.out.cond.shp.lo.ndf.male , vn.total.trt.sample.size    ] <- length(unique(d.reg.in[ cnd.sp.lo.ndf.male , 'ut.id']))
-  d.reg.out[ reg.out.cond.shp.lo.ndf.female , vn.total.trt.sample.size   ] <- length(unique(d.reg.in[ cnd.sp.lo.ndf.female , 'ut.id']))
+  d.reg.out[ reg.out.cond.shp.male , vn.total.trt.sample.size    ] <- length(unique(d.reg.in[ cnd.sp.male , 'ut.id']))
+  d.reg.out[ reg.out.cond.shp.female , vn.total.trt.sample.size   ] <- length(unique(d.reg.in[ cnd.sp.female , 'ut.id']))
   
-  d.reg.out[ reg.out.cond.shp.hi.ndf.male , vn.total.trt.sample.size   ] <- length(unique(d.reg.in[ cnd.sp.hi.ndf.male , 'ut.id']))
-  d.reg.out[ reg.out.cond.shp.hi.ndf.female , vn.total.trt.sample.size   ] <- length(unique(d.reg.in[ cnd.sp.hi.ndf.female , 'ut.id']))
-  
-  d.reg.out[ reg.out.cond.gt.lo.ndf.male , vn.total.trt.sample.size   ] <- length(unique(d.reg.in[ cnd.gt.lo.ndf.male , 'ut.id']))
-  d.reg.out[ reg.out.cond.gt.lo.ndf.female , vn.total.trt.sample.size   ] <- length(unique(d.reg.in[ cnd.gt.lo.ndf.female , 'ut.id']))
-  
-  d.reg.out[ reg.out.cond.gt.hi.ndf.male ,vn.total.trt.sample.size   ] <- length(unique(d.reg.in[ cnd.gt.hi.ndf.male , 'ut.id']))
-  d.reg.out[ reg.out.cond.gt.hi.ndf.female , vn.total.trt.sample.size   ] <- length(unique(d.reg.in[ cnd.gt.hi.ndf.female , 'ut.id']))
+  d.reg.out[ reg.out.cond.gt.male , vn.total.trt.sample.size   ] <- length(unique(d.reg.in[ cnd.gt.male , 'ut.id']))
+  d.reg.out[ reg.out.cond.gt.female , vn.total.trt.sample.size   ] <- length(unique(d.reg.in[ cnd.gt.female , 'ut.id']))
   
   
   # Bovines
-  d.reg.out[ reg.out.cond.bv.lo.ndf.Bind.male , vn.total.trt.sample.size ] <- length(unique(d.reg.in[ cnd.bv.lo.ndf.Bind.male , 'ut.id']))
-  d.reg.out[ reg.out.cond.bv.lo.ndf.Btau.male , vn.total.trt.sample.size ] <- length(unique(d.reg.in[ cnd.bv.lo.ndf.Btau.male , 'ut.id']))
+  d.reg.out[ reg.out.cond.bv.Bind.castr.male , vn.total.trt.sample.size ] <- length(unique(d.reg.in[ cnd.bv.Bind.castr.male , 'ut.id']))
+  d.reg.out[ reg.out.cond.bv.Bind.non.castr.male , vn.total.trt.sample.size ] <- length(unique(d.reg.in[ cnd.bv.Bind.non.castr.male , 'ut.id']))
   
-  d.reg.out[ reg.out.cond.bv.lo.ndf.Bind.female , vn.total.trt.sample.size ] <- length(unique(d.reg.in[ cnd.bv.lo.ndf.Bind.female , 'ut.id']))
-  d.reg.out[ reg.out.cond.bv.lo.ndf.Btau.female , vn.total.trt.sample.size ] <- length(unique(d.reg.in[ cnd.bv.lo.ndf.Btau.female , 'ut.id']))
+  d.reg.out[ reg.out.cond.bv.Btau.castr.male , vn.total.trt.sample.size ] <- length(unique(d.reg.in[ cnd.bv.Btau.castr.male , 'ut.id']))
+  d.reg.out[ reg.out.cond.bv.Btau.non.castr.male , vn.total.trt.sample.size ] <- length(unique(d.reg.in[ cnd.bv.Btau.non.castr.male , 'ut.id']))
   
-  d.reg.out[ reg.out.cond.bv.hi.ndf.Bind.male , vn.total.trt.sample.size ] <- length(unique(d.reg.in[ cnd.bv.hi.ndf.Bind.male , 'ut.id']))
-  d.reg.out[ reg.out.cond.bv.hi.ndf.Btau.male , vn.total.trt.sample.size ] <- length(unique(d.reg.in[ cnd.bv.hi.ndf.Btau.male , 'ut.id']))
   
-  d.reg.out[ reg.out.cond.bv.hi.ndf.Bind.female , vn.total.trt.sample.size ] <- length(unique(d.reg.in[ cnd.bv.hi.ndf.Bind.female , 'ut.id']))
-  d.reg.out[ reg.out.cond.bv.hi.ndf.Btau.female ,vn.total.trt.sample.size ] <- length(unique(d.reg.in[ cnd.bv.hi.ndf.Btau.female , 'ut.id']))
+  d.reg.out[ reg.out.cond.bv.Bind.lact.female , vn.total.trt.sample.size ] <- length(unique(d.reg.in[ cnd.bv.Bind.lact.female , 'ut.id']))
+  d.reg.out[ reg.out.cond.bv.Bind.non.lact.female , vn.total.trt.sample.size ] <- length(unique(d.reg.in[ cnd.bv.Bind.non.lact.female , 'ut.id']))
+  
+  d.reg.out[ reg.out.cond.bv.Btau.lact.female , vn.total.trt.sample.size ] <- length(unique(d.reg.in[ cnd.bv.Btau.lact.female , 'ut.id']))
+  d.reg.out[ reg.out.cond.bv.Btau.non.lact.female , vn.total.trt.sample.size ] <- length(unique(d.reg.in[ cnd.bv.Btau.non.lact.female , 'ut.id']))
+  
   
 
   
@@ -587,8 +526,6 @@ if (reg.wt.method.quartic.root) { d.reg.in$reg.weight <- d.reg.in$reg.wt.quartic
   d.reg.out[d.reg.out$mod.form %in% mod.tier.1 , 'tier'] <- 1
   d.reg.out[d.reg.out$mod.form %in% mod.tier.2 , 'tier'] <- 2
   d.reg.out[d.reg.out$mod.form %in% mod.tier.3 , 'tier'] <- 3
-  
-  
   
   
   d.reg.out <- d.reg.out[ , -c(1)]

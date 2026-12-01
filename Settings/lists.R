@@ -68,11 +68,10 @@ model.variables.identifiers <<- c(
   
   # Sample classifiers
   , vn.species
-  , vn.ndf
   , vn.breed
   , vn.sex 
-  
-  
+  , vn.phys.stat
+ 
   # Model identifiers
   , vn.mod.class
   , vn.mod.vers
@@ -245,8 +244,16 @@ model.variables.all <<- c(
   ,vn.ws.w.AIC 
   
   # Coefficient estimates
-  , vn.coef.ws.intercept 
+  , vn.coef.ws.intercept
+
+  ,  vn.coef.se.ws.intercept
+  ,  vn.coef.sign.ws.intercept
+  
+  
   , vn.coef.ws.offset 
+  ,  vn.coef.se.ws.offset
+  ,  vn.coef.sign.ws.offset
+  
   , vn.coef.ws.offset.plus.intercept 
   
   
@@ -779,7 +786,7 @@ model.perf.summary.variables.all <<- c(
 } # Performance summary variables
 
 
-
+{
 fold.cond.variables.all <<- c(
   
   model.variables.identifiers
@@ -796,6 +803,8 @@ fold.cond.variables.all <<- c(
   
   
 )
+  
+} # fold parmaters
 
 variable.names.sub.sample <- c(
   
@@ -817,7 +826,14 @@ coefficients.variables.all <<-c(
   
   
   ,  vn.coef.ws.intercept 
+  ,  vn.coef.se.ws.intercept
+  ,  vn.coef.sign.ws.intercept
+  
+  
   , vn.coef.ws.offset 
+  , vn.coef.se.ws.offset 
+  , vn.coef.sign.ws.offset 
+  
   , vn.coef.ws.offset.plus.intercept 
   
   
@@ -1311,6 +1327,8 @@ vns.coef.se.ws.DM <<- c(
 
 # SIGNIFICANCE OF COEFFICIENTS
 
+{
+  
 vns.coef.sign.ws.BW <<- c(
   vn.coef.sign.ws.bw
   , vn.coef.sign.ws.bw.e25
@@ -1489,6 +1507,8 @@ vns.coef.sign.ws.DM <<- c(
   , vn.coef.sign.ws.DM.cbd
   , vn.coef.sign.ws.DM.log
 )
+
+}
 
 # Bootstrap coefficients
 
@@ -1727,6 +1747,16 @@ all.x.vars <<- c(
   , "BW_frac_Mat.cbd"  
   , "BW_frac_Mat.log" 
   
+  
+
+  , 'milk_kg_day'
+  , 'milk_kg_day.e25'
+  , 'milk_kg_day.sqt'
+  , 'milk_kg_day.e75'
+  , 'milk_kg_day.sqd'
+  , 'milk_kg_day.cbd'
+  , 'milk_kg_day.log'
+  
  
   , "adg_kg_day"
   , "adg_kg_day.e25"
@@ -1866,12 +1896,13 @@ main.x.vars <<- all.x.vars[ which(
 
 
 
-all.BW.vars <<- all.x.vars[which(  str_detect(  all.x.vars ,'bw' ) ) ] 
+all.BW.vars <<- all.x.vars[which(  str_detect(  all.x.vars ,'bw' ) & !(str_detect(  all.x.vars ,'Met' )) ) ] 
 all.MBW.vars <<- all.x.vars[which(  str_detect(  all.x.vars ,'Met_bw' ) ) ] 
 all.BW_frac_Mat.vars <<- all.x.vars[which(  str_detect(  all.x.vars ,'BW_frac_Mat' ) ) ] 
 
 
 all.ADG.vars <<- all.x.vars[which(  str_detect(  all.x.vars ,'adg' ) ) ] 
+all.MY.vars <<- all.x.vars[which(  str_detect(  all.x.vars ,'milk_prod' ) ) ] 
 
 all.NDF.vars <<- all.x.vars[which(  str_detect(  all.x.vars ,'NDF' ) ) ] 
 all.ADF.vars <<- all.x.vars[which(  str_detect(  all.x.vars ,'ADF' ) ) ] 
@@ -1937,8 +1968,6 @@ for (e in 1:length(all.x.vars)){
   if ( str_detect( c.var , 'gest' )   ){  lab.2.add <- label.alias.GES  } 
   
   if ( str_detect( c.var , 'CP' )   ){  lab.2.add <- label.alias.CP  } 
-  
-  
   
   if ( str_detect( c.var , 'NDF' )   ){  lab.2.add <- label.alias.NDF } 
   if ( str_detect( c.var , 'ADF' )   ){  lab.2.add <- label.alias.ADF } 

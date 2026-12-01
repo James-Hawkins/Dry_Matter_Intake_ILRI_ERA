@@ -9,17 +9,17 @@ cond.bov.all <-  (d.reg.in$Species == species.cattle & d.reg.in$min.data)
 # After outlier removing
 cond.bov.final.all <-  ( 
   
-  cnd.bv.lo.ndf.Bind.male
-  |    cnd.bv.lo.ndf.Bind.female
+  cnd.bv.Bind.castr.male
+  |    cnd.bv.Bind.non.castr.male
   
-  | cnd.bv.hi.ndf.Bind.male
-  |    cnd.bv.hi.ndf.Bind.female
+  | cnd.bv.Btau.castr.male
+  |    cnd.bv.Btau.non.castr.male
   
-  | cnd.bv.lo.ndf.Btau.male
-  |    cnd.bv.lo.ndf.Btau.female
+  | cnd.bv.Bind.lact.female
+  |    cnd.bv.Bind.non.lact.female
   
-  | cnd.bv.hi.ndf.Btau.male
-  |    cnd.bv.hi.ndf.Btau.female
+  | cnd.bv.Btau.lact.female
+  |    cnd.bv.Btau.non.lact.female
   
   )
 
@@ -65,32 +65,32 @@ length( unique( d.reg.in[    ,  'ue.id' ]  ))
 
 # STRATA 1
 # NUMBER OF EXPERIMENTS ( k = ...)
-length( unique( d.reg.in[  cnd.bv.hi.ndf.Bind.female,  'ue.id' ]  ))
-length( unique( d.reg.in[  cnd.bv.hi.ndf.Bind.male,  'ue.id' ]  ))
+length( unique( d.reg.in[  cnd.bv.Bind.lact.female,  'ue.id' ]  ))
+length( unique( d.reg.in[  cnd.bv.Bind.castr.male,  'ue.id' ]  ))
 
-length( unique( d.reg.in[  cnd.bv.lo.ndf.Bind.female,  'ue.id' ]  ))
-length( unique( d.reg.in[  cnd.bv.lo.ndf.Bind.male,  'ue.id' ]  ))
+length( unique( d.reg.in[  cnd.bv.Bind.non.lact.female,  'ue.id' ]  ))
+length( unique( d.reg.in[  cnd.bv.Bind.non.castr.male,  'ue.id' ]  ))
 
-length( unique( d.reg.in[  cnd.bv.hi.ndf.Btau.female,  'ue.id' ]  ))
-length( unique( d.reg.in[  cnd.bv.hi.ndf.Btau.male,  'ue.id' ]  ))
+length( unique( d.reg.in[  cnd.bv.Btau.lact.female,  'ue.id' ]  ))
+length( unique( d.reg.in[  cnd.bv.Btau.castr.male,  'ue.id' ]  ))
 
-length( unique( d.reg.in[  cnd.bv.lo.ndf.Btau.female,  'ue.id' ]  ))
-length( unique( d.reg.in[  cnd.bv.lo.ndf.Btau.male,  'ue.id' ]  ))
+length( unique( d.reg.in[  cnd.bv.Btau.non.lact.female,  'ue.id' ]  ))
+length( unique( d.reg.in[  cnd.bv.Btau.non.castr.male,  'ue.id' ]  ))
 
 
 
 # NUMBER OF TREATMENTS ( n = ...)
-length( unique( d.reg.in[  cnd.bv.hi.ndf.Bind.female,  'ut.id' ]  ))
-length( unique( d.reg.in[  cnd.bv.hi.ndf.Bind.male,  'ut.id' ]  ))
+length( unique( d.reg.in[  cnd.bv.Bind.lact.female,  'ut.id' ]  ))
+length( unique( d.reg.in[  cnd.bv.Bind.castr.male,  'ut.id' ]  ))
 
-length( unique( d.reg.in[  cnd.bv.lo.ndf.Bind.female,  'ut.id' ]  ))
-length( unique( d.reg.in[  cnd.bv.lo.ndf.Bind.male,  'ut.id' ]  ))
+length( unique( d.reg.in[  cnd.bv.Bind.non.lact.female,  'ut.id' ]  ))
+length( unique( d.reg.in[  cnd.bv.Bind.non.castr.male,  'ut.id' ]  ))
 
-length( unique( d.reg.in[  cnd.bv.hi.ndf.Btau.female,  'ut.id' ]  ))
-length( unique( d.reg.in[  cnd.bv.hi.ndf.Btau.male,  'ut.id' ]  ))
+length( unique( d.reg.in[  cnd.bv.Btau.lact.female,  'ut.id' ]  ))
+length( unique( d.reg.in[  cnd.bv.Btau.castr.male,  'ut.id' ]  ))
 
-length( unique( d.reg.in[  cnd.bv.lo.ndf.Btau.female,  'ut.id' ]  ))
-length( unique( d.reg.in[  cnd.bv.lo.ndf.Btau.male,  'ut.id' ]  ))
+length( unique( d.reg.in[  cnd.bv.Btau.non.lact.female,  'ut.id' ]  ))
+length( unique( d.reg.in[  cnd.bv.Btau.non.castr.male,  'ut.id' ]  ))
 
 
 

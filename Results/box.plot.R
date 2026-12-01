@@ -19,8 +19,11 @@ d.reg.in[d.reg.in$breed.type == breed.cbred, 'breed.label'] <-  "Exotic"
 d.reg.in[d.reg.in$sex == sex.male , 'sex.label'] <-  "M"
 d.reg.in[d.reg.in$sex == sex.female , 'sex.label'] <-  "F"
 
-d.reg.in[ d.reg.in$ndf.level == ndf.lev.lo & !is.na(d.reg.in$ndf.level) , 'NDF.lev.label'] <-  "Low NDF"
-d.reg.in[ d.reg.in$ndf.level == ndf.lev.hi & !is.na(d.reg.in$ndf.level)  , 'NDF.lev.label'] <-  "High NDF"
+d.reg.in[ d.reg.in$is.male &  d.reg.in$is_castrate  & !is.na(d.reg.in$is_castrate) , 'Phys.stat.label'] <-  "Castrated"
+d.reg.in[ d.reg.in$is.male &  !d.reg.in$is_castrate  & !is.na(d.reg.in$is_castrate) , 'Phys.stat.label'] <-  "Non-castrated"
+
+d.reg.in[ !d.reg.in$is.male &  d.reg.in$is_lactating & !is.na(d.reg.in$is_castrate) , 'Phys.stat.label'] <-  "Lactating"
+d.reg.in[ !d.reg.in$is.male &  !d.reg.in$is_lactating  & !is.na(d.reg.in$is_castrate) , 'Phys.stat.label'] <-  "Non-lactating"
 
 
 
@@ -59,8 +62,6 @@ samp.sz.lab.color <<- '#606060'
 # BOVINES
 # Low NDF
   
-  
-
   
 conds.all  <- list.sample.conds( TRUE )
 
@@ -212,17 +213,17 @@ if (  n.breeds == 1  ){
 if (  n.sexes == 1   ){
   
 
-  d.reg.in[ which(  reg.in.cond.bv.lo.ndf.Bind.male )[1]     , 'label.row'] <- TRUE
-  d.reg.in[ which(  reg.in.cond.bv.hi.ndf.Bind.male )[1]     , 'label.row'] <- TRUE
+  d.reg.in[ which(    cnd.bv.Bind.castr.male)[1]     , 'label.row'] <- TRUE
+  d.reg.in[ which(  cnd.bv.Bind.non.castr.male )[1]     , 'label.row'] <- TRUE
   
 }  else {
   
-  d.reg.in[ which(reg.in.cond.bv.lo.ndf.Bind.male)[1]     , 'label.row'] <- TRUE
-  d.reg.in[ which(reg.in.cond.bv.lo.ndf.Bind.female)[1]     , 'label.row'] <- TRUE
+  d.reg.in[ which(cnd.bv.Bind.castr.male)[1]     , 'label.row'] <- TRUE
+  d.reg.in[ which(cnd.bv.Bind.lact.female)[1]     , 'label.row'] <- TRUE
   
 
-  d.reg.in[ which(  reg.in.cond.bv.hi.ndf.Bind.male )[1]     , 'label.row'] <- TRUE
-  d.reg.in[ which(reg.in.cond.bv.hi.ndf.Bind.female)[1]     , 'label.row'] <- TRUE
+  d.reg.in[ which(  cnd.bv.Bind.non.castr.male )[1]     , 'label.row'] <- TRUE
+  d.reg.in[ which(cnd.bv.Bind.non.lact.female)[1]     , 'label.row'] <- TRUE
   
   
 }
@@ -232,27 +233,27 @@ if (  n.sexes == 1   ){
   
   if ( n.sexes == 1 ){
     
-    d.reg.in[ which(reg.in.cond.bv.lo.ndf.Bind.male)[1]     , 'label.row'] <- TRUE
-    d.reg.in[ which(reg.in.cond.bv.lo.ndf.Btau.male)[1]     , 'label.row'] <- TRUE
+    d.reg.in[ which(cnd.bv.Bind.castr.male)[1]     , 'label.row'] <- TRUE
+    d.reg.in[ which(cnd.bv.Btau.non.castr.male)[1]     , 'label.row'] <- TRUE
     
-    d.reg.in[ which(reg.in.cond.bv.hi.ndf.Bind.male)[1]     , 'label.row'] <- TRUE
-    d.reg.in[ which(reg.in.cond.bv.hi.ndf.Btau.male)[1]     , 'label.row'] <- TRUE
+    d.reg.in[ which(cnd.bv.Bind.lact.male)[1]     , 'label.row'] <- TRUE
+    d.reg.in[ which(cnd.bv.Btau.non.lact.male)[1]     , 'label.row'] <- TRUE
     
     
   } else {
     
-    d.reg.in[ which(reg.in.cond.bv.lo.ndf.Bind.male)[1]     , 'label.row'] <- TRUE
-    d.reg.in[ which(reg.in.cond.bv.lo.ndf.Bind.female)[1]     , 'label.row'] <- TRUE
+    d.reg.in[ which(cnd.bv.Bind.castr.male)[1]     , 'label.row'] <- TRUE
+    d.reg.in[ which(cnd.bv.Bind.non.castr.male)[1]     , 'label.row'] <- TRUE
+    d.reg.in[ which(cnd.bv.Bind.lact.female)[1]     , 'label.row'] <- TRUE
+    d.reg.in[ which(cnd.bv.Bind.non.lact.female)[1]     , 'label.row'] <- TRUE
     
-    d.reg.in[ which(reg.in.cond.bv.hi.ndf.Bind.male)[1]     , 'label.row'] <- TRUE
-    d.reg.in[ which(reg.in.cond.bv.hi.ndf.Bind.female)[1]     , 'label.row'] <- TRUE
+
+    d.reg.in[ which(cnd.bv.Btau.castr.male)[1]     , 'label.row'] <- TRUE
+    d.reg.in[ which(cnd.bv.Btau.non.castr.male)[1]     , 'label.row'] <- TRUE
+    d.reg.in[ which(cnd.bv.Btau.lact.female)[1]     , 'label.row'] <- TRUE
+    d.reg.in[ which(cnd.bv.Btau.non.lact.female)[1]     , 'label.row'] <- TRUE
     
-    d.reg.in[ which(reg.in.cond.bv.lo.ndf.Btau.male)[1]     , 'label.row'] <- TRUE
-    d.reg.in[ which(reg.in.cond.bv.lo.ndf.Btau.female)[1]     , 'label.row'] <- TRUE
-    
-    d.reg.in[ which(reg.in.cond.bv.hi.ndf.Btau.male)[1]     , 'label.row'] <- TRUE
-    d.reg.in[ which(reg.in.cond.bv.hi.ndf.Btau.female)[1]     , 'label.row'] <- TRUE
-    
+ 
     
   }
   
@@ -270,10 +271,9 @@ d.reg.in[
     
       
       , 'breed.label'
-      , 'NDF.lev.label'
+      , 'Phys.stat.label'  
   )  ] 
   
-
 
 
 
@@ -284,17 +284,15 @@ gg.bp.0 <- ggplot( d.reg.in[
   
   ( 
     
-    cnd.sp.lo.ndf.male   | cnd.sp.lo.ndf.female
-    |  cnd.sp.hi.ndf.male | cnd.sp.hi.ndf.female  
- 
-    | cnd.gt.lo.ndf.male   | cnd.gt.lo.ndf.female
-    |  cnd.gt.hi.ndf.male | cnd.gt.hi.ndf.female  
+    cnd.sp.male   | cnd.sp.female
+
+    | cnd.gt.male   | cnd.gt.female
     
-    | cnd.bv.lo.ndf.Bind.male   | cnd.bv.lo.ndf.Bind.female
-    | cnd.bv.lo.ndf.Btau.male   | cnd.bv.lo.ndf.Btau.female
+    | cnd.bv.Bind.castr.male   | cnd.bv.Bind.lact.female
+    | cnd.bv.Bind.non.castr.male   | cnd.bv.Bind.non.lact.female
     
-    | cnd.bv.hi.ndf.Bind.male   | cnd.bv.hi.ndf.Bind.female
-    | cnd.bv.hi.ndf.Btau.male   | cnd.bv.hi.ndf.Btau.female
+    | cnd.bv.Btau.castr.male   | cnd.bv.Btau.lact.female
+    | cnd.bv.Btau.non.castr.male   | cnd.bv.Btau.non.lact.female
     
   ) 
   , ]
@@ -330,7 +328,7 @@ gg.bp.generic <- function(   plot.raw ,  data  ,  variable  ,  y.lab ){
     
     plot.raw <- gg.bp.0  
     data <- d.reg.in  
-    variable <- 'feed_intake_kg_d'
+    variable <-  'adg_kg_day'
     y.lab <- 'blah'
     
     
@@ -338,7 +336,6 @@ gg.bp.generic <- function(   plot.raw ,  data  ,  variable  ,  y.lab ){
   
   
 
- 
   data$plot.var.boxplot <- data[,variable]
   
   
@@ -369,13 +366,14 @@ gg.bp.generic <- function(   plot.raw ,  data  ,  variable  ,  y.lab ){
   #  - abs(min.y) * 0.45
   #y.crd.3 <- - abs(min.y) * 0.45 * 2.0
   
-  data$NDF.lev.label <- factor( data$NDF.lev.label , levels = c( "Low NDF" ,   "High NDF") )
+  data$Phys.stat.label <- factor( data$Phys.stat.label , levels = c( "Lactating" , "Non-lactating" ,   "Castrated" ,  "Non-castrated" ) )
   data$sex.label <- factor(    data$sex.label , levels = c('M',  'F') )
   data$breed.label <- factor(     data$breed.label  , levels = c(  "Bos indicus" ,  "Exotic") )
   
   gg.ss.lab.fs <<- 2.88 ; gg.ss.lab.font.face <- "bold.italic"
   
   
+
   plot.new <- plot.raw %>%   +
     
    
@@ -427,7 +425,7 @@ gg.bp.generic <- function(   plot.raw ,  data  ,  variable  ,  y.lab ){
           , 'gg.exp.sample.lab'
           
           , 'breed.label'
-          , 'NDF.lev.label'
+          , 'Phys.stat.label'
       )  ]  , 
       , mapping = aes(x = sex.label , y =  y.crd.1 , label = gg.exp.sample.lab )  
       , size = gg.ss.lab.fs 
@@ -444,7 +442,7 @@ gg.bp.generic <- function(   plot.raw ,  data  ,  variable  ,  y.lab ){
           , 'gg.trt.sample.lab'
           
           , 'breed.label'
-          , 'NDF.lev.label'
+          , 'Phys.stat.label'
       )  ]  , 
       , mapping = aes(x = sex.label , y =  y.crd.2 , label = gg.trt.sample.lab)  
       , size = gg.ss.lab.fs 
@@ -460,7 +458,7 @@ gg.bp.generic <- function(   plot.raw ,  data  ,  variable  ,  y.lab ){
           , 'gg.ani.sample.lab'
           
           , 'breed.label'
-          , 'NDF.lev.label'
+          , 'Phys.stat.label'
       )  ]  , 
       , mapping = aes(x = sex.label , y = y.crd.3 , label = gg.ani.sample.lab)  
       , size = gg.ss.lab.fs 
@@ -482,16 +480,14 @@ gg.bp.generic <- function(   plot.raw ,  data  ,  variable  ,  y.lab ){
 
 {
   
+  
 gg.bp.dmi.0 <- gg.bp.generic(   gg.bp.0 ,  d.reg.in , 'feed_intake_kg_d' , y.tit.dmi )
 
 gg.bp.bw.0 <- gg.bp.generic(   gg.bp.0 ,  d.reg.in , 'bw_kg' , y.tit.bw )
 
-
 gg.bp.adg.0 <- gg.bp.generic(   gg.bp.0 ,  d.reg.in , 'adg_kg_day' , y.tit.lwg )
 
-
 gg.bp.my.0 <- gg.bp.generic(   gg.bp.0 ,  d.reg.in , 'milk_prod_kg_d' , y.tit.my)
-
 
 
 gg.bp.ndf.0 <- gg.bp.generic(   gg.bp.0 ,  d.reg.in , 'NDF_nutrition' , y.tit.ndf )

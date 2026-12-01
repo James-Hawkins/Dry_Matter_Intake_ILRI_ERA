@@ -11,6 +11,7 @@ listify <<- function( d ){
 
 }
 
+
 de.listify <<- function( d ){
   
   return (  d[[1]] )
@@ -19,7 +20,7 @@ de.listify <<- function( d ){
 
 
 
-gen.gg.df.specific <<- function(  cur.mod , species , breed , ndf , sex){
+gen.gg.df.specific <<- function(  cur.mod , species , breed , phys.stat , sex){
   
   # cur.mod <- 7; vers <- 'pmetric' ; mc <- 1 ; species <- species.cattle ; breed <- breed.indig
   
@@ -29,8 +30,8 @@ gen.gg.df.specific <<- function(  cur.mod , species , breed , ndf , sex){
   test.sp.lon <- function(){
     
     species <- species.cattle
-    ndf <- ndf.lev.lo
-    cur.mod <- 4 ; mc <- 1
+    phys.stat <- 1
+    cur.mod <- 1 ; mc <- 1
     
     sex <- 1
     breed <- 2
@@ -58,33 +59,30 @@ gen.gg.df.specific <<- function(  cur.mod , species , breed , ndf , sex){
   if (  cur.mod %in%  c(7,8,9)   ){ current.tier <- tier.label.3 }
   
   
-  if (species == species.sheep & ndf == ndf.lev.lo & sex %in% sex.male ) {   ss.cond<- reg.out.cond.shp.lo.ndf.male }
-  if (species == species.sheep & ndf == ndf.lev.lo & sex %in% sex.female ) {   ss.cond <- reg.out.cond.shp.lo.ndf.female }
+  # Update for caprinae below
+  if (species == species.sheep & phys.stat == 1 & sex %in% sex.male ) {   ss.cond<- reg.out.cond.shp.lo.ndf.male }
+  if (species == species.sheep & phys.stat == 1  & sex %in% sex.female ) {   ss.cond <- reg.out.cond.shp.lo.ndf.female }
   
-  if (species == species.sheep & ndf == ndf.lev.hi & sex %in% sex.male ) {   ss.cond <- reg.out.cond.shp.hi.ndf.male }
-  if (species == species.sheep & ndf == ndf.lev.hi & sex %in% sex.female) {     ss.cond<- reg.out.cond.shp.hi.ndf.female }
+
+  if (species == species.goat & phys.stat == 1 & sex %in% sex.male) {     ss.cond<- reg.out.cond.gt.lo.ndf.male }
+  if (species == species.goat & phys.stat == 1 & sex %in% sex.female) {    ss.cond <- reg.out.cond.gt.lo.ndf.female }
   
-  if (species == species.goat & ndf == ndf.lev.lo & sex %in% sex.male) {     ss.cond<- reg.out.cond.gt.lo.ndf.male }
-  if (species == species.goat & ndf == ndf.lev.lo & sex %in% sex.female) {    ss.cond <- reg.out.cond.gt.lo.ndf.female }
-  
-  if (species == species.goat & ndf == ndf.lev.hi & sex %in% sex.male) {   ss.cond<- reg.out.cond.gt.hi.ndf.male }
-  if (species == species.goat & ndf == ndf.lev.hi & sex %in% sex.female) {     ss.cond <- reg.out.cond.gt.hi.ndf.female }
-  
-  
+
   # Bovines
-  if (  species == species.cattle & ndf == ndf.lev.lo & breed %in% breed.indig & sex %in% sex.male  ) {    ss.cond <- reg.out.cond.bv.lo.ndf.Bind.male  }
-  if (  species == species.cattle & ndf == ndf.lev.lo & breed %in% breed.indig & sex %in% sex.female  ) {    ss.cond <- reg.out.cond.bv.lo.ndf.Bind.female }
+  if (  species == species.cattle & phys.stat == 1 & breed %in% breed.indig & sex %in% sex.male  ) {    ss.cond <- reg.out.cond.bv.Bind.castr.male }
+  if (  species == species.cattle & phys.stat == 2 & breed %in% breed.indig & sex %in% sex.male  ) {    ss.cond <- reg.out.cond.bv.Bind.non.castr.male  }
   
-  if (  species == species.cattle & ndf == ndf.lev.lo & breed %in% breed.cbred & sex %in% sex.male  ) {   ss.cond <- reg.out.cond.bv.lo.ndf.Btau.male }
-  if (  species == species.cattle & ndf == ndf.lev.lo & breed %in% breed.cbred & sex %in% sex.female  ) {    ss.cond <- reg.out.cond.bv.lo.ndf.Btau.female }
+  if (  species == species.cattle &  phys.stat == 1 & breed %in% breed.indig & sex %in% sex.female  ) {    ss.cond <- reg.out.cond.bv.Bind.lact.female }
+  if (  species == species.cattle &  phys.stat == 2 & breed %in% breed.indig & sex %in% sex.female  ) {    ss.cond <- reg.out.cond.bv.Bind.non.lact.female }
   
-  if (  species == species.cattle & ndf == ndf.lev.hi & breed %in% breed.indig & sex %in% sex.male  ) {     ss.cond <- reg.out.cond.bv.hi.ndf.Bind.male }
-  if (  species == species.cattle & ndf == ndf.lev.hi & breed %in% breed.indig & sex %in% sex.female  ) {  ss.cond <- reg.out.cond.bv.hi.ndf.Bind.female }
+  if (  species == species.cattle & phys.stat == 1 & breed %in% breed.cbred & sex %in% sex.male  ) {    ss.cond <- reg.out.cond.bv.Btau.castr.male }
+  if (  species == species.cattle & phys.stat == 2 & breed %in% breed.cbred & sex %in% sex.male  ) {    ss.cond <- reg.out.cond.bv.Btau.non.castr.male  }
   
-  if (species == species.cattle & ndf == ndf.lev.hi & breed %in% breed.cbred & sex %in% sex.male) {    ss.cond <- reg.out.cond.bv.hi.ndf.Btau.male }
-  if (species == species.cattle & ndf == ndf.lev.hi & breed %in% breed.cbred & sex %in% sex.female) {   ss.cond <- reg.out.cond.bv.hi.ndf.Btau.female }
+  if (  species == species.cattle &  phys.stat == 1 & breed %in% breed.cbred & sex %in% sex.female  ) {    ss.cond <- reg.out.cond.bv.Btau.lact.female }
+  if (  species == species.cattle &  phys.stat == 2 & breed %in% breed.cbred & sex %in% sex.female  ) {    ss.cond <- reg.out.cond.bv.Btau.non.lact.female }
   
-  
+
+
   
   r.cond <-  ss.cond & d.reg.out$mod.form == cur.mod 
   
@@ -186,7 +184,7 @@ gen.gg.df.specific <<- function(  cur.mod , species , breed , ndf , sex){
     
     animal.sample <- (de.listify( d.reg.out[  reg.out.cond.opt.mod ,  vn.total.animal.sample.size ][1]))
     
-    mod.id <- gen.gg.model.label.new(  breed, ndf , sex ,    tier.rank, cur.mod , mc)
+    mod.id <- gen.gg.model.label(  breed, phys.stat, sex ,    tier.rank, cur.mod , mc)
     
 
     model.label <- str_c( mod.id ) 
@@ -201,10 +199,7 @@ gen.gg.df.specific <<- function(  cur.mod , species , breed , ndf , sex){
       , '    ' , lab.total.animal.sample , ' = ' ,  animal.sample
     )
     
-    
-
-    
-    
+ 
   } # Plot data prep
   
   
@@ -231,8 +226,8 @@ gen.gg.df.specific <<- function(  cur.mod , species , breed , ndf , sex){
       rep( species , times = (gg.dat.nrow ) )  
     ) 
     
-    col.ndf <- c(  
-      rep( ndf , times = ( gg.dat.nrow  ) ) 
+    col.phys.stat <- c(  
+      rep( phys.stat , times = ( gg.dat.nrow  ) ) 
     )
     
     col.tier.rank <- c(  
@@ -318,7 +313,7 @@ gen.gg.df.specific <<- function(  cur.mod , species , breed , ndf , sex){
   length(col.label.nrmse)
   length(col.label.r2)
   length(col.label.ut.id)
-  length(col.ndf)
+  length(col.phys.stat)
   length(col.observed)
   length(col.modelled)
   length(col.residual)
@@ -338,7 +333,7 @@ gen.gg.df.specific <<- function(  cur.mod , species , breed , ndf , sex){
     
     , species   = col.species
     
-    , ndf     = col.ndf
+    , phys.stat     = col.phys.stat
     
     ,  mod.tier = col.mod.tier 
     
@@ -747,7 +742,7 @@ gen.weights <- function( ids , ids.exmt ){
       
       #e <- 1
       
-      sd <- sd(   d.reg.in[  d.reg.in$ue.id ==   e.id   , 'feed_intake_g_d'  ]   )
+      sd <- sd(   d.reg.in[  d.reg.in$ue.id ==   e.id   ,  y.var.reg ]   )
       
       if ( is.na(sd) ){ sd  <- mean(  ws.standard.deviations) }
       
@@ -776,7 +771,7 @@ test.criteria <- function(){
   
   row <- r
   m <-  model
-  mc <- 3
+  mc <- 1
   form <- formula
   d <- test.data
   y <-   d[,y.var.reg] 
@@ -817,7 +812,7 @@ data.set.type <-  'whole'
 
 if ( !random.exp.int ) { 
   
-if (mc == model.class.ME){ 
+if (  mc == model.class.ME  ){ 
   pred <- predict( m , newdata = d , re.form = NA ) 
   } else {
 
@@ -857,12 +852,12 @@ if ( length(NA.indices) >0 ){ observed.tformd <-  observed.tformd[  -c(as.vector
   tss <- sum( (y - mean(y))^2 )
   r2 <- 1 -  rss/ tss
   
-  x.vars <- 4 # de.listify( return.x.vars(form , data.set.type , row)  )[[1]] 
+  x.vars <- 4 #de.listify( return.x.vars(form , data.set.type , row)  )[[1]] 
 
   k <- length(x.vars) 
   n <- sum(d$Sample.size)
   
-  r2.adj <-  1 -  rss/ (n - k) / tss / (n-1) 
+  r2.adj <-  1 -  (rss/ (n - k)) / (tss / (n-1) )
   
   
   # WEIGHTED PERFORMANCE METRICS
@@ -883,7 +878,7 @@ if ( length(NA.indices) >0 ){ observed.tformd <-  observed.tformd[  -c(as.vector
   w.tss <- sum( weights * (y - mean(y))^2 )
   w.r2 <- 1 - w.rss / w.tss
   
-  w.r2.adj <- 1 -  w.rss/ (n - k) / w.tss / (n-1)  
+  w.r2.adj <- 1 -  (w.rss/ (n - k)) / (w.tss / (n-1)  )
   
   
   
@@ -999,7 +994,7 @@ if (cur.class.index == model.class.ME ){   form <- update(  form, . ~ . - ue.id)
   
 if (  cur.class.index == model.class.GBR  ){  
     
-    
+  
   mod.0 <- glmboost( 
     
     form  
@@ -1137,16 +1132,20 @@ ols.status.residual.method <<- function( row.cond ){
   
 test <- function(){
   
-  row.cond <- cnd.bv.hi.ndf.Bind.female.pre.ol
+  row.cond <- cnd.bv.Bind.lact.female.pre.ol
   
 }  
 
   if (   !any(row.cond) ) { return (d.reg.in) }  
   
-  lin.mod <- lm( feed_intake_g_d ~ bw_kg + adg_kg_day + NDF_nutrition   , data = d.reg.in[ row.cond  ,]  )
+
+  if ( y.var.reg == "feed_intake_kg_d"  ){ lin.mod <- lm( feed_intake_kg_d ~ bw_kg + adg_kg_day + NDF_nutrition   , data = d.reg.in[ row.cond  ,]  )  }
+  if (  y.var.reg == "feed_intake_g_d" ){lin.mod <- lm( feed_intake_g_d ~ bw_kg + adg_kg_day + NDF_nutrition   , data = d.reg.in[ row.cond  ,]  )     }
+  
+ 
   
   predicted <- predict(lin.mod   , data = d.reg.in[  row.cond  ,] )
-  actual <- d.reg.in[  row.cond  , 'feed_intake_g_d']
+  actual <- d.reg.in[  row.cond  , y.var.reg ]
   
   resds <- predicted -  actual
   resds.sqd <-  resds ^ 2
@@ -1196,22 +1195,22 @@ for ( v in 1 : length( vars.outlier.ranges ) ){
 }
 
 
-gen.gg.valid.data <<- function(   species , breed , ndf.lev , sex  ){
+gen.gg.valid.data <<- function(   species , breed , phys.stat , sex  ){
   
   test <- function(){
     
     species <- species.cattle
     breed <- 1
-    ndf.lev <- ndf.lev.lo
-    sex <- sex.female
+    phys.stat <- 1
+    sex <- sex.male
     
   }
   
 
-  df <- gen.gg.df.specific( 1 ,  species , breed, ndf.lev , sex) 
+  df <- gen.gg.df.specific( 1 ,  species , breed, phys.stat , sex) 
   
-  if (  is.null(df)  ){   df <- gen.gg.df.specific( 2 ,   species , breed, ndf.lev , sex)  }
-  if (  is.null(df)  ){   df <- gen.gg.df.specific( 3 ,  species , breed, ndf.lev , sex)  }
+  if (  is.null(df)  ){   df <- gen.gg.df.specific( 2 ,   species , breed, phys.stat, sex)  }
+  if (  is.null(df)  ){   df <- gen.gg.df.specific( 3 ,  species , breed, phys.stat , sex)  }
   if (  is.null(df)  ){  return (NULL) }
   
   
@@ -1227,7 +1226,7 @@ gen.gg.valid.data <<- function(   species , breed , ndf.lev , sex  ){
     
     #  d.reg.out[ , 'is.NULL']
     
-    df <- rbind( df , gen.gg.df.specific(m ,  species , breed ,ndf.lev , sex)  )  
+    df <- rbind( df , gen.gg.df.specific(m ,  species , breed , phys.stat , sex)  )  
     
     if ( is.null(df)) { next}
     
@@ -1302,6 +1301,8 @@ gen.formula.label.1r <<- function(  form.obj ){
   
   b1 <- gen.var.alias(  all.x.vars[ which( all.x.vars ==  rhs.c.1 )  ]  )
   
+  
+
 
   if (  !is.na(rhs.c.2) & !(  rhs.c.2 == vn.unique.exp.id)   ){ b2 <- gen.var.alias(  all.x.vars[ which(  all.x.vars ==  rhs.c.2 )  ] )  }
   if (  !is.na(rhs.c.2) & (  rhs.c.2 == vn.unique.exp.id)   ){ b2 <- str_c("E" ,   subsc.i )     }
@@ -1375,7 +1376,7 @@ return.x.vars <- function(  form.obj , data.set.type ,r ){
  if (  data.set.type == 'test' ){
   
   intercept.plus.offset <- d.reg.out[r, 'coef.offset.plus.intercept'] 
-  intercept <-  d.reg.out[r, vn.coef.int]  
+  intercept <-  d.reg.out[r, vn.coef.int]   
   
   coef.bw <-  d.reg.out[r, vn.coef.BW ]   
   coef.adg <-  d.reg.out[r,  vn.coef.ADG] 
@@ -1542,95 +1543,107 @@ reg.d.out <<- function(){
     
   }
   
+  d.exp.cnd.sp.male <- d.export$species  == "Sheep"  & d.export$sex == 1 
+  d.exp.cnd.sp.female <- d.export$species  == "Sheep"  & d.export$sex == 2 
+  
+  d.exp.cnd.gt.male <- d.export$species  == "Goat"  & d.export$sex == 1 
+  d.exp.cnd.gt.female <- d.export$species  == "Goat"  & d.export$sex == 2 
+  
+  d.exp.cnd.bv.male <- d.export$species  == "Cattle"  & d.export$sex == 1 
+  d.exp.cnd.bv.female <- d.export$species  == "Cattle"  & d.export$sex == 2 
+  
+  
   
   # All data
-  d.export.sheep.lon.all <- d.export[ d.export$species  == "Sheep" & d.export$ndf == ndf.lev.lo , cols.2.export ]
-  d.export.sheep.hin.all <- d.export[ d.export$species  == "Sheep" & d.export$ndf == ndf.lev.hi  , cols.2.export ]
-  d.export.goat.lon.all <- d.export[ d.export$species  == "Goat" & d.export$ndf == ndf.lev.lo , cols.2.export ]
-  d.export.goat.hin.all <- d.export[ d.export$species  == "Goat" & d.export$ndf == ndf.lev.hi , cols.2.export ]
-  d.export.bv.lon.all <- d.export[ d.export$species  == species.cattle & d.export$ndf == ndf.lev.lo , cols.2.export ]
-  d.export.bv.hin.all <- d.export[ d.export$species  == species.cattle & d.export$ndf == ndf.lev.hi , cols.2.export ]
+  d.export.sheep.male.all <- d.export[ d.exp.cnd.sp.male , cols.2.export ]
+  d.export.sheep.female.all <- d.export[d.exp.cnd.sp.female  , cols.2.export ]
   
+   d.export.goat.male.all <- d.export[   d.exp.cnd.gt.male  , cols.2.export ]
+   d.export.goat.female.all <- d.export[   d.exp.cnd.gt.female  , cols.2.export ]
+ 
+  d.export.bv.male.all <- d.export[ d.exp.cnd.bv.male  , cols.2.export ]
+  d.export.bv.female.all <- d.export[ d.exp.cnd.bv.female  , cols.2.export ]
+    
+    
   # Basic performance metrics
-  d.export.sheep.lon.basic.perf <- d.export[ d.export$species  == "Sheep" & d.export$ndf == ndf.lev.lo , model.perf.summary.variables.all ]
-  d.export.sheep.hin.basic.perf <- d.export[ d.export$species  == "Sheep" & d.export$ndf == ndf.lev.hi  , model.perf.summary.variables.all ]
-  d.export.goat.lon.basic.perf <- d.export[ d.export$species  == "Goat" & d.export$ndf == ndf.lev.lo , model.perf.summary.variables.all ]
-  d.export.goat.hin.basic.perf <- d.export[ d.export$species  == "Goat" & d.export$ndf == ndf.lev.hi  , model.perf.summary.variables.all]
-  d.export.bv.lon.basic.perf <- d.export[ d.export$species  == species.cattle & d.export$ndf == ndf.lev.lo , model.perf.summary.variables.all ]
-  d.export.bv.hin.basic.perf <- d.export[ d.export$species  == species.cattle & d.export$ndf == ndf.lev.hi  , model.perf.summary.variables.all ]
+  d.export.sheep.male.basic.perf <- d.export.sheep.male.all[ , model.perf.summary.variables.all ]
+  d.export.sheep.female.basic.perf <- d.export.sheep.female.all[  , model.perf.summary.variables.all ]
+  d.export.goat.male.basic.perf <- d.export.goat.male.all[  , model.perf.summary.variables.all ]
+  d.export.goat.female.basic.perf <- d.export.goat.female.all[    , model.perf.summary.variables.all]
+  d.export.bv.male.basic.perf <- d.export.bv.male.all[  , model.perf.summary.variables.all ]
+  d.export.bv.female.basic.perf <-  d.export.bv.female.all[  , model.perf.summary.variables.all ]
   
 
   
   # Fold conditions
-  d.export.sheep.lon.fold.sets <- d.export.sheep.lon.all[ ,fold.cond.variables.all ]
-  d.export.sheep.hin.fold.sets <- d.export.sheep.hin.all[ ,fold.cond.variables.all ]
-  d.export.goat.lon.fold.sets <- d.export.goat.lon.all[ ,fold.cond.variables.all ]
-  d.export.goat.hin.fold.sets <- d.export.goat.hin.all[ ,fold.cond.variables.all ]
-  d.export.bv.lon.fold.sets <- d.export.bv.lon.all[ ,fold.cond.variables.all ]
-  d.export.bv.hin.fold.sets <- d.export.bv.hin.all[ ,fold.cond.variables.all ]
-
+  d.export.sheep.male.fold.sets <- d.export.sheep.male.all[ ,fold.cond.variables.all ]
+  d.export.sheep.female.fold.sets <- d.export.sheep.female.all[ ,fold.cond.variables.all ]
+  d.export.goat.male.fold.sets <- d.export.goat.male.all[ ,fold.cond.variables.all ]
+  d.export.goat.female.fold.sets <- d.export.goat.female.all[ ,fold.cond.variables.all ]
+  d.export.bv.male.fold.sets <- d.export.bv.male.all[ ,fold.cond.variables.all ]
+  d.export.bv.female.fold.sets <- d.export.bv.male.all[ ,fold.cond.variables.all ]
   
   # Sub sample conditions
-  d.export.sheep.lon.sample <- d.export.sheep.lon.all[ ,variable.names.sub.sample ]
-  d.export.sheep.hin.sample <- d.export.sheep.hin.all[ ,variable.names.sub.sample ]
-  d.export.goat.lon.sample <- d.export.goat.lon.all[ ,variable.names.sub.sample ]
-  d.export.goat.hin.sample <- d.export.goat.hin.all[ ,variable.names.sub.sample ]
-  d.export.bv.lon.sample <- d.export.bv.lon.all[ ,variable.names.sub.sample ]
-  d.export.bv.hin.sample <- d.export.bv.hin.all[ ,variable.names.sub.sample ]
+  d.export.sheep.male.sample <- d.export.sheep.male.all[ ,variable.names.sub.sample ]
+  d.export.sheep.female.sample <- d.export.sheep.female.all[ ,variable.names.sub.sample ]
+  d.export.goat.male.sample <- d.export.goat.male.all[ ,variable.names.sub.sample ]
+  d.export.goat.female.sample <- d.export.goat.female.all[ ,variable.names.sub.sample ]
+  d.export.bv.male.sample <- d.export.bv.male.all[ ,variable.names.sub.sample ]
+  d.export.bv.female.sample <- d.export.bv.female.all[ ,variable.names.sub.sample ]
   
   # Regression coefficients
-  d.export.sheep.lon.coefs  <- d.export.sheep.lon.all[ ,coefficients.variables.all ]
-  d.export.sheep.hin.coefs <- d.export.sheep.hin.all[ ,coefficients.variables.all ]
-  d.export.goat.lon.coefs  <- d.export.goat.lon.all[ ,coefficients.variables.all ]
-  d.export.goat.hin.coefs <- d.export.goat.hin.all[ ,coefficients.variables.all ]
-  d.export.bv.lon.coefs  <- d.export.bv.lon.all[ ,coefficients.variables.all ]
-  d.export.bv.hin.coefs <- d.export.bv.hin.all[ ,coefficients.variables.all ]
+  d.export.sheep.male.coefs  <- d.export.sheep.male.all[ ,coefficients.variables.all ]
+  d.export.sheep.female.coefs <- d.export.sheep.female.all[ ,coefficients.variables.all ]
+  d.export.goat.male.coefs  <- d.export.goat.male.all[ ,coefficients.variables.all ]
+  d.export.goat.female.coefs <- d.export.goat.female.all[ ,coefficients.variables.all ]
+  d.export.bv.male.coefs  <- d.export.bv.male.all[ ,coefficients.variables.all ]
+  d.export.bv.female.coefs <- d.export.bv.female.all[ ,coefficients.variables.all ]
   
   # Export to excel
   # All data
-  write.xlsx(    d.export.sheep.lon.all , str_c(results.out.dir.sp , "reg_out_sheep_lon.all.xlsx") )
-  write.xlsx( d.export.sheep.hin.all , str_c(results.out.dir , "reg_out_sheep_hin.all.xlsx"))
-  write.xlsx( d.export.goat.lon.all, str_c(results.out.dir.gt , "reg_out_goat_lon.all.xlsx"))
-  write.xlsx( d.export.goat.hin.all , str_c(results.out.dir.gt , "reg_out_goat_hin.all.xlsx"))
-  write.xlsx( d.export.bv.lon.all,  str_c(results.out.dir.bv.data ,"reg_out_bv_lon.all.xlsx"))
-  write.xlsx( d.export.bv.hin.all ,  str_c(results.out.dir.bv.data,"reg_out_bv_hin.all.xlsx"))
+  write.xlsx(    d.export.sheep.male.all , str_c(results.out.dir.sp , "reg_out_sheep_male.all.xlsx") )
+  write.xlsx( d.export.sheep.female.all , str_c(results.out.dir , "reg_out_sheep_female.all.xlsx"))
+  write.xlsx( d.export.goat.male.all, str_c(results.out.dir.gt , "reg_out_goat_male.all.xlsx"))
+  write.xlsx( d.export.goat.female.all , str_c(results.out.dir.gt , "reg_out_goat_female.all.xlsx"))
+  write.xlsx( d.export.bv.male.all,  str_c(results.out.dir.bv.data ,"reg_out_bv_male.all.xlsx"))
+  write.xlsx( d.export.bv.female.all ,  str_c(results.out.dir.bv.data,"reg_out_bv_female.all.xlsx"))
   
   
   # Basic model data
-  write.xlsx(    d.export.sheep.lon.basic.perf , str_c(results.out.dir.sp , "reg_out_sheep_lon_perform_metrics.xlsx") )
-  write.xlsx( d.export.sheep.hin.basic.perf   , str_c(results.out.dir.sp , "reg_out_sheep_hin_perform_metrics.xlsx"))
-  write.xlsx(    d.export.goat.lon.basic.perf , str_c(results.out.dir.gt , "reg_out_goat_lon_perform_metrics.xlsx") )
-  write.xlsx( d.export.goat.hin.basic.perf    , str_c(results.out.dir.gt , "reg_out_goat_hin_perform_metrics.xlsx"))
-  write.xlsx(    d.export.bv.lon.basic.perf ,  str_c(results.out.dir.bv.data,"reg_out_bv_lon_perform_metrics.xlsx") )
-  write.xlsx( d.export.bv.hin.basic.perf   , str_c(results.out.dir.bv.data,"reg_out_bv_hin_perform_metrics.xlsx"))
+  write.xlsx(    d.export.sheep.male.basic.perf , str_c(results.out.dir.sp , "reg_out_sheep_male_perform_metrics.xlsx") )
+  write.xlsx( d.export.sheep.female.basic.perf   , str_c(results.out.dir.sp , "reg_out_sheep_female_perform_metrics.xlsx"))
+  write.xlsx(    d.export.goat.male.basic.perf , str_c(results.out.dir.gt , "reg_out_goat_male_perform_metrics.xlsx") )
+  write.xlsx( d.export.goat.female.basic.perf    , str_c(results.out.dir.gt , "reg_out_goat_female_perform_metrics.xlsx"))
+  write.xlsx(    d.export.bv.male.basic.perf ,  str_c(results.out.dir.bv.data,"reg_out_bv_male_perform_metrics.xlsx") )
+  write.xlsx( d.export.bv.female.basic.perf   , str_c(results.out.dir.bv.data,"reg_out_bv_female_perform_metrics.xlsx"))
   
   
 
   # Fold conditions
-  write.xlsx(   d.export.sheep.lon.fold.sets , str_c(results.out.dir.sp , "reg_out_sheep_lon_fold_sets.xlsx") )
-  write.xlsx( d.export.sheep.hin.fold.sets , str_c(results.out.dir.sp , "reg_out_sheep_hin_fold_sets.xlsx"))
-  write.xlsx(   d.export.goat.lon.fold.sets , str_c(results.out.dir.gt , "reg_out_goat_lon_fold_sets.xlsx") )
-  write.xlsx( d.export.goat.hin.fold.sets , str_c(results.out.dir.gt , "reg_out_goat_hin_fold_sets.xlsx"))
-  write.xlsx(   d.export.bv.lon.fold.sets ,  str_c(results.out.dir.bv.data,"reg_out_bv_lon_fold_sets.xlsx") )
-  write.xlsx( d.export.bv.hin.fold.sets ,  str_c(results.out.dir.bv.data,"reg_out_bv_hin_fold_sets.xlsx"))
+  write.xlsx(   d.export.sheep.male.fold.sets , str_c(results.out.dir.sp , "reg_out_sheep_male_fold_sets.xlsx") )
+  write.xlsx( d.export.sheep.female.fold.sets , str_c(results.out.dir.sp , "reg_out_sheep_female_fold_sets.xlsx"))
+  write.xlsx(   d.export.goat.male.fold.sets , str_c(results.out.dir.gt , "reg_out_goat_male_fold_sets.xlsx") )
+  write.xlsx( d.export.goat.female.fold.sets , str_c(results.out.dir.gt , "reg_out_goat_female_fold_sets.xlsx"))
+  write.xlsx(   d.export.bv.male.fold.sets ,  str_c(results.out.dir.bv.data,"reg_out_bv_male_fold_sets.xlsx") )
+  write.xlsx( d.export.bv.female.fold.sets ,  str_c(results.out.dir.bv.data,"reg_out_bv_female_fold_sets.xlsx"))
   
   # Sample data
-  write.xlsx(    d.export.sheep.lon.sample  , str_c(results.out.dir.sp , "reg_out_sheep_lon_sample.xlsx") )
-  write.xlsx( d.export.sheep.hin.sample  , str_c(results.out.dir.sp , "reg_out_sheep_hin_sample.xlsx"))
-  write.xlsx(    d.export.goat.lon.sample  , str_c(results.out.dir.gt , "reg_out_goat_lon_fsample.xlsx") )
-  write.xlsx(  d.export.goat.hin.sample , str_c(results.out.dir.gt , "reg_out_goat_hin_sample.xlsx"))
-  write.xlsx(    d.export.bv.lon.sample  ,  str_c(results.out.dir.bv.data,"reg_out_bv_lon_sample.xlsx") )
-  write.xlsx( d.export.bv.hin.sample  ,  str_c(results.out.dir.bv.data,"reg_out_bv_hin_sample.xlsx"))
+  write.xlsx(    d.export.sheep.male.sample  , str_c(results.out.dir.sp , "reg_out_sheep_male_sample.xlsx") )
+  write.xlsx( d.export.sheep.female.sample  , str_c(results.out.dir.sp , "reg_out_sheep_female_sample.xlsx"))
+  write.xlsx(    d.export.goat.male.sample  , str_c(results.out.dir.gt , "reg_out_goat_male_fsample.xlsx") )
+  write.xlsx(  d.export.goat.female.sample , str_c(results.out.dir.gt , "reg_out_goat_female_sample.xlsx"))
+  write.xlsx(    d.export.bv.male.sample  ,  str_c(results.out.dir.bv.data,"reg_out_bv_male_sample.xlsx") )
+  write.xlsx( d.export.bv.female.sample  ,  str_c(results.out.dir.bv.data,"reg_out_bv_female_sample.xlsx"))
   
   
   
   # Coefficients
-  write.xlsx(      d.export.sheep.lon.coefs  , str_c(results.out.dir.sp , "reg_out_sheep_lon_coefs.xlsx") )
-  write.xlsx(  d.export.sheep.hin.coefs , str_c(results.out.dir.sp , "reg_out_sheep_hin_coefs.xlsx"))
-  write.xlsx(    d.export.goat.lon.coefs , str_c(results.out.dir.gt , "reg_out_goat_lon_coefs.xlsx") )
-  write.xlsx(  d.export.goat.hin.coefs , str_c(results.out.dir.gt , "reg_out_goat_hin_coefs.xlsx"))
-  write.xlsx(    d.export.bv.lon.coefs , str_c(results.out.dir.bv.data,"reg_out_bv_lon_coefs.xlsx") )
-  write.xlsx(  d.export.bv.hin.coefs ,  str_c(results.out.dir.bv.data,"reg_out_bv_hin_coefs.xlsx"))
+  write.xlsx(      d.export.sheep.male.coefs  , str_c(results.out.dir.sp , "reg_out_sheep_male_coefs.xlsx") )
+  write.xlsx(  d.export.sheep.female.coefs , str_c(results.out.dir.sp , "reg_out_sheep_female_coefs.xlsx"))
+  write.xlsx(    d.export.goat.male.coefs , str_c(results.out.dir.gt , "reg_out_goat_male_coefs.xlsx") )
+  write.xlsx(  d.export.goat.female.coefs , str_c(results.out.dir.gt , "reg_out_goat_female_coefs.xlsx"))
+  write.xlsx(    d.export.bv.male.coefs , str_c(results.out.dir.bv.data,"reg_out_bv_male_coefs.xlsx") )
+  write.xlsx(  d.export.bv.female.coefs ,  str_c(results.out.dir.bv.data,"reg_out_bv_female_coefs.xlsx"))
   
   
   
@@ -1641,7 +1654,7 @@ reg.d.out <<- function(){
 
 gen.var.alias <- function( var ){
   
-#  var <- all.x.vars[c(8)]
+#  var <- all.x.vars[c(36)]
   
  # print(paste('current var is', var))
   
@@ -1796,7 +1809,7 @@ xtract.x.vars <<- function( formula   ){
   
   form.list <- strsplit(  formula , " ")[[1]]
   
-  form.x.vars <- form.list[ which( form.list  != '' & form.list != '+' & form.list  !=  y.var.reg & form.list  != '~' & form.list  != 'feed_intake_g_d')]
+  form.x.vars <- form.list[ which( form.list  != '' & form.list != '+' & form.list  !=  y.var.reg & form.list  != '~' & form.list  != y.var.reg )]
   
   
  # form.rhs <- form.list[c(3:length(form.list))]
@@ -1873,20 +1886,17 @@ rev.tform.y <<- function(form.lhs , ws.predicted){
 
 
 
-gb.boostrap.se <- function(  bs.d.reg.ina , bs.form , mod.vers , mod.vers.form.condition  , anim.samp   ){
+gb.boostrap.se <- function(  bs.d.reg.ina , bs.form , mod.vers , mod.vers.form.condition  , anim.samp   , k ){
   
   
-if (   !compute.GBR.SEs ){return (d.reg.out)}
+if (   !compute.GBR.SEs ){  return ( d.reg.out ) }
   
-# Test: bs.d.reg.ina <- all.data  ; bs.form <- formula ; mod.vers <- d.reg.out[r, 'mod.vers'] ; mod.vers.form.condition <- mod.vers.form.condition
-  
-
+# Test: bs.d.reg.ina <- all.data  ; bs.form <- formula ; mod.vers <- d.reg.out[r, 'mod.vers'] ; mod.vers.form.condition <- mod.vers.form.condition ; anim.samp <- total.animal.sample
 num.obsvs <- nrow(bs.d.reg.ina)  
   
+for (x in 1 : num.boostraps ){
 
-for (x in 1:num.boostraps ){
-
-# test: x <- 2
+# test: x <- 1
   
 if (x == 1){ bs.dat <-  data.frame(matrix(NA, nrow = num.boostraps) ) ; bs.dat[, c(vns.coef.bs.All) ] <- NA  }
 
@@ -1931,32 +1941,33 @@ bs.dat  <-    extract.coefficients(  bs.dat , 'boot' ,    bs.model , mc , bs.dat
 
 
 
+#' Store standard deviation of coefficients in main dataframe, 
+#' under standard error variable names
 
-# Store standard deviation of coefficients in main dataframe, under standard error variable names
-
-for (main.var in c( pred.var.BW , pred.var.ADG , pred.var.NDF , pred.var.ADF , pred.var.CP , pred.var.EE , pred.var.Ash , pred.var.ADL ,   pred.var.NDF_Dig , pred.var.OM_Dig , pred.var.DM_Dig  ,pred.var.DM)) {
+for (main.var in c( pred.var.BW , pred.var.MBW , pred.var.BW.fM , pred.var.ADG , pred.var.NDF , pred.var.ADF , pred.var.CP , pred.var.EE , pred.var.Ash , pred.var.ADL ,   pred.var.NDF_Dig , pred.var.OM_Dig , pred.var.DM_Dig  ,pred.var.DM)) {
+  
   
   # test: main.var <- pred.var.BW
   # ordered.var.names <- extract.ordered.vars(  main.var , model, mc)
   
 
-  if ( main.var == pred.var.BW) {  var.list <-  vns.coef.bs.BW   ; coef.se.var.list <- vns.coef.se.ws.BW 
-  } else if(main.var == pred.var.ADG) { var.list <- vns.coef.bs.ADG  ; coef.se.var.list <- vns.coef.se.ws.ADG
-  } else if(main.var == pred.var.NDF) {var.list <- vns.coef.bs.NDF ; coef.se.var.list <-  vns.coef.se.ws.NDF
-  } else if(main.var == pred.var.ADF) {var.list <- vns.coef.bs.ADF ; coef.se.var.list <- vns.coef.se.ws.ADF
-  }else if(main.var == pred.var.CP) {var.list <- vns.coef.bs.CP   ; coef.se.var.list <- vns.coef.se.ws.CP 
-  }else if(main.var == pred.var.EE) {var.list <- vns.coef.bs.EE ; coef.se.var.list <- vns.coef.se.ws.EE
-  }else if(main.var == pred.var.Ash) {var.list <- vns.coef.bs.Ash  ;  coef.se.var.list <- vns.coef.se.ws.Ash
-  }else if(main.var == pred.var.ADL) {var.list <- vns.coef.bs.ADL  ;  coef.se.var.list <- vns.coef.se.ws.ADL
-  
-  
-   }  else if(main.var == pred.var.NDF_Dig) {var.list <- vns.coef.bs.NDF_Dig;  coef.se.var.list <- vns.coef.se.ws.NDF_Dig
-   }   else if(main.var == pred.var.OM_Dig) {var.list <- vns.coef.bs.OM_Dig ;  coef.se.var.list <- vns.coef.se.ws.OM_Dig
-   }   else if(main.var == pred.var.DM_Dig) {var.list <- vns.coef.bs.DM_Dig ;  coef.se.var.list <- vns.coef.se.ws.DM_Dig
-   }   else if(main.var == pred.var.DM) {var.list <- vns.coef.bs.DM;  coef.se.var.list <- vns.coef.se.ws.DM
-   }
-  
-  
+if ( main.var == pred.var.BW) {  var.list <-  vns.coef.bs.BW   ; coef.se.var.list <- vns.coef.se.ws.BW 
+} else if(main.var == pred.var.MBW) { var.list <- vns.coef.bs.MBW  ; coef.se.var.list <- vns.coef.se.ws.MBW
+} else if(main.var == pred.var.BW.fM) { var.list <- vns.coef.bs.BW_fM  ; coef.se.var.list <- vns.coef.se.ws.BW_fM
+} else if(main.var == pred.var.ADG) { var.list <- vns.coef.bs.ADG  ; coef.se.var.list <- vns.coef.se.ws.ADG
+} else if(main.var == pred.var.NDF) {var.list <- vns.coef.bs.NDF ; coef.se.var.list <-  vns.coef.se.ws.NDF
+} else if(main.var == pred.var.ADF) {var.list <- vns.coef.bs.ADF ; coef.se.var.list <- vns.coef.se.ws.ADF
+}else if(main.var == pred.var.CP) {var.list <- vns.coef.bs.CP   ; coef.se.var.list <- vns.coef.se.ws.CP 
+}else if(main.var == pred.var.EE) {var.list <- vns.coef.bs.EE ; coef.se.var.list <- vns.coef.se.ws.EE
+}else if(main.var == pred.var.Ash) {var.list <- vns.coef.bs.Ash  ;  coef.se.var.list <- vns.coef.se.ws.Ash
+}else if(main.var == pred.var.ADL) {var.list <- vns.coef.bs.ADL  ;  coef.se.var.list <- vns.coef.se.ws.ADL
+
+
+}  else if(main.var == pred.var.NDF_Dig) {var.list <- vns.coef.bs.NDF_Dig;  coef.se.var.list <- vns.coef.se.ws.NDF_Dig
+}   else if(main.var == pred.var.OM_Dig) {var.list <- vns.coef.bs.OM_Dig ;  coef.se.var.list <- vns.coef.se.ws.OM_Dig
+}   else if(main.var == pred.var.DM_Dig) {var.list <- vns.coef.bs.DM_Dig ;  coef.se.var.list <- vns.coef.se.ws.DM_Dig
+}   else if(main.var == pred.var.DM) {var.list <- vns.coef.bs.DM;  coef.se.var.list <- vns.coef.se.ws.DM
+}
   
   
   for (  v in  1: ( length(var.list) -2 )  ){
@@ -1964,26 +1975,28 @@ for (main.var in c( pred.var.BW , pred.var.ADG , pred.var.NDF , pred.var.ADF , p
     # v <- 1
     var <-  var.list[v]
     
-    
     sd <-  sd(  na.omit(bs.dat[, var ] )) 
     sd <- round( sd , rd.decs.SEs )
     
     d.reg.out[mod.vers.form.condition , coef.se.var.list[v] ] <-   sd 
-  
-    
-    
-    
   }
-  
 }
 
+mean.intercept <- mean(  na.omit( bs.dat$intercept )   )
+mean.offset <- mean(  na.omit( bs.dat$offset )   )
 
 sd.intercept <- sd( na.omit(bs.dat$intercept ))
 sd.offset <- sd( na.omit( bs.dat$offset ))
 
+if ( !is.na(mean.intercept) & !is.na(sd.intercept)) { sign.intercept <- stat.significance( mean.intercept , sd.intercept , anim.samp  ,  k )  }
+if ( !is.na(mean.offset) & !is.na(sd.offset)) { sign.offset <- stat.significance( mean.offset  , sd.offset , anim.samp  ,  k )  }
+
+
 d.reg.out[mod.vers.form.condition , vn.coef.se.ws.intercept  ] <- sd.intercept 
 d.reg.out[mod.vers.form.condition , vn.coef.se.ws.offset ] <- sd.offset
 
+d.reg.out[mod.vers.form.condition , vn.coef.sign.ws.intercept  ] <- sign.intercept 
+d.reg.out[mod.vers.form.condition , vn.coef.sign.ws.offset ] <- sign.offset
 
 return (d.reg.out)
 
@@ -2048,7 +2061,7 @@ assign.sign <<- function( data , r ){
 }
 
 
-gen.gg.model.label.new <<- function( breed, ndf , sex ,rank , cur.mod , mc){
+gen.gg.model.label <<- function( breed, phys.stat , sex ,rank , cur.mod , mc){
   
   # test: breed <- 1 ; ndf <- ndf.lev.lo ; sex <- sex.male ; rank <- 3; cur.mod <- 6 ; mc <- 1
   
@@ -2058,12 +2071,16 @@ gen.gg.model.label.new <<- function( breed, ndf , sex ,rank , cur.mod , mc){
   if ( breed == breed.indig){   strata.lab <- 'Bos-i/'   }
   if ( breed == breed.cbred){   strata.lab <- 'Exot/'   }
   
-  # Forage
-  if ( ndf == ndf.lev.lo ){   strata.lab <- str_c(  strata.lab , 'LoFo/' )  }
-  if ( ndf == ndf.lev.hi ){   strata.lab <- str_c(  strata.lab , 'HiFo/' )  }
+  # Phys status
+  if ( sex == 1 & phys.stat == 1 ){   strata.lab <- str_c(  strata.lab , 'Castr/' )  }
+  if ( sex == 1 & phys.stat == 2 ){   strata.lab <- str_c(  strata.lab , 'Intct/' )  }
   
+  if ( sex == 2 & phys.stat == 1 ){   strata.lab <- str_c(  strata.lab , 'Lact/' )  }
+  if ( sex == 2 & phys.stat == 2 ){   strata.lab <- str_c(  strata.lab , 'Non-lact/' )  }
+  
+
   # Sex
-  if ( sex == sex.male ){   strata.lab <- str_c(  strata.lab , 'Ma : ' )  }
+  if ( sex == sex.male ){   strata.lab <- str_c(  strata.lab , 'Ml : ' )  }
   if ( sex == sex.female){   strata.lab <- str_c(  strata.lab , 'Fe : ' )  }
   
   
@@ -2081,8 +2098,8 @@ gen.gg.model.label.new <<- function( breed, ndf , sex ,rank , cur.mod , mc){
   
   
   # Add model class as suffix (after dash '-)
-  if (  mc == model.class.GBR ){     mod.lab <- str_c( mod.lab , "-GrB")  }
-  if (  mc == model.class.ME  ){    mod.lab <- str_c( mod.lab , "-Mxd")  }
+  if (  mc == model.class.GBR ){     mod.lab <- str_c( mod.lab , "-GB")  }
+  if (  mc == model.class.ME  ){    mod.lab <- str_c( mod.lab , "-ME")  }
   
   
   label <- str_c( strata.lab , mod.lab )
@@ -2102,7 +2119,7 @@ extract.coefficients <<- function( data, sample , model, mc , row.cond , x.vars 
   
   for (  main.var in pred.vars  ) {
     
-    # test: main.var <-  pred.vars[6]
+    # test: main.var <-  pred.vars[1]
     
     ordered.var.names <- extract.ordered.vars(  main.var , model, mc)
     
@@ -2143,7 +2160,7 @@ extract.coefficients <<- function( data, sample , model, mc , row.cond , x.vars 
     for (  v in  2: ( length(var.list) - 2 )  ){
       
       
-      # v <- 7
+      # v <- 2
       var <-  var.list[v]
       
       # Assign VIF value
@@ -2163,8 +2180,9 @@ extract.coefficients <<- function( data, sample , model, mc , row.cond , x.vars 
       
       data[ row.cond  , coef.var.list[v-1] ] <-  coef
       
-      coef.se <- data[row.cond , coef.se.var.list[v-1] ][1]
+      coef.se <- data[  row.cond , coef.se.var.list[v-1] ][1]
       
+    
       
       
       if (  mc == model.class.ME  ){
@@ -2207,66 +2225,60 @@ extract.coefficients <<- function( data, sample , model, mc , row.cond , x.vars 
   
 }
 
-list.sample.conds <<- function( ndf.merge ){  
+list.sample.conds <<- function( phys.stat.merge ){  
   
   conds.all <- c()
   
-  if (ndf.merge){ 
+  if (  phys.stat.merge   ){ 
     
 
   
-  cond.Bind.male <- ( reg.in.cond.bv.lo.ndf.Bind.male |  reg.in.cond.bv.hi.ndf.Bind.male )
+  cond.Bind.male <- ( cnd.bv.Bind.castr.male |  cnd.bv.Bind.non.castr.male )
   
   
-  conds.all[1] <- listify( ( reg.in.cond.bv.lo.ndf.Bind.male |  reg.in.cond.bv.hi.ndf.Bind.male )    )
+  conds.all[1] <- listify( cond.Bind.male   )
   
   
-  if (n.sexes == 2) { conds.all[length(conds.all) +1 ] <- listify( ( reg.in.cond.bv.lo.ndf.Bind.female |  reg.in.cond.bv.hi.ndf.Bind.female )    )
+  if (n.sexes == 2) { conds.all[length(conds.all) +1 ] <- listify( ( cnd.bv.Bind.lact.female  |  cnd.bv.Bind.non.lact.female )    )
   } 
   
   if (  n.breeds== 2  ) { 
     
-    conds.all[length(conds.all) +1 ] <- listify( ( reg.in.cond.bv.lo.ndf.Btau.male |  reg.in.cond.bv.hi.ndf.Btau.male )    )
+    conds.all[length(conds.all) +1 ] <- listify( cnd.bv.Btau.castr.male |  cnd.bv.Btau.non.castr.male   )
     
-    if (n.sexes == 2) { conds.all[length(conds.all) +1 ] <- listify( ( reg.in.cond.bv.lo.ndf.Btau.female |  reg.in.cond.bv.hi.ndf.Btau.female )    )
+    if (n.sexes == 2) { conds.all[length(conds.all) +1 ] <- listify( ( cnd.bv.Btau.lact.female  |  cnd.bv.Btau.non.lact.female )  )
     } 
     
   } 
   
   } else {
     
+  
+    conds.all[1] <- listify( ( cnd.bv.Bind.castr.male   )    )
     
-    
-    
-    cond.lo.NDF.Bind.male <- ( reg.in.cond.bv.lo.ndf.Bind.male )
-    cond.hi.NDF.Bind.male <- ( reg.in.cond.bv.hi.ndf.Bind.male )
-    
-    
-    conds.all[1] <- listify( ( reg.in.cond.bv.lo.ndf.Bind.male  )    )
-    
-    conds.all[length(conds.all) +1] <- listify( ( reg.in.cond.bv.hi.ndf.Bind.male  )    )
+    conds.all[length(conds.all) +1] <- listify( ( cnd.bv.Bind.non.castr.male )    )
     
     
     if (n.sexes == 2) { 
       
-      conds.all[length(conds.all) +1 ] <- listify( ( reg.in.cond.bv.lo.ndf.Bind.female)    )
-      conds.all[length(conds.all) +1 ] <- listify( (   reg.in.cond.bv.hi.ndf.Bind.female )    )
+      conds.all[length(conds.all) +1 ] <- listify( (  cnd.bv.Bind.lact.female  )    )
+      conds.all[length(conds.all) +1 ] <- listify( (   cnd.bv.Bind.non.lact.female  )    )
       
       
         } 
     
-    if (  n.breeds== 2  ) { 
+    if (  n.breeds == 2  ) { 
       
       
-      conds.all[length(conds.all) +1 ] <- listify( ( reg.in.cond.bv.lo.ndf.Btau.male  )    )
-      conds.all[length(conds.all) +1 ] <- listify( (  reg.in.cond.bv.hi.ndf.Btau.male )    )
+      conds.all[length(conds.all) +1 ] <- listify( ( cnd.bv.Btau.castr.male   )    )
+      conds.all[length(conds.all) +1 ] <- listify( (  cnd.bv.Btau.non.castr.male )    )
       
       
       
       if (n.sexes == 2) { 
         
-        conds.all[length(conds.all) +1 ] <- listify( ( reg.in.cond.bv.lo.ndf.Btau.female  )    )
-        conds.all[length(conds.all) +1 ] <- listify( (  reg.in.cond.bv.hi.ndf.Btau.female )    )
+        conds.all[length(conds.all) +1 ] <- listify( ( cnd.bv.Btau.lact.female )    )
+        conds.all[length(conds.all) +1 ] <- listify( (  cnd.bv.Btau.non.lact.female )    )
         
         
         

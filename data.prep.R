@@ -136,41 +136,40 @@ d[ d$bw_kg >= 20 & !is.na(d$bw_kg) , 'is.lt.20.kg'] <- FALSE
 
 
 # Define NDF levels
-d$ndf.level <- NA
+#d$ndf.level <- NA
 
 # Sheep
-d[ !is.na(d$NDF_nutrition) & d$Species == species.sheep & d$NDF_nutrition <= ndf.thresh.sheep, 'ndf.level'] <- ndf.lev.lo
-d[ !is.na(d$NDF_nutrition) & d$Species == species.sheep & d$NDF_nutrition > ndf.thresh.sheep, 'ndf.level'] <- ndf.lev.hi
+#d[ !is.na(d$NDF_nutrition) & d$Species == species.sheep & d$NDF_nutrition <= ndf.thresh.sheep, 'ndf.level'] <- ndf.lev.lo
+#d[ !is.na(d$NDF_nutrition) & d$Species == species.sheep & d$NDF_nutrition > ndf.thresh.sheep, 'ndf.level'] <- ndf.lev.hi
 
 # Goats
-d[ !is.na(d$NDF_nutrition) & d$Species == species.goat & d$NDF_nutrition <= ndf.thresh.goat , 'ndf.level'] <- ndf.lev.lo
-d[ !is.na(d$NDF_nutrition) & d$Species == species.goat & d$NDF_nutrition > ndf.thresh.goat, 'ndf.level'] <- ndf.lev.hi
+#d[ !is.na(d$NDF_nutrition) & d$Species == species.goat & d$NDF_nutrition <= ndf.thresh.goat , 'ndf.level'] <- ndf.lev.lo
+#d[ !is.na(d$NDF_nutrition) & d$Species == species.goat & d$NDF_nutrition > ndf.thresh.goat, 'ndf.level'] <- ndf.lev.hi
 
 
 
 
 # BOVINES
-mean( d[   d$breed.type == breed.indig & d$Species == species.cattle &  !is.na(d$NDF_nutrition) , 'NDF_nutrition']  )  
-mean( d[   d$breed.type == breed.cbred & d$Species == species.cattle & !is.na(d$NDF_nutrition)  , 'NDF_nutrition']  )  
+#mean( d[   d$breed.type == breed.indig & d$Species == species.cattle &  !is.na(d$NDF_nutrition) , 'NDF_nutrition']  )  
+#mean( d[   d$breed.type == breed.cbred & d$Species == species.cattle & !is.na(d$NDF_nutrition)  , 'NDF_nutrition']  )  
 
 
-median( d[   d$breed.type == breed.indig & d$Species == species.cattle &  !is.na(d$NDF_nutrition) , 'NDF_nutrition']  )  
-median( d[   d$breed.type == breed.cbred & d$Species == species.cattle & !is.na(d$NDF_nutrition)  , 'NDF_nutrition']  )  
+#median( d[   d$breed.type == breed.indig & d$Species == species.cattle &  !is.na(d$NDF_nutrition) , 'NDF_nutrition']  )  
+#median( d[   d$breed.type == breed.cbred & d$Species == species.cattle & !is.na(d$NDF_nutrition)  , 'NDF_nutrition']  )  
 
 
 
 # Production system - re-write NDF category to be based on production system
-#unq.prod.sys <- na.omit((unique( d$production.system )))
+unq.prod.sys <- na.omit((unique( d$production.system )))
 
 
-#d[!is.na(d$Breed.type.cattle  ) &  d$Species == species.cattle & d$production.system == unq.prod.sys[1]  & !is.na(d$production.system)  , 'prod.sys'] <- prod.sys.sint
-#d[!is.na(d$Breed.type.cattle  ) &  d$Species == species.cattle & d$production.system == unq.prod.sys[2]  & !is.na(d$production.system)  , 'prod.sys'] <- prod.sys.sint
-#d[!is.na(d$Breed.type.cattle  ) &  d$Species == species.cattle & d$production.system == unq.prod.sys[3]  & !is.na(d$production.system)  , 'prod.sys'] <- prod.sys.ext
+d[!is.na(d$Breed.type.cattle  ) &  d$Species == species.cattle & d$production.system == unq.prod.sys[1]  & !is.na(d$production.system)  , 'prod.sys'] <- prod.sys.sint
+d[!is.na(d$Breed.type.cattle  ) &  d$Species == species.cattle & d$production.system == unq.prod.sys[2]  & !is.na(d$production.system)  , 'prod.sys'] <- prod.sys.ext
+d[!is.na(d$Breed.type.cattle  ) &  d$Species == species.cattle & d$production.system == unq.prod.sys[3]  & !is.na(d$production.system)  , 'prod.sys'] <- prod.sys.ext
 
 
-
-#d[ d$prod.sys == prod.sys.ext &  !is.na(d$prod.sys) ,   'ndf.level'] <- ndf.lev.hi
-#d[ d$prod.sys == prod.sys.sint &  !is.na(d$prod.sys) ,   'ndf.level'] <- ndf.lev.lo
+d[  d$prod.sys == prod.sys.ext & !is.na( d$prod.sys )  ,'is.extensive'] <- 1
+d[  d$prod.sys == prod.sys.sint & !is.na( d$prod.sys ) ,'is.extensive'] <- 0
 
 
 
@@ -233,27 +232,26 @@ d$feeding.level.g.d.g.bw <-   d$feeding.level.g.d.kg.bw / 1000
 
 # Lactation/gestation controls
 d$milk_prod_kg_d <- 0 
-d[d$Stage.harmonized ==  "lactating.adult.female" & !is.na(d$Stage.harmonized) , 'milk_prod_kg_d' ] <-  d[d$Stage.harmonized ==  "lactating.adult.female" & !is.na(d$Stage.harmonized) , 'milk_kg_day' ]
+d[d$Stage.harmonized ==  "lactating.adult.female" & !is.na(d$Stage.harmonized) & !is.na(d$milk_kg_day) , 'milk_prod_kg_d' ] <-  d[d$Stage.harmonized ==  "lactating.adult.female" & !is.na(d$Stage.harmonized) & !is.na(d$milk_kg_day) , 'milk_kg_day' ]
 d[d$Stage.harmonized !=  "lactating.adult.female" & !is.na(d$Stage.harmonized) , 'milk_prod_kg_d' ] <- 0  
 
-d$is_gestating <- 0 
-d[d$Stage.harmonized ==  "gestating.adult.female" & !is.na(d$Stage.harmonized) , 'is_gestating' ] <-  1 
-d[d$Stage.harmonized !=  "gestating.adult.female" & !is.na(d$Stage.harmonized) , 'is_gestating' ] <-  0
+d$is_gestating <- FALSE
+d[d$Stage.harmonized ==  "gestating.adult.female" & !is.na(d$Stage.harmonized) , 'is_gestating' ] <-  TRUE
+d[d$Stage.harmonized !=  "gestating.adult.female" & !is.na(d$Stage.harmonized) , 'is_gestating' ] <-  FALSE
 
 
-d$is_lactating <- 0 
-d[d$Stage.harmonized ==  "lactating.adult.female" & !is.na(d$Stage.harmonized) , 'is_lactating' ] <-  1 
-d[d$Stage.harmonized !=  "lactating.adult.female" & !is.na(d$Stage.harmonized) , 'is_lactating' ] <-  0
+d$is_lactating <- FALSE
+d[d$Stage.harmonized ==  "lactating.adult.female" & !is.na(d$Stage.harmonized) , 'is_lactating' ] <-  TRUE
+d[d$Stage.harmonized !=  "lactating.adult.female" & !is.na(d$Stage.harmonized) , 'is_lactating' ] <-  FALSE
   
-  
-d$min.data <- FALSE
+d$is_castrate <- FALSE
+d[  (  d$Stage.harmonized ==  "adult.male.castrate"  | d$Stage.harmonized ==  "growing.male.castrate"   ) & !is.na(d$Stage.harmonized) , 'is_castrate' ] <-  TRUE
+d[  !(  d$Stage.harmonized ==  "adult.male.castrate"  | d$Stage.harmonized ==  "growing.male.castrate"   ) & !is.na(d$Stage.harmonized) , 'is_castrate' ] <-  FALSE
 
-d[ 
-  !is.na(d$NDF_nutrition) 
-  & !is.na(d$bw_kg) 
-  #  & !is.na(d$adg_kg_day) 
-  , 'min.data'] <- TRUE
 
+
+table(  d [ d$is.male & d$breed.type %in% breed.indig & !is.na(d$breed.type) , 'is_castrate']  )
+table(  d [ d$is.male & d$breed.type %in% breed.cbred & !is.na(d$breed.type) , 'is_castrate']  )
 
 
 # If animal is not lactating, set milk yield to zero
@@ -309,8 +307,6 @@ if (r > 1) { d.reg.in[r, 'ue.id'] <- gen.ue.str(ue.count)  }
 
 }
 
-d.reg.in$ue.id
-
 
 
   
@@ -320,20 +316,20 @@ d <- data.frame(d)
 
 
 
-  d.reg.in[d.reg.in$ADF_nutrition < 50 & !is.na(d.reg.in$ADF_nutrition) , 'ADF_nutrition'] <-  10 * d.reg.in[d.reg.in$ADF_nutrition < 50 & !is.na(d.reg.in$ADF_nutrition), 'ADF_nutrition'] 
-  d.reg.in[d.reg.in$NDF_nutrition < 50 & !is.na(d.reg.in$NDF_nutrition) , 'NDF_nutrition'] <-  10 *   d.reg.in[d.reg.in$NDF_nutrition < 50 & !is.na(d.reg.in$NDF_nutrition) , 'NDF_nutrition'] 
-  d.reg.in[d.reg.in$CP_nutrition < 30 & !is.na(d.reg.in$CP_nutrition) , 'CP_nutrition'] <-  10 * d.reg.in[d.reg.in$CP_nutrition < 30 & !is.na(d.reg.in$CP_nutrition) , 'CP_nutrition'] 
-  
-  d.reg.in[d.reg.in$EE_nutrition < 20 & !is.na(d.reg.in$EE_nutrition) , 'EE_nutrition'] <-  10 * d.reg.in[d.reg.in$EE_nutrition < 20 & !is.na(d.reg.in$EE_nutrition), 'EE_nutrition'] 
-  d.reg.in[d.reg.in$Ash_nutrition < 20 & !is.na(d.reg.in$Ash_nutrition) , 'Ash_nutrition'] <-  10 * d.reg.in[d.reg.in$Ash_nutrition < 20 & !is.na(d.reg.in$Ash_nutrition), 'Ash_nutrition'] 
-  
-  
-  
-  d.reg.in[d.reg.in$NDF_digest >100  & !is.na(d.reg.in$NDF_digest) , 'NDF_digest'] <-  (1/10) * d.reg.in[d.reg.in$NDF_digest > 100 & !is.na(d.reg.in$NDF_digest) , 'NDF_digest'] 
-  d.reg.in[d.reg.in$DM_digest >100  & !is.na(d.reg.in$DM_digest) , 'DM_digest'] <-  (1/10) * d.reg.in[d.reg.in$DM_digest > 100 & !is.na(d.reg.in$DM_digest) , 'DM_digest'] 
-  d.reg.in[d.reg.in$OM_digest >100  & !is.na(d.reg.in$OM_digest) , 'OM_digest'] <-  (1/10) * d.reg.in[d.reg.in$OM_digest > 100 & !is.na(d.reg.in$OM_digest) , 'OM_digest'] 
+d.reg.in[d.reg.in$ADF_nutrition < 50 & !is.na(d.reg.in$ADF_nutrition) , 'ADF_nutrition'] <-  10 * d.reg.in[d.reg.in$ADF_nutrition < 50 & !is.na(d.reg.in$ADF_nutrition), 'ADF_nutrition'] 
+d.reg.in[d.reg.in$NDF_nutrition < 50 & !is.na(d.reg.in$NDF_nutrition) , 'NDF_nutrition'] <-  10 *   d.reg.in[d.reg.in$NDF_nutrition < 50 & !is.na(d.reg.in$NDF_nutrition) , 'NDF_nutrition'] 
+d.reg.in[d.reg.in$CP_nutrition < 30 & !is.na(d.reg.in$CP_nutrition) , 'CP_nutrition'] <-  10 * d.reg.in[d.reg.in$CP_nutrition < 30 & !is.na(d.reg.in$CP_nutrition) , 'CP_nutrition'] 
+
+d.reg.in[d.reg.in$EE_nutrition < 20 & !is.na(d.reg.in$EE_nutrition) , 'EE_nutrition'] <-  10 * d.reg.in[d.reg.in$EE_nutrition < 20 & !is.na(d.reg.in$EE_nutrition), 'EE_nutrition'] 
+d.reg.in[d.reg.in$Ash_nutrition < 20 & !is.na(d.reg.in$Ash_nutrition) , 'Ash_nutrition'] <-  10 * d.reg.in[d.reg.in$Ash_nutrition < 20 & !is.na(d.reg.in$Ash_nutrition), 'Ash_nutrition'] 
+
   
   
+d.reg.in[d.reg.in$NDF_digest >100  & !is.na(d.reg.in$NDF_digest) , 'NDF_digest'] <-  (1/10) * d.reg.in[d.reg.in$NDF_digest > 100 & !is.na(d.reg.in$NDF_digest) , 'NDF_digest'] 
+d.reg.in[d.reg.in$DM_digest >100  & !is.na(d.reg.in$DM_digest) , 'DM_digest'] <-  (1/10) * d.reg.in[d.reg.in$DM_digest > 100 & !is.na(d.reg.in$DM_digest) , 'DM_digest'] 
+d.reg.in[d.reg.in$OM_digest >100  & !is.na(d.reg.in$OM_digest) , 'OM_digest'] <-  (1/10) * d.reg.in[d.reg.in$OM_digest > 100 & !is.na(d.reg.in$OM_digest) , 'OM_digest'] 
+
+
   
   
   # Variable interaction declarations and re-configurations

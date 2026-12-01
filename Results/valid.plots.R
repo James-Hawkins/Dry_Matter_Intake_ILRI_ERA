@@ -99,8 +99,8 @@ print(' Creating validation plots ')
     # test:
     test <- function(){
       
-      dat <- gg.d.reg.out.bv.lon.Bind.male.all[gg.d.reg.out.bv.lon.Bind.male.all$mod.tier ==  tier.label.3   , ]
-
+      dat <- gg.d.reg.out.bv.Bind.castr.male.all[gg.d.reg.out.bv.Bind.castr.male.all$mod.tier ==  tier.label.1   , ]
+    
       
     }
     
@@ -110,8 +110,8 @@ print(' Creating validation plots ')
     
     modelled <- na.omit( dat[  , 'modelled' ] ) ;   observed <- na.omit(dat[  , 'observed' ] )
     
-    max.DMI <- max (   c(  modelled, observed) ) / 1000
-    min.DMI <- min (   c(   modelled, observed    ) ) / 1000
+    max.DMI <- max (   c(  modelled, observed) ) 
+    min.DMI <- min (   c(   modelled, observed    ) ) 
     
     if (  min.DMI <=0) { min.DMI <- 0 }
     
@@ -151,7 +151,7 @@ print(' Creating validation plots ')
     
     plot <- gg.y.valid.theme   %>% +
       #  ggplot() + 
-      geom_point( data = dat  ,  aes(y = observed / 1000, x = modelled / 1000), size = gg.valid.pnt.size ,  color = gg.valid.pnt.colr ) +
+      geom_point( data = dat  ,  aes(y = observed , x = modelled ), size = gg.valid.pnt.size ,  color = gg.valid.pnt.colr ) +
       
       ggh4x::facet_nested( 
         mod.tier ~ col.mod.form.label.r1 + col.mod.form.label.r2 + col.mod.form.label.r3
@@ -161,7 +161,7 @@ print(' Creating validation plots ')
       
       geom_line(data = data.frame(x = c(-Inf, Inf), y = c(-Inf, Inf)), 
                 aes(x = x , y = y   , color = "y = x"), linetype = 'solid') + 
-       geom_smooth(data = dat  ,  aes(x = observed /1000 , y = modelled /1000, color = 'Best fit' ), method="lm", se=FALSE , linewidth = .6 , linetype = 'solid') +
+       geom_smooth(data = dat  ,  aes(x = observed  , y = modelled , color = 'Best fit' ), method="lm", se=FALSE , linewidth = .6 , linetype = 'solid') +
       scale_x_continuous(breaks = seq( min.DMI, max.DMI , by = dmi.increment) , limits = c(min.DMI , max.DMI)  )  +
       scale_y_continuous(  breaks = seq( min.DMI, max.DMI , by = dmi.increment )  , limits = c(min.DMI , max.DMI) ) +
     
@@ -256,75 +256,90 @@ print(' Creating validation plots ')
 # -- ~~~~~~~~~~~~~~ --- CATTLE --- ~~~~~~~~~~~~~~ 
 {
   
-  # Bos indicus ( breed.indig )
+  # Bos indicus ( breed.indig ) - castrated
   breed <- breed.indig[1]
-  
   sex <- sex.male[1] 
   
-  gg.d.reg.out.bv.lon.Bind.male.all <- gen.gg.valid.data( species.cattle , breed  , ndf.lev.lo , sex )
+  gg.d.reg.out.bv.Bind.castr.male.all <- gen.gg.valid.data( species.cattle , breed  , 1 , sex )
+  
   
   # FEMALE
   if ( n.sexes == 2 ){
     
   sex <- sex.female 
   
-  gg.d.reg.out.bv.lon.Bind.female.all <- gen.gg.valid.data( species.cattle ,   breed , ndf.lev.lo , sex)
+  gg.d.reg.out.bv.Bind.lact.female.all <- gen.gg.valid.data( species.cattle ,   breed , 1, sex)
 
     }
   
-  # High NDF
-  sex <- sex.male[1]
-  
-  try(
+  if (  n.phys.stat == 2   ){
     
-  gg.d.reg.out.bv.hin.Bind.male.all <- gen.gg.valid.data( species.cattle ,  breed , ndf.lev.hi , sex )
- 
-  , silent = TRUE)
-  
-  # FEMALE
-  
-  if ( n.sexes == 2 ){
+    # non castrated
+    breed <- breed.indig[1]
+    sex <- sex.male[1] 
     
-  sex <- sex.female
-  
-  gg.d.reg.out.bv.hin.Bind.female.all <- gen.gg.valid.data( species.cattle ,  breed , ndf.lev.hi , sex )
-  
+    gg.d.reg.out.bv.Bind.non.castr.male.all <- gen.gg.valid.data( species.cattle , breed  ,2, sex )
+    
+    if ( n.sexes == 2 ){
+      
+      sex <- sex.female 
+      
+      gg.d.reg.out.bv.Bind.non.lact.female.all <- gen.gg.valid.data( species.cattle ,   breed , 3, sex)
+      
+    }
+    
+    
   }
+  
+  
+  
+  
   
   # Crossbred( breed.cbred )
   if (  n.breeds == 2  ){
   
-  breed <- breed.cbred
-  sex <- sex.male[1] 
-  
-  # gg.d.reg.out.bv.lon.Btau.male.all <- gen.gg.valid.data( species.cattle , breed  , ndf.lev.lo , sex)
-  
-  
-  # FEMALE
-  if ( n.sexes == 2 ){
     
-    sex <- sex.female 
+    # Bos indicus ( breed.indig ) - castrated
+    breed <- breed.cbred[1]
+    sex <- sex.male[1] 
     
-    gg.d.reg.out.bv.lon.Btau.female.all <- gen.gg.valid.data(  species.cattle ,   breed , ndf.lev.lo , sex )
+    gg.d.reg.out.bv.Btau.castr.male.all <- gen.gg.valid.data( species.cattle , breed  , 1 , sex )
     
+    
+    # FEMALE
+    if ( n.sexes == 2 ){
+      
+      sex <- sex.female 
+      
+      gg.d.reg.out.bv.Btau.lact.female.all <- gen.gg.valid.data( species.cattle ,   breed , 1, sex)
+      
+    }
+    
+    if (  n.phys.stat == 2   ){
+      
+      # non castrated
+      breed <- breed.cbred[1]
+      sex <- sex.male[1] 
+      
+      gg.d.reg.out.bv.Btau.non.castr.male.all <- gen.gg.valid.data( species.cattle , breed  ,2, sex )
+      
+      if ( n.sexes == 2 ){
+        
+        sex <- sex.female 
+        
+        gg.d.reg.out.bv.Btau.non.lact.female.all <- gen.gg.valid.data( species.cattle ,   breed , 2, sex)
+        
+      }
+      
+      
+    }
   }
-  
-  # High NDF
-  sex <- sex.male[1]
-  
-  # gg.d.reg.out.bv.hin.Btau.male.all <- gen.gg.valid.data( 1 , species.cattle ,  breed , ndf.lev.hi , sex  )
-  
-  
-  # FEMALE
-  
-  if ( n.sexes == 2 ){
     
-    sex <- sex.female
     
-    gg.d.reg.out.bv.hin.Btau.female.all <- gen.gg.valid.data( species.cattle ,  breed , ndf.lev.hi , sex )
     
-  }
-  }
+    
+    
+    
 
   
 } # Data frame tabulation 
@@ -334,113 +349,96 @@ print(' Creating validation plots ')
   # GBR Model plots
   
   # Bos indicus
-  # Cattle low NDF
-  # Male
+  # Male, castrated
+  
+  gg.gbr.y.valid.bv.Bind.castr.male.0.tier.1 <- try( gen.gg.valid( gg.d.reg.out.bv.Bind.castr.male.all[gg.d.reg.out.bv.Bind.castr.male.all$mod.tier == tier.label.1 ,]   ) , silent = TRUE)
+  
+  
+  gg.gbr.y.valid.bv.Bind.castr.male.0.tier.2 <- try( gen.gg.valid(gg.d.reg.out.bv.Bind.castr.male.all[gg.d.reg.out.bv.Bind.castr.male.all$mod.tier == tier.label.2,]), silent = TRUE)
+  
+  
+  gg.gbr.y.valid.bv.Bind.castr.male.0.tier.3 <- try(  gen.gg.valid(  gg.d.reg.out.bv.Bind.castr.male.all[gg.d.reg.out.bv.Bind.castr.male.all$mod.tier == tier.label.3,]  )   , silent = TRUE)
+  
 
-  gg.gbr.y.valid.bv.lon.Bind.male.0.tier.1 <- try( gen.gg.valid( gg.d.reg.out.bv.lon.Bind.male.all[gg.d.reg.out.bv.lon.Bind.male.all$mod.tier == tier.label.1 ,]   ) , silent = TRUE)
   
-  
-  gg.gbr.y.valid.bv.lon.Bind.male.0.tier.2 <- try( gen.gg.valid(gg.d.reg.out.bv.lon.Bind.male.all[gg.d.reg.out.bv.lon.Bind.male.all$mod.tier == tier.label.2,]), silent = TRUE)
-  
-  
-  gg.gbr.y.valid.bv.lon.Bind.male.0.tier.3 <- try(  gen.gg.valid(  gg.d.reg.out.bv.lon.Bind.male.all[gg.d.reg.out.bv.lon.Bind.male.all$mod.tier == tier.label.3,]  )   , silent = TRUE)
-  
-
-  
-  # Female
+  # Female, lactating
   if (  n.sexes == 2 ){
     
-  gg.gbr.y.valid.bv.lon.Bind.female.0.tier.1 <- try( gen.gg.valid(  gg.d.reg.out.bv.lon.Bind.female.all[gg.d.reg.out.bv.lon.Bind.female.all$mod.tier == tier.label.1,] ) , silent = TRUE)
+  gg.gbr.y.valid.bv.Bind.lact.female.0.tier.1 <- try( gen.gg.valid(  gg.d.reg.out.bv.Bind.lact.female.all[gg.d.reg.out.bv.Bind.lact.female.all$mod.tier == tier.label.1,] ) , silent = TRUE)
   
-  gg.gbr.y.valid.bv.lon.Bind.female.0.tier.2 <- try( gen.gg.valid(gg.d.reg.out.bv.lon.Bind.female.all[gg.d.reg.out.bv.lon.Bind.female.all$mod.tier == tier.label.2,]) , silent = TRUE)
+  gg.gbr.y.valid.bv.Bind.lact.female.0.tier.2 <- try( gen.gg.valid(gg.d.reg.out.bv.Bind.lact.female.all[gg.d.reg.out.bv.Bind.lact.female.all$mod.tier == tier.label.2,]) , silent = TRUE)
   
-  gg.gbr.y.valid.bv.lon.Bind.female.0.tier.3 <- try( gen.gg.valid(gg.d.reg.out.bv.lon.Bind.female.all[gg.d.reg.out.bv.lon.Bind.female.all$mod.tier == tier.label.3,]  ) , silent = TRUE)
-  
+  gg.gbr.y.valid.bv.Bind.lact.female.0.tier.3 <- try( gen.gg.valid(gg.d.reg.out.bv.Bind.lact.female.all[gg.d.reg.out.bv.Bind.lact.female.all$mod.tier == tier.label.3,]  ) , silent = TRUE)
   
   }
   
-  # Cattle high NDF
-  # Male
-  gg.gbr.y.valid.bv.hin.Bind.male.0.tier.1 <- try( gen.gg.valid(  gg.d.reg.out.bv.hin.Bind.male.all[gg.d.reg.out.bv.hin.Bind.male.all$mod.tier == tier.label.1,] ) , silent = TRUE)
   
-  gg.gbr.y.valid.bv.hin.Bind.male.0.tier.2 <- try( gen.gg.valid(gg.d.reg.out.bv.hin.Bind.male.all[gg.d.reg.out.bv.hin.Bind.male.all$mod.tier == tier.label.2,]  ) , silent = TRUE)
+  # Male, non-castrated
+  gg.gbr.y.valid.bv.Bind.non.castr.male.0.tier.1 <- try( gen.gg.valid( gg.d.reg.out.bv.Bind.non.castr.male.all[gg.d.reg.out.bv.Bind.non.castr.male.all$mod.tier == tier.label.1 ,]   ) , silent = TRUE)
   
-  gg.gbr.y.valid.bv.hin.Bind.male.0.tier.3 <- try( gen.gg.valid(gg.d.reg.out.bv.hin.Bind.male.all[gg.d.reg.out.bv.hin.Bind.male.all$mod.tier == tier.label.3,]  ) , silent = TRUE)
+  gg.gbr.y.valid.bv.Bind.non.castr.male.0.tier.2 <- try( gen.gg.valid(gg.d.reg.out.bv.Bind.non.castr.male.all[gg.d.reg.out.bv.Bind.non.castr.male.all$mod.tier == tier.label.2,]), silent = TRUE)
+  
+  gg.gbr.y.valid.bv.Bind.non.castr.male.0.tier.3 <- try(  gen.gg.valid(  gg.d.reg.out.bv.Bind.non.castr.male.all[gg.d.reg.out.bv.Bind.non.castr.male.all$mod.tier == tier.label.3,]  )   , silent = TRUE)
   
   
-  # Female
-  if (  n.sexes == 2  ){
+  # Female, non lactating
+  if (  n.sexes == 2 ){
     
-    gg.gbr.y.valid.bv.hin.Bind.female.0.tier.1 <- try( gen.gg.valid(  gg.d.reg.out.bv.hin.Bind.female.all[gg.d.reg.out.bv.hin.Bind.female.all$mod.tier == tier.label.1,]  ) , silent = TRUE)
-  
-    gg.gbr.y.valid.bv.hin.Bind.female.0.tier.2 <- try( gen.gg.valid(gg.d.reg.out.bv.hin.Bind.female.all[gg.d.reg.out.bv.hin.Bind.female.all$mod.tier == tier.label.2,]  ) , silent = TRUE)
+    gg.gbr.y.valid.bv.Bind.non.lact.female.0.tier.1 <- try( gen.gg.valid(  gg.d.reg.out.bv.Bind.non.lact.female.all[gg.d.reg.out.bv.Bind.non.lact.female.all$mod.tier == tier.label.1,] ) , silent = TRUE)
     
-    gg.gbr.y.valid.bv.hin.Bind.female.0.tier.3 <- try( gen.gg.valid(gg.d.reg.out.bv.hin.Bind.female.all[gg.d.reg.out.bv.hin.Bind.female.all$mod.tier == tier.label.3,]) , silent = TRUE)
+    gg.gbr.y.valid.bv.Bind.non.lact.female.0.tier.2 <- try( gen.gg.valid(gg.d.reg.out.bv.Bind.non.lact.female.all[gg.d.reg.out.bv.Bind.non.lact.female.all$mod.tier == tier.label.2,]) , silent = TRUE)
     
-    
-  }
-  
-  if ( n.breeds == 2 ){
-    
-    # Crossbreds
-    # Cattle low NDF
-    # Male
-    gg.gbr.y.valid.bv.lon.Btau.male.0.tier.1 <- try( gen.gg.valid( gg.d.reg.out.bv.lon.Btau.male.all[gg.d.reg.out.bv.lon.Btau.male.all$mod.tier == tier.label.1  ,]   ) , silent = TRUE)
-  
-    
-    gg.gbr.y.valid.bv.lon.Btau.male.0.tier.2 <- try( gen.gg.valid(gg.d.reg.out.bv.lon.Btau.male.all[gg.d.reg.out.bv.lon.Btau.male.all$mod.tier == tier.label.2,]  ), silent = TRUE)
-    
-    
-    gg.gbr.y.valid.bv.lon.Btau.male.0.tier.3 <- try(  gen.gg.valid(gg.d.reg.out.bv.lon.Btau.male.all[gg.d.reg.out.bv.lon.Btau.male.all$mod.tier == tier.label.3,]  ) , silent = TRUE)
-  
-    
-    # Female
-    if (  n.sexes == 2 ){
-      
-      gg.gbr.y.valid.bv.lon.Btau.female.0.tier.1 <- try( gen.gg.valid(gg.d.reg.out.bv.lon.Btau.female.all[gg.d.reg.out.bv.lon.Btau.female.all$mod.tier == tier.label.1 ,]) , silent = TRUE)
-      
-      
-      gg.gbr.y.valid.bv.lon.Btau.female.0.tier.2 <- try( gen.gg.valid(gg.d.reg.out.bv.lon.Btau.female.all[gg.d.reg.out.bv.lon.Btau.female.all$mod.tier == tier.label.2 ,]  ) , silent = TRUE)
-      
-      
-      gg.gbr.y.valid.bv.lon.Btau.female.0.tier.3 <- try( gen.gg.valid(gg.d.reg.out.bv.lon.Btau.female.all[gg.d.reg.out.bv.lon.Btau.female.all$mod.tier == tier.label.3,]  ) , silent = TRUE)
-      
-      
-    }
-    
-    # Cattle high NDF
-    # Male
-    gg.gbr.y.valid.bv.hin.Btau.male.0.tier.1 <- try( gen.gg.valid(  gg.d.reg.out.bv.hin.Btau.male.all[gg.d.reg.out.bv.hin.Btau.male.all$mod.tier == tier.label.1,] ) , silent = TRUE)
-    
-    
-    gg.gbr.y.valid.bv.hin.Btau.male.0.tier.2 <- try( gen.gg.valid(gg.d.reg.out.bv.hin.Btau.male.all[gg.d.reg.out.bv.hin.Btau.male.all$mod.tier == tier.label.2,]  ) , silent = TRUE)
-    
-    
-    gg.gbr.y.valid.bv.hin.Btau.male.0.tier.3 <- try( gen.gg.valid(gg.d.reg.out.bv.hin.Btau.male.all[gg.d.reg.out.bv.hin.Btau.male.all$mod.tier == tier.label.3,]  ) , silent = TRUE)
-    
-    
-    # Female
-    if (n.sexes == 2){
-      
-      gg.gbr.y.valid.bv.hin.Btau.female.0.tier.1 <- try( gen.gg.valid(gg.d.reg.out.bv.hin.Btau.female.all[gg.d.reg.out.bv.hin.Btau.female.all$mod.tier == tier.label.1,]  ) , silent = TRUE)
-      
-      
-      gg.gbr.y.valid.bv.hin.Btau.female.0.tier.2 <- try( gen.gg.valid(gg.d.reg.out.bv.hin.Btau.female.all[gg.d.reg.out.bv.hin.Btau.female.all$mod.tier == tier.label.2,]  ) , silent = TRUE)
-      
-
-      gg.gbr.y.valid.bv.hin.Btau.female.0.tier.3 <- try( gen.gg.valid(gg.d.reg.out.bv.hin.Btau.female.all[gg.d.reg.out.bv.hin.Btau.female.all$mod.tier == tier.label.3,] ) , silent = TRUE)
-      
-
-    }
-    
-    
-    
-    
+    gg.gbr.y.valid.bv.Bind.non.lact.female.0.tier.3 <- try( gen.gg.valid(gg.d.reg.out.bv.Bind.non.lact.female.all[gg.d.reg.out.bv.Bind.non.lact.female.all$mod.tier == tier.label.3,]  ) , silent = TRUE)
     
   }
   
   
-  # Crossbreds
+  # Bos taurus
+  # Male, castrated
+  gg.gbr.y.valid.bv.Btau.castr.male.0.tier.1 <- try( gen.gg.valid( gg.d.reg.out.bv.Btau.castr.male.all[gg.d.reg.out.bv.Btau.castr.male.all$mod.tier == tier.label.1 ,]   ) , silent = TRUE)
+  
+  
+  gg.gbr.y.valid.bv.Btau.castr.male.0.tier.2 <- try( gen.gg.valid(gg.d.reg.out.bv.Btau.castr.male.all[gg.d.reg.out.bv.Btau.castr.male.all$mod.tier == tier.label.2,]), silent = TRUE)
+  
+  
+  gg.gbr.y.valid.bv.Btau.castr.male.0.tier.3 <- try(  gen.gg.valid(  gg.d.reg.out.bv.Btau.castr.male.all[gg.d.reg.out.bv.Btau.castr.male.all$mod.tier == tier.label.3,]  )   , silent = TRUE)
+  
+  
+  
+  # Female, lactating
+  if (  n.sexes == 2 ){
+    
+    gg.gbr.y.valid.bv.Btau.lact.female.0.tier.1 <- try( gen.gg.valid(  gg.d.reg.out.bv.Btau.lact.female.all[gg.d.reg.out.bv.Btau.lact.female.all$mod.tier == tier.label.1,] ) , silent = TRUE)
+    
+    gg.gbr.y.valid.bv.Btau.lact.female.0.tier.2 <- try( gen.gg.valid(gg.d.reg.out.bv.Btau.lact.female.all[gg.d.reg.out.bv.Btau.lact.female.all$mod.tier == tier.label.2,]) , silent = TRUE)
+    
+    gg.gbr.y.valid.bv.Btau.lact.female.0.tier.3 <- try( gen.gg.valid(gg.d.reg.out.bv.Btau.lact.female.all[gg.d.reg.out.bv.Btau.lact.female.all$mod.tier == tier.label.3,]  ) , silent = TRUE)
+    
+  }
+  
+  
+  # Male, non-castrated
+  gg.gbr.y.valid.bv.Btau.non.castr.male.0.tier.1 <- try( gen.gg.valid( gg.d.reg.out.bv.Btau.non.castr.male.all[gg.d.reg.out.bv.Btau.non.castr.male.all$mod.tier == tier.label.1 ,]   ) , silent = TRUE)
+  
+  
+  gg.gbr.y.valid.bv.Btau.non.castr.male.0.tier.2 <- try( gen.gg.valid(gg.d.reg.out.bv.Btau.non.castr.male.all[gg.d.reg.out.bv.Btau.non.castr.male.all$mod.tier == tier.label.2,]), silent = TRUE)
+  
+  
+  gg.gbr.y.valid.bv.Btau.non.castr.male.0.tier.3 <- try(  gen.gg.valid(  gg.d.reg.out.bv.Btau.non.castr.male.all[gg.d.reg.out.bv.Btau.non.castr.male.all$mod.tier == tier.label.3,]  )   , silent = TRUE)
+  
+  
+  # Female, non lactating
+  if (  n.sexes == 2 ){
+    
+    gg.gbr.y.valid.bv.Btau.non.lact.female.0.tier.1 <- try( gen.gg.valid(  gg.d.reg.out.bv.Btau.non.lact.female.all[gg.d.reg.out.bv.Btau.non.lact.female.all$mod.tier == tier.label.1,] ) , silent = TRUE)
+    
+    gg.gbr.y.valid.bv.Btau.non.lact.female.0.tier.2 <- try( gen.gg.valid(gg.d.reg.out.bv.Btau.non.lact.female.all[gg.d.reg.out.bv.Btau.non.lact.female.all$mod.tier == tier.label.2,]) , silent = TRUE)
+    
+    gg.gbr.y.valid.bv.Btau.non.lact.female.0.tier.3 <- try( gen.gg.valid(gg.d.reg.out.bv.Btau.non.lact.female.all[gg.d.reg.out.bv.Btau.non.lact.female.all$mod.tier == tier.label.3,]  ) , silent = TRUE)
+    
+  }
+  
+  
   
 } # Generate plots
 
@@ -462,11 +460,10 @@ print(' Creating validation plots ')
   
   
   # Bos indicus
-  # Male
-  
+  # Male castrated
   try(
     
-  gg.y.valid.reg.out.bv.lon.Bind.male.p.tier.1 <- gg.gbr.y.valid.bv.lon.Bind.male.0.tier.1  %>% +  gg.theme.plot.merge 
+  gg.y.valid.reg.out.bv.Bind.castr.male.p.tier.1 <- gg.gbr.y.valid.bv.Bind.castr.male.0.tier.1  %>% +  gg.theme.plot.merge 
 
   , silent = TRUE)
   
@@ -477,7 +474,7 @@ print(' Creating validation plots ')
     
     try(
       
-      gg.y.valid.reg.out.bv.lon.Bind.male.p.tier.2 <- gg.gbr.y.valid.bv.lon.Bind.male.0.tier.2  %>% +   gg.theme.plot.merge.bott.row
+      gg.y.valid.reg.out.bv.Bind.castr.male.p.tier.2 <- gg.gbr.y.valid.bv.Bind.castr.male.0.tier.2  %>% +   gg.theme.plot.merge.bott.row
       , silent = TRUE)
     
   }
@@ -486,30 +483,30 @@ print(' Creating validation plots ')
     
   try(
     
-  gg.y.valid.reg.out.bv.lon.Bind.male.p.tier.2 <- gg.gbr.y.valid.bv.lon.Bind.male.0.tier.2  %>% +   gg.theme.plot.merge 
+  gg.y.valid.reg.out.bv.Bind.castr.male.p.tier.2 <- gg.gbr.y.valid.bv.Bind.castr.male.0.tier.2  %>% +   gg.theme.plot.merge 
   , silent = TRUE)
   
   try(
     
-  gg.y.valid.reg.out.bv.lon.Bind.male.p.tier.3 <- gg.gbr.y.valid.bv.lon.Bind.male.0.tier.3  %>% + gg.theme.plot.merge.bott.row
+  gg.y.valid.reg.out.bv.Bind.castr.male.p.tier.3 <- gg.gbr.y.valid.bv.Bind.castr.male.0.tier.3  %>% + gg.theme.plot.merge.bott.row
   , silent = TRUE)
     
   }
   
-  # Female
+  # Female , lactating
   if ( n.sexes == 2 ){
     
     
     try(
       
-  gg.y.valid.reg.out.bv.lon.Bind.female.p.tier.1 <- gg.gbr.y.valid.bv.lon.Bind.female.0.tier.1  %>% +   gg.theme.plot.merge 
+  gg.y.valid.reg.out.bv.Bind.lact.female.p.tier.1 <- gg.gbr.y.valid.bv.Bind.lact.female.0.tier.1  %>% +   gg.theme.plot.merge 
   , silent = TRUE)
     
     if (n.mod.form == 6) {   
     
   try(
     
-  gg.y.valid.reg.out.bv.lon.Bind.female.p.tier.2 <- gg.gbr.y.valid.bv.lon.Bind.female.0.tier.2  %>% + gg.theme.plot.merge.bott.row
+  gg.y.valid.reg.out.bv.Bind.lact.female.p.tier.2 <- gg.gbr.y.valid.bv.Bind.lact.female.0.tier.2  %>% + gg.theme.plot.merge.bott.row
 
   , silent = TRUE)
       
@@ -520,13 +517,13 @@ print(' Creating validation plots ')
     
     try(
       
-   gg.y.valid.reg.out.bv.lon.Bind.female.p.tier.2 <- gg.gbr.y.valid.bv.lon.Bind.female.0.tier.2  %>% + gg.theme.plot.merge 
+   gg.y.valid.reg.out.bv.Bind.lact.female.p.tier.2 <- gg.gbr.y.valid.bv.Bind.lact.female.0.tier.2  %>% + gg.theme.plot.merge 
       
       , silent = TRUE)
       
       
       try(  
-  gg.y.valid.reg.out.bv.lon.Bind.female.p.tier.3 <- gg.gbr.y.valid.bv.lon.Bind.female.0.tier.3   %>% + gg.theme.plot.merge.bott.row
+  gg.y.valid.reg.out.bv.Bind.lact.female.p.tier.3 <- gg.gbr.y.valid.bv.Bind.lact.female.0.tier.3   %>% + gg.theme.plot.merge.bott.row
 
   , silent = TRUE)
 
@@ -536,63 +533,54 @@ print(' Creating validation plots ')
     
   }
   
-  # High NDF
-  # Male
-  
+  # Male non-castrated
   try(
     
-  gg.y.valid.reg.out.bv.hin.Bind.male.p.tier.1 <- gg.gbr.y.valid.bv.hin.Bind.male.0.tier.1  %>% +  gg.theme.plot.merge
+    gg.y.valid.reg.out.bv.Bind.non.castr.male.p.tier.1 <- gg.gbr.y.valid.bv.Bind.non.castr.male.0.tier.1  %>% +  gg.theme.plot.merge 
+    
+    , silent = TRUE)
   
-  , silent = TRUE)
   
-
-  if ( n.mod.form == 6 ) {   
+  
+  if (n.mod.form == 6) { 
+    
     
     try(
       
-      gg.y.valid.reg.out.bv.hin.Bind.male.p.tier.2  <- gg.gbr.y.valid.bv.hin.Bind.male.0.tier.2 %>% + gg.theme.plot.merge.bott.row
-      
+      gg.y.valid.reg.out.bv.Bind.non.castr.male.p.tier.2 <- gg.gbr.y.valid.bv.Bind.non.castr.male.0.tier.2  %>% +   gg.theme.plot.merge.bott.row
       , silent = TRUE)
     
   }
-  
   
   if (n.mod.form == 9) { 
     
     try(
       
-      gg.y.valid.reg.out.bv.hin.Bind.male.p.tier.2 <- gg.gbr.y.valid.bv.lon.Bind.male.0.tier.2  %>% + gg.theme.plot.merge 
-      
+      gg.y.valid.reg.out.bv.Bind.non.castr.male.p.tier.2 <- gg.gbr.y.valid.bv.Bind.non.castr.male.0.tier.2  %>% +   gg.theme.plot.merge 
       , silent = TRUE)
     
-    
-    try(  
+    try(
       
-      gg.y.valid.reg.out.bv.hin.Bind.male.p.tier.3  <- gg.gbr.y.valid.bv.lon.Bind.male.0.tier.3   %>% + gg.theme.plot.merge.bott.row
-      
+      gg.y.valid.reg.out.bv.Bind.non.castr.male.p.tier.3 <- gg.gbr.y.valid.bv.Bind.non.castr.male.0.tier.3  %>% + gg.theme.plot.merge.bott.row
       , silent = TRUE)
-    
     
   }
   
   
-  # Female
-  
-  if (  n.sexes == 2  ){
+  # Female , non-lactating
+if ( n.sexes == 2 ){
     
     
     try(
       
-  gg.y.valid.reg.out.bv.hin.Bind.female.p.tier.1 <- gg.gbr.y.valid.bv.hin.Bind.female.0.tier.1  %>% +  gg.theme.plot.merge
-  , silent = TRUE)
-    
-  
+      gg.y.valid.reg.out.bv.Bind.non.lact.female.p.tier.1 <- gg.gbr.y.valid.bv.Bind.non.lact.female.0.tier.1  %>% +   gg.theme.plot.merge 
+      , silent = TRUE)
     
     if (n.mod.form == 6) {   
       
       try(
         
-        gg.y.valid.reg.out.bv.hin.Bind.female.p.tier.2 <-  gg.gbr.y.valid.bv.hin.Bind.female.0.tier.2  %>% + gg.theme.plot.merge.bott.row
+        gg.y.valid.reg.out.bv.Bind.non.lact.female.p.tier.2 <- gg.gbr.y.valid.bv.Bind.non.lact.female.0.tier.2  %>% + gg.theme.plot.merge.bott.row
         
         , silent = TRUE)
       
@@ -603,192 +591,176 @@ print(' Creating validation plots ')
       
       try(
         
-        gg.y.valid.reg.out.bv.hin.Bind.female.p.tier.2 <- gg.gbr.y.valid.bv.hin.Bind.female.0.tier.2  %>% + gg.theme.plot.merge 
+        gg.y.valid.reg.out.bv.Bind.non.lact.female.p.tier.2 <- gg.gbr.y.valid.bv.Bind.non.lact.female.0.tier.2  %>% + gg.theme.plot.merge 
         
         , silent = TRUE)
       
       
       try(  
-        
-        gg.y.valid.reg.out.bv.hin.Bind.female.p.tier.3 <- gg.gbr.y.valid.bv.hin.Bind.female.0.tier.3   %>% + gg.theme.plot.merge.bott.row
+        gg.y.valid.reg.out.bv.Bind.non.lactfemale.p.tier.3 <- gg.gbr.y.valid.bv.Bind.non.lactfemale.0.tier.3   %>% + gg.theme.plot.merge.bott.row
         
         , silent = TRUE)
       
       
     }
     
+    
+  }
+  
+  
+  # Exotic
+if (n.breeds == 2){
 
+  # Male castrated
+  try(
+    
+    gg.y.valid.reg.out.bv.Btau.castr.male.p.tier.1 <- gg.gbr.y.valid.bv.Btau.castr.male.0.tier.1  %>% +  gg.theme.plot.merge 
+    
+    , silent = TRUE)
+  
+  
+  
+  if (n.mod.form == 6) { 
+    
+    
+    try(
+      
+      gg.y.valid.reg.out.bv.Btau.castr.male.p.tier.2 <- gg.gbr.y.valid.bv.Btau.castr.male.0.tier.2  %>% +   gg.theme.plot.merge.bott.row
+      , silent = TRUE)
+    
+  }
+  
+  if (n.mod.form == 9) { 
+    
+    try(
+      
+      gg.y.valid.reg.out.bv.Btau.castr.male.p.tier.2 <- gg.gbr.y.valid.bv.Btau.castr.male.0.tier.2  %>% +   gg.theme.plot.merge 
+      , silent = TRUE)
+    
+    try(
+      
+      gg.y.valid.reg.out.bv.Btau.castr.male.p.tier.3 <- gg.gbr.y.valid.bv.Btau.castr.male.0.tier.3  %>% + gg.theme.plot.merge.bott.row
+      , silent = TRUE)
+    
+  }
+  
+  # Female , lactating
+  if ( n.sexes == 2 ){
+    
+    
+    try(
+      
+      gg.y.valid.reg.out.bv.Btau.lact.female.p.tier.1 <- gg.gbr.y.valid.bv.Btau.lact.female.0.tier.1  %>% +   gg.theme.plot.merge 
+      , silent = TRUE)
+    
+    if (n.mod.form == 6) {   
+      
+      try(
+        
+        gg.y.valid.reg.out.bv.Btau.lact.female.p.tier.2 <- gg.gbr.y.valid.bv.Btau.lact.female.0.tier.2  %>% + gg.theme.plot.merge.bott.row
+        
+        , silent = TRUE)
+      
+    }
+    
+    
+    if (n.mod.form == 9) { 
+      
+      try(
+        
+        gg.y.valid.reg.out.bv.Btau.lact.female.p.tier.2 <- gg.gbr.y.valid.bv.Btau.lact.female.0.tier.2  %>% + gg.theme.plot.merge 
+        
+        , silent = TRUE)
+      
+      
+      try(  
+        gg.y.valid.reg.out.bv.Btau.lact.female.p.tier.3 <- gg.gbr.y.valid.bv.Btau.lact.female.0.tier.3   %>% + gg.theme.plot.merge.bott.row
+        
+        , silent = TRUE)
+      
+      
+    }
+    
+    
+  }
+  
+  # Male non-castrated
+  try(
+    
+    gg.y.valid.reg.out.bv.Btau.non.castr.male.p.tier.1 <- gg.gbr.y.valid.bv.Btau.non.castr.male.0.tier.1  %>% +  gg.theme.plot.merge 
+    
+    , silent = TRUE)
+  
+  
+  
+  if (n.mod.form == 6) { 
+    
+    
+    try(
+      
+      gg.y.valid.reg.out.bv.Btau.non.castr.male.p.tier.2 <- gg.gbr.y.valid.bv.Btau.non.castr.male.0.tier.2  %>% +   gg.theme.plot.merge.bott.row
+      , silent = TRUE)
+    
+  }
+  
+  if (n.mod.form == 9) { 
+    
+    try(
+      
+      gg.y.valid.reg.out.bv.Btau.non.castr.male.p.tier.2 <- gg.gbr.y.valid.bv.Btau.non.castr.male.0.tier.2  %>% +   gg.theme.plot.merge 
+      , silent = TRUE)
+    
+    try(
+      
+      gg.y.valid.reg.out.bv.Btau.non.castr.male.p.tier.3 <- gg.gbr.y.valid.bv.Btau.non.castr.male.0.tier.3  %>% + gg.theme.plot.merge.bott.row
+      , silent = TRUE)
+    
+  }
+  
+  
+  # Female , non-lactating
+  if ( n.sexes == 2 ){
+    
+    
+    try(
+      
+      gg.y.valid.reg.out.bv.Btau.non.lact.female.p.tier.1 <- gg.gbr.y.valid.bv.Btau.non.lact.female.0.tier.1  %>% +   gg.theme.plot.merge 
+      , silent = TRUE)
+    
+    if (n.mod.form == 6) {   
+      
+      try(
+        
+        gg.y.valid.reg.out.bv.Btau.non.lact.female.p.tier.2 <- gg.gbr.y.valid.bv.Btau.non.lact.female.0.tier.2  %>% + gg.theme.plot.merge.bott.row
+        
+        , silent = TRUE)
+      
+    }
+    
+    
+    if (n.mod.form == 9) { 
+      
+      try(
+        
+        gg.y.valid.reg.out.bv.Btau.non.lact.female.p.tier.2 <- gg.gbr.y.valid.bv.Btau.non.lact.female.0.tier.2  %>% + gg.theme.plot.merge 
+        
+        , silent = TRUE)
+      
+      
+      try(  
+        gg.y.valid.reg.out.bv.Btau.non.lactfemale.p.tier.3 <- gg.gbr.y.valid.bv.Btau.non.lactfemale.0.tier.3   %>% + gg.theme.plot.merge.bott.row
+        
+        , silent = TRUE)
+      
+      
+    }
+    
+    
+  }
+  
   
 }
-  
-  if (n.breeds == 2){
-    
- # Crossbred
-  # Male
-  
-  try(
-    
-    gg.y.valid.reg.out.bv.lon.Btau.male.p.tier.1 <- gg.gbr.y.valid.bv.lon.Btau.male.0.tier.1  %>% +  gg.theme.plot.merge
-    , silent = TRUE)
-  
 
-    
-    
-    if (n.mod.form == 6) {   
-      
-      try(
-        
-        gg.y.valid.reg.out.bv.lon.Btau.male.p.tier.2 <-  gg.gbr.y.valid.bv.lon.Btau.male.0.tier.2  %>% + gg.theme.plot.merge.bott.row
-        
-        , silent = TRUE)
-      
-    }
-    
-    
-    if (n.mod.form == 9) { 
-      
-      try(
-        
-        gg.y.valid.reg.out.bv.lon.Btau.male.p.tier.2 <- gg.gbr.y.valid.bv.lon.Btau.male.0.tier.2  %>% + gg.theme.plot.merge 
-        
-        , silent = TRUE)
-      
-      
-      try(  
-        
-        gg.y.valid.reg.out.bv.lon.Btau.male.p.tier.3 <- gg.gbr.y.valid.bv.lon.Btau.male.0.tier.3   %>% + gg.theme.plot.merge.bott.row
-        
-        , silent = TRUE)
-      
-      
-    }
-    
-    
-    
-    
-  
-  # Female
-  if ( n.sexes == 2 ){
-    
-    try(
-      
-      gg.y.valid.reg.out.bv.lon.Btau.female.p.tier.1 <- gg.gbr.y.valid.bv.lon.Btau.female.0.tier.1  %>% +  gg.theme.plot.merge
-      , silent = TRUE)
-    
-    if (n.mod.form == 6) {   
-      
-      try(
-        
-        gg.y.valid.reg.out.bv.lon.Btau.female.p.tier.2 <-  gg.gbr.y.valid.bv.lon.Btau.female.0.tier.2  %>% + gg.theme.plot.merge.bott.row
-        
-        , silent = TRUE)
-      
-    }
-    
-    
-    if (n.mod.form == 9) { 
-      
-      try(
-        
-        gg.y.valid.reg.out.bv.lon.Btau.female.p.tier.2 <- gg.gbr.y.valid.bv.lon.Btau.female.0.tier.2  %>% + gg.theme.plot.merge 
-        
-        , silent = TRUE)
-      
-      
-      try(  
-        
-        gg.y.valid.reg.out.bv.lon.Btau.female.p.tier.3 <- gg.gbr.y.valid.bv.lon.Btau.female.0.tier.3   %>% + gg.theme.plot.merge.bott.row
-        
-        , silent = TRUE)
-      
-      
-    }
-    
-    
-  }
-  
-  
-  # High NDF
-  # Male
-  
-  try(
-    
-    gg.y.valid.reg.out.bv.hin.Btau.male.p.tier.1 <- gg.gbr.y.valid.bv.hin.Btau.male.0.tier.1  %>% +  gg.theme.plot.merge
-    
-    , silent = TRUE)
-  
-    if (n.mod.form == 6) {   
-      
-      try(
-        
-        gg.y.valid.reg.out.bv.hin.Btau.male.p.tier.2 <-  gg.gbr.y.valid.bv.hin.Btau.male.0.tier.2  %>% + gg.theme.plot.merge.bott.row
-        
-        , silent = TRUE)
-      
-    }
-    
-    
-    if (n.mod.form == 9) { 
-      
-      try(
-        
-        gg.y.valid.reg.out.bv.hin.Btau.male.p.tier.2 <- gg.gbr.y.valid.bv.hin.Btau.male.0.tier.2  %>% + gg.theme.plot.merge 
-        
-        , silent = TRUE)
-      
-      
-      try(  
-        
-        gg.y.valid.reg.out.bv.hin.Btau.male.p.tier.3 <- gg.gbr.y.valid.bv.hin.Btau.male.0.tier.3   %>% + gg.theme.plot.merge.bott.row
-        
-        , silent = TRUE)
-      
-      
-    }
-  
-  # Female
-  
-  if (n.sexes == 2){
-    
-    
-    try(
-      
-      gg.y.valid.reg.out.bv.hin.Btau.female.p.tier.1 <- gg.gbr.y.valid.bv.hin.Btau.female.0.tier.1  %>% +  gg.theme.plot.merge
-      , silent = TRUE)
-    
-    
-    if (n.mod.form == 6) {   
-      
-      try(
-        
-        gg.y.valid.reg.out.bv.hin.Btau.female.p.tier.2 <-  gg.gbr.y.valid.bv.hin.Btau.female.0.tier.2  %>% + gg.theme.plot.merge.bott.row
-        
-        , silent = TRUE)
-      
-    } else if (n.mod.form == 9) { 
-      
-      try(
-        
-        gg.y.valid.reg.out.bv.hin.Btau.female.p.tier.2 <- gg.gbr.y.valid.bv.hin.Btau.female.0.tier.2  %>% + gg.theme.plot.merge 
-        
-        , silent = TRUE)
-      
-      
-      try(  
-        
-        gg.y.valid.reg.out.bv.hin.Btau.female.p.tier.3 <- gg.gbr.y.valid.bv.hin.Btau.female.0.tier.3   %>% + gg.theme.plot.merge.bott.row
-        
-        , silent = TRUE)
-      
-      
-    }
-    
-    
-  }
-  
-  
-  }
-  
   
 }
 
@@ -804,12 +776,12 @@ print(' Creating validation plots ')
   # Bos indicus
   try( 
     
-  gg.valid.bv.lon.Bind.male.all.base  <- ggarrange(
+  gg.valid.bv.Bind.castr.male.all.base  <- ggarrange(
     
 
-    gg.y.valid.reg.out.bv.lon.Bind.male.p.tier.1
-  , gg.y.valid.reg.out.bv.lon.Bind.male.p.tier.2
-   , gg.y.valid.reg.out.bv.lon.Bind.male.p.tier.3
+    gg.y.valid.reg.out.bv.Bind.castr.male.p.tier.1
+  , gg.y.valid.reg.out.bv.Bind.castr.male.p.tier.2
+   , gg.y.valid.reg.out.bv.Bind.castr.male.p.tier.3
   
     , nrow =  n.mod.form / 3 
     , heights =  heights
@@ -820,63 +792,29 @@ print(' Creating validation plots ')
   
   try( 
   
-  gg.valid.bv.lon.Bind.female.all.base  <- ggarrange(
+  gg.valid.bv.Bind.lact.female.all.base  <- ggarrange(
     
-    gg.y.valid.reg.out.bv.lon.Bind.female.p.tier.1
-       ,   gg.y.valid.reg.out.bv.lon.Bind.female.p.tier.2
-     ,  gg.y.valid.reg.out.bv.lon.Bind.female.p.tier.3
-    
-    
-    , nrow =  n.mod.form /3 
-    , heights =  heights
-  )
-  , silent = TRUE )
-  
-  try( 
-    
-  gg.valid.bv.hin.Bind.male.all.base  <- ggarrange(
-    
-           gg.y.valid.reg.out.bv.hin.Bind.male.p.tier.1
-        ,   gg.y.valid.reg.out.bv.hin.Bind.male.p.tier.2
-      ,  gg.y.valid.reg.out.bv.hin.Bind.male.p.tier.3
-    
-    
-    , nrow = n.mod.form /3 
-    , heights =  heights
-  )
-  , silent = TRUE )
-  
-  
-  try( 
-    
-  gg.valid.bv.hin.Bind.female.all.base  <- ggarrange(
-    
-    gg.y.valid.reg.out.bv.hin.Bind.female.p.tier.1
-       ,   gg.y.valid.reg.out.bv.hin.Bind.female.p.tier.2
-      ,  gg.y.valid.reg.out.bv.hin.Bind.female.p.tier.3
+    gg.y.valid.reg.out.bv.Bind.lact.female.p.tier.1
+       ,   gg.y.valid.reg.out.bv.Bind.lact.female.p.tier.2
+     ,  gg.y.valid.reg.out.bv.Bind.lact.female.p.tier.3
     
     
     , nrow =  n.mod.form /3 
     , heights =  heights
   )
-  
   , silent = TRUE )
   
   
-  # Crossbreds
-  
-  heights <- c( 0.9 , 0.9 , 1 )
-  
   try( 
     
-    gg.valid.bv.lon.Btau.male.all.base  <- ggarrange(
-      
-      gg.y.valid.reg.out.bv.lon.Btau.male.p.tier.1
-         , gg.y.valid.reg.out.bv.lon.Btau.male.p.tier.2
-         ,  gg.y.valid.reg.out.bv.lon.Btau.male.p.tier.3
+    gg.valid.bv.Bind.non.castr.male.all.base  <- ggarrange(
       
       
-      , nrow =  n.mod.form /3 
+      gg.y.valid.reg.out.bv.Bind.non.castr.male.p.tier.1
+      , gg.y.valid.reg.out.bv.Bind.non.castr.male.p.tier.2
+      , gg.y.valid.reg.out.bv.Bind.non.castr.male.p.tier.3
+      
+      , nrow =  n.mod.form / 3 
       , heights =  heights
     )
     , silent = TRUE ) 
@@ -885,25 +823,11 @@ print(' Creating validation plots ')
   
   try( 
     
-    gg.valid.bv.lon.Btau.female.all.base  <- ggarrange(
+    gg.valid.bv.Bind.non.lact.female.all.base  <- ggarrange(
       
-           gg.y.valid.reg.out.bv.lon.Btau.female.p.tier.1
-               ,   gg.y.valid.reg.out.bv.lon.Btau.female.p.tier.2
-              ,   gg.y.valid.reg.out.bv.lon.Btau.female.p.tier.3
-      
-      
-      , nrow =  n.mod.form /3 
-      , heights =  heights
-    )
-    , silent = TRUE )
-  
-  try( 
-    
-    gg.valid.bv.hin.Btau.male.all.base  <- ggarrange(
-      
-      gg.y.valid.reg.out.bv.hin.Btau.male.p.tier.1
-           ,   gg.y.valid.reg.out.bv.hin.Btau.male.p.tier.2
-           ,  gg.y.valid.reg.out.bv.hin.Btau.male.p.tier.3
+      gg.y.valid.reg.out.bv.Bind.non.lact.female.p.tier.1
+      ,   gg.y.valid.reg.out.bv.Bind.non.lact.female.p.tier.2
+      ,  gg.y.valid.reg.out.bv.Bind.non.lact.female.p.tier.3
       
       
       , nrow =  n.mod.form /3 
@@ -911,24 +835,70 @@ print(' Creating validation plots ')
     )
     , silent = TRUE )
   
+  # Crossbreds
+  
+  heights <- c( 0.9 , 0.9 , 1 )
   
   try( 
     
-  
-    gg.valid.bv.hin.Btau.female.all.base  <- ggarrange(
-      
-      gg.y.valid.reg.out.bv.hin.Btau.female.p.tier.1
-           ,   gg.y.valid.reg.out.bv.hin.Btau.female.p.tier.2
-          ,  gg.y.valid.reg.out.bv.hin.Btau.female.p.tier.3
+    gg.valid.bv.Btau.castr.male.all.base  <- ggarrange(
       
       
-      , nrow = n.mod.form /3 
+      gg.y.valid.reg.out.bv.Btau.castr.male.p.tier.1
+      , gg.y.valid.reg.out.bv.Btau.castr.male.p.tier.2
+      , gg.y.valid.reg.out.bv.Btau.castr.male.p.tier.3
+      
+      , nrow =  n.mod.form / 3 
       , heights =  heights
     )
+    , silent = TRUE ) 
+  
+  
+  
+  try( 
     
+    gg.valid.bv.Btau.lact.female.all.base  <- ggarrange(
+      
+      gg.y.valid.reg.out.bv.Btau.lact.female.p.tier.1
+      ,   gg.y.valid.reg.out.bv.Btau.lact.female.p.tier.2
+      ,  gg.y.valid.reg.out.bv.Btau.lact.female.p.tier.3
+      
+      
+      , nrow =  n.mod.form /3 
+      , heights =  heights
+    )
     , silent = TRUE )
   
-
+  
+  try( 
+    
+    gg.valid.bv.Btau.non.castr.male.all.base  <- ggarrange(
+      
+      
+      gg.y.valid.reg.out.bv.Btau.non.castr.male.p.tier.1
+      , gg.y.valid.reg.out.bv.Btau.non.castr.male.p.tier.2
+      , gg.y.valid.reg.out.bv.Btau.non.castr.male.p.tier.3
+      
+      , nrow =  n.mod.form / 3 
+      , heights =  heights
+    )
+    , silent = TRUE ) 
+  
+  
+  
+  try( 
+    
+    gg.valid.bv.Btau.non.lact.female.all.base  <- ggarrange(
+      
+      gg.y.valid.reg.out.bv.Btau.non.lact.female.p.tier.1
+      ,   gg.y.valid.reg.out.bv.Btau.non.lact.female.p.tier.2
+      ,  gg.y.valid.reg.out.bv.Btau.non.lact.female.p.tier.3
+      
+      
+      , nrow =  n.mod.form /3 
+      , heights =  heights
+    )
+    , silent = TRUE )
   
   
 }
@@ -939,7 +909,7 @@ print(' Creating validation plots ')
   # Bos indicus
   try(
  
-  gg.valid.bv.lon.Bind.male.all <- annotate_figure(  gg.valid.bv.lon.Bind.male.all.base  , 
+  gg.valid.bv.Bind.castr.male.all <- annotate_figure(  gg.valid.bv.Bind.castr.male.all.base  , 
                                                     bottom = text_grob(
                                                       gg.valid.x.tit
                                                       , color = "black"
@@ -961,7 +931,7 @@ print(' Creating validation plots ')
   , silent = TRUE )
   
   try(
-  gg.valid.bv.lon.Bind.female.all <- annotate_figure(  gg.valid.bv.lon.Bind.female.all.base  , 
+  gg.valid.bv.Bind.lact.female.all <- annotate_figure(  gg.valid.bv.Bind.lact.female.all.base  , 
                                                       bottom = text_grob(
                                                         gg.valid.x.tit
                                                         , color = "black"
@@ -985,78 +955,102 @@ print(' Creating validation plots ')
   
   try(
     
-  gg.valid.bv.hin.Bind.male.all <- annotate_figure(  gg.valid.bv.hin.Bind.male.all.base  , 
-                                                    bottom = text_grob(
-                                                      gg.valid.x.tit
-                                                      , color = "black"
-                                                      , hjust = 0.5
-                                                      , vjust = 0.5
-                                                      , x = 0.5
-                                                      , size = 12
-                                                    ),
-                                                    left= text_grob(
-                                                      gg.valid.y.tit
-                                                      , color = "black"
-                                                      , hjust = 0.5
-                                                      , vjust = 0.5
-                                                      , x = 0.5
-                                                      , rot = 90
-                                                      , size = 12
-                                                    )
-  ) 
-  , silent = TRUE )
+    gg.valid.bv.Bind.non.castr.male.all <- annotate_figure(  gg.valid.bv.Bind.non.castr.male.all.base  , 
+                                                         bottom = text_grob(
+                                                           gg.valid.x.tit
+                                                           , color = "black"
+                                                           , hjust = 0.5
+                                                           , vjust = 0.5
+                                                           , x = 0.5
+                                                           , size = 12
+                                                         ),
+                                                         left= text_grob(
+                                                           gg.valid.y.tit
+                                                           , color = "black"
+                                                           , hjust = 0.5
+                                                           , vjust = 0.5
+                                                           , x = 0.5
+                                                           , rot = 90
+                                                           , size = 12
+                                                         )
+    )
+    , silent = TRUE )
   
   try(
-
-  gg.valid.bv.hin.Bind.female.all <- annotate_figure(  gg.valid.bv.hin.Bind.female.all.base  , 
-                                                      bottom = text_grob(
-                                                        gg.valid.x.tit
-                                                        , color = "black"
-                                                        , hjust = 0.5
-                                                        , vjust = 0.5
-                                                        , x = 0.5
-                                                        , size = 12
-                                                      ),
-                                                      left= text_grob(
-                                                        gg.valid.y.tit
-                                                        , color = "black"
-                                                        , hjust = 0.5
-                                                        , vjust = 0.5
-                                                        , x = 0.5
-                                                        , rot = 90
-                                                        , size = 12
-                                                      )
-  )
-  , silent = TRUE )
+    gg.valid.bv.Bind.non.lact.female.all <- annotate_figure(  gg.valid.bv.Bind.non.lact.female.all.base  , 
+                                                          bottom = text_grob(
+                                                            gg.valid.x.tit
+                                                            , color = "black"
+                                                            , hjust = 0.5
+                                                            , vjust = 0.5
+                                                            , x = 0.5
+                                                            , size = 12
+                                                          ),
+                                                          left= text_grob(
+                                                            gg.valid.y.tit
+                                                            , color = "black"
+                                                            , hjust = 0.5
+                                                            , vjust = 0.5
+                                                            , x = 0.5
+                                                            , rot = 90
+                                                            , size = 12
+                                                          )
+    )
+    , silent = TRUE )
   
   
   # Crossbred
   if (n.breeds == 2){
     
     try(
-      gg.valid.bv.lon.Btau.male.all <- annotate_figure(  gg.valid.bv.lon.Btau.male.all.base  , 
-                                                             bottom = text_grob(
-                                                               gg.valid.x.tit
-                                                               , color = "black"
-                                                               , hjust = 0.5
-                                                               , vjust = 0.5
-                                                               , x = 0.5
-                                                               , size = 12
-                                                             ),
-                                                             left= text_grob(
-                                                               gg.valid.y.tit
-                                                               , color = "black"
-                                                               , hjust = 0.5
-                                                               , vjust = 0.5
-                                                               , x = 0.5
-                                                               , rot = 90
-                                                               , size = 12
-                                                             )
+      
+      gg.valid.bv.Btau.castr.male.all <- annotate_figure(  gg.valid.bv.Btau.castr.male.all.base  , 
+                                                           bottom = text_grob(
+                                                             gg.valid.x.tit
+                                                             , color = "black"
+                                                             , hjust = 0.5
+                                                             , vjust = 0.5
+                                                             , x = 0.5
+                                                             , size = 12
+                                                           ),
+                                                           left= text_grob(
+                                                             gg.valid.y.tit
+                                                             , color = "black"
+                                                             , hjust = 0.5
+                                                             , vjust = 0.5
+                                                             , x = 0.5
+                                                             , rot = 90
+                                                             , size = 12
+                                                           )
       )
       , silent = TRUE )
     
     try(
-      gg.valid.bv.lon.Btau.female.all <- annotate_figure(  gg.valid.bv.lon.Btau.female.all.base  , 
+      gg.valid.bv.Btau.lact.female.all <- annotate_figure(  gg.valid.bv.Btau.lact.female.all.base  , 
+                                                            bottom = text_grob(
+                                                              gg.valid.x.tit
+                                                              , color = "black"
+                                                              , hjust = 0.5
+                                                              , vjust = 0.5
+                                                              , x = 0.5
+                                                              , size = 12
+                                                            ),
+                                                            left= text_grob(
+                                                              gg.valid.y.tit
+                                                              , color = "black"
+                                                              , hjust = 0.5
+                                                              , vjust = 0.5
+                                                              , x = 0.5
+                                                              , rot = 90
+                                                              , size = 12
+                                                            )
+      )
+      , silent = TRUE )
+    
+    
+    try(
+      
+      gg.valid.bv.Btau.non.castr.male.all <- annotate_figure(  gg.valid.bv.Btau.non.castr.male.all.base  , 
                                                                bottom = text_grob(
                                                                  gg.valid.x.tit
                                                                  , color = "black"
@@ -1077,54 +1071,27 @@ print(' Creating validation plots ')
       )
       , silent = TRUE )
     
-    
     try(
-      
-      gg.valid.bv.hin.Btau.male.all <- annotate_figure(  gg.valid.bv.hin.Btau.male.all.base  , 
-                                                             bottom = text_grob(
-                                                               gg.valid.x.tit
-                                                               , color = "black"
-                                                               , hjust = 0.5
-                                                               , vjust = 0.5
-                                                               , x = 0.5
-                                                               , size = 12
-                                                             ),
-                                                             left= text_grob(
-                                                               gg.valid.y.tit
-                                                               , color = "black"
-                                                               , hjust = 0.5
-                                                               , vjust = 0.5
-                                                               , x = 0.5
-                                                               , rot = 90
-                                                               , size = 12
-                                                             )
-      ) 
-      , silent = TRUE )
-    
-    try(
-      
-      gg.valid.bv.hin.Btau.female.all <- annotate_figure(  gg.valid.bv.hin.Btau.female.all.base  , 
-                                                               bottom = text_grob(
-                                                                 gg.valid.x.tit
-                                                                 , color = "black"
-                                                                 , hjust = 0.5
-                                                                 , vjust = 0.5
-                                                                 , x = 0.5
-                                                                 , size = 12
-                                                               ),
-                                                               left= text_grob(
-                                                                 gg.valid.y.tit
-                                                                 , color = "black"
-                                                                 , hjust = 0.5
-                                                                 , vjust = 0.5
-                                                                 , x = 0.5
-                                                                 , rot = 90
-                                                                 , size = 12
-                                                               )
+      gg.valid.bv.Btau.non.lact.female.all <- annotate_figure(  gg.valid.bv.Btau.non.lact.female.all.base  , 
+                                                                bottom = text_grob(
+                                                                  gg.valid.x.tit
+                                                                  , color = "black"
+                                                                  , hjust = 0.5
+                                                                  , vjust = 0.5
+                                                                  , x = 0.5
+                                                                  , size = 12
+                                                                ),
+                                                                left= text_grob(
+                                                                  gg.valid.y.tit
+                                                                  , color = "black"
+                                                                  , hjust = 0.5
+                                                                  , vjust = 0.5
+                                                                  , x = 0.5
+                                                                  , rot = 90
+                                                                  , size = 12
+                                                                )
       )
       , silent = TRUE )
-    
-    
     
   }
 
@@ -1138,17 +1105,17 @@ p.glob.scalar <- 0.675
 p.width.bv <- 3.15 * p.glob.scalar * 3
 p.height.bv  <- 3.475 * ( n.mod.form / 3 ) * p.glob.scalar 
 
-filename.bv.lon.Bind.male =   str_c(results.out.dir.bv.figs , 'bovine.lon.Bind.male.jpeg')
-filename.bv.lon.Bind.female=   str_c(results.out.dir.bv.figs , 'bovine.lon.Bind.female.jpeg')
+filename.bv.Bind.castr.male =   str_c(results.out.dir.bv.figs , 'bovine.Bind.castr.male.jpeg')
+filename.bv.Bind.lact.female=   str_c(results.out.dir.bv.figs , 'bovine.Bind.lact.female.jpeg')
 
-filename.bv.hin.Bind.male =   str_c(results.out.dir.bv.figs  , 'bovine.hin.Bind.male.jpeg')
-filename.bv.hin.Bind.female=   str_c(results.out.dir.bv.figs  , 'bovine.hin.Bind.female.jpeg')
+filename.bv.Bind.non.castr.male =   str_c(results.out.dir.bv.figs , 'bovine.Bind.non.castr.male.jpeg')
+filename.bv.Bind.non.lact.female=   str_c(results.out.dir.bv.figs , 'bovine.Bind.non.lact.female.jpeg')
 
-filename.bv.lon.Btau.male =   str_c(results.out.dir.bv.figs  , 'bovine.lon.Btau.male.jpeg')
-filename.bv.lon.Btau.female=   str_c(results.out.dir.bv.figs , 'bovine.lon.Btau.female.jpeg')
+filename.bv.Btau.castr.male =   str_c(results.out.dir.bv.figs , 'bovine.Btau.castr.male.jpeg')
+filename.bv.Btau.lact.female=   str_c(results.out.dir.bv.figs , 'bovine.Btau.lact.female.jpeg')
 
-filename.bv.hin.Btau.male =   str_c(results.out.dir.bv.figs  , 'bovine.hin.Btau.male.jpeg')
-filename.bv.hin.Btau.female =   str_c(results.out.dir.bv.figs  , 'bovine.hin.Btau.female.jpeg')
+filename.bv.Btau.non.castr.male =   str_c(results.out.dir.bv.figs , 'bovine.Btau.non.castr.male.jpeg')
+filename.bv.Btau.non.lact.female=   str_c(results.out.dir.bv.figs , 'bovine.Btau.non.lact.female.jpeg')
 
 
 }  # Plot settings/file names
@@ -1156,22 +1123,22 @@ filename.bv.hin.Btau.female =   str_c(results.out.dir.bv.figs  , 'bovine.hin.Bta
 
 
 # Bos indicus
-ggsave(filename =  filename.bv.lon.Bind.male,  gg.valid.bv.lon.Bind.male.all , width = p.width.bv, height = p.height.bv  , dpi = plot.dpi )
-if ( n.sexes == 2 ) { ggsave(filename =  filename.bv.lon.Bind.female,  gg.valid.bv.lon.Bind.female.all , width = p.width.bv, height = p.height.bv  , dpi = plot.dpi ) }
+ggsave(filename =  filename.bv.Bind.castr.male,  gg.valid.bv.Bind.castr.male.all , width = p.width.bv, height = p.height.bv  , dpi = plot.dpi )
+if ( n.sexes == 2 ) { ggsave(filename =  filename.bv.Bind.lact.female,  gg.valid.bv.Bind.lact.female.all , width = p.width.bv, height = p.height.bv  , dpi = plot.dpi ) }
 
-ggsave(filename =  filename.bv.hin.Bind.male,  gg.valid.bv.hin.Bind.male.all , width = p.width.bv, height = p.height.bv  , dpi = plot.dpi )
-if ( n.sexes == 2 & n.breeds == 2 ) { ggsave(filename =  filename.bv.hin.Bind.female,  gg.valid.bv.hin.Bind.female.all , width = p.width.bv, height = p.height.bv  , dpi = plot.dpi ) }
+ggsave(filename =  filename.bv.Bind.non.castr.male,  gg.valid.bv.Bind.male.all , width = p.width.bv, height = p.height.bv  , dpi = plot.dpi )
+if ( n.sexes == 2 & n.breeds == 2 ) { ggsave(filename =  filename.bv.Bind.non.lact.female,  gg.valid.bv.Bind.non.lact.female.all , width = p.width.bv, height = p.height.bv  , dpi = plot.dpi ) }
 
 
 # Exotic
 if ( n.breeds == 2  ){ 
   
-ggsave(filename =  filename.bv.lon.Btau.male,  gg.valid.bv.lon.Btau.male.all , width = p.width.bv, height = p.height.bv  , dpi = plot.dpi )
-if ( n.sexes == 2  ){ ggsave(filename =  filename.bv.lon.Btau.female,  gg.valid.bv.lon.Btau.female.all , width = p.width.bv, height = p.height.bv  , dpi = plot.dpi ) }
-
-ggsave(filename =  filename.bv.hin.Btau.male,  gg.valid.bv.hin.Btau.male.all , width = p.width.bv, height = p.height.bv  , dpi = plot.dpi )
-if ( n.sexes == 2 & n.breeds == 2 ) { ggsave(filename =  filename.bv.hin.Btau.female,  gg.valid.bv.hin.Btau.female.all , width = p.width.bv, height = p.height.bv  , dpi = plot.dpi ) }
-
+  ggsave(filename =  filename.bv.Btau.castr.male,  gg.valid.bv.Btau.castr.male.all , width = p.width.bv, height = p.height.bv  , dpi = plot.dpi )
+  if ( n.sexes == 2 ) { ggsave(filename =  filename.bv.Btau.lact.female,  gg.valid.bv.Btau.lact.female.all , width = p.width.bv, height = p.height.bv  , dpi = plot.dpi ) }
+  
+  ggsave(filename =  filename.bv.Btau.non.castr.male,  gg.valid.bv.Btau.male.all , width = p.width.bv, height = p.height.bv  , dpi = plot.dpi )
+  if ( n.sexes == 2 & n.breeds == 2 ) { ggsave(filename =  filename.bv.Btau.non.lact.female,  gg.valid.bv.Btau.non.lact.female.all , width = p.width.bv, height = p.height.bv  , dpi = plot.dpi ) }
+  
 }
 
 
