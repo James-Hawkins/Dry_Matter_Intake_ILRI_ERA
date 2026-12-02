@@ -1884,8 +1884,6 @@ rev.tform.y <<- function(form.lhs , ws.predicted){
 
 
 
-
-
 gb.boostrap.se <- function(  bs.d.reg.ina , bs.form , mod.vers , mod.vers.form.condition  , anim.samp   , k ){
   
   
