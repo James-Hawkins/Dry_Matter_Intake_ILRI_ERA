@@ -4,9 +4,6 @@
 
 print('GENERATING SUMMARY RESULTS TABLE')
 
-dat.out <-  data.frame(
-  species = NA
-)
 
 r.count <- 1
 
@@ -26,12 +23,15 @@ for ( t in 1 : n.tiers){
   
 for ( r in 1 : 3){  # Rankings among tier (1 to 3)
 
-      if (   FALSE   ){  
+
+if (   FALSE   ){  
         
- s <-  species[1] ; p <- 1 ; t <- 1; r <- 1 ; mc <- 2 ;  b <- breeds[1] ;  sx <- sexes[1]
+ s <-  species[1] ; p <- 1 ; t <- 1; r <- 1 ; mc <- 1 ;  b <- breeds[1] ;  sx <- sexes[1]
       
  
       }
+  
+if (r.count == 1){    dat.out <- gen.dat.out()        }
   
   
   
@@ -46,15 +46,10 @@ for ( r in 1 : 3){  # Rankings among tier (1 to 3)
       dat.out[ r.count   , 'phys.stat'  ] <- p
       
       
-      
-      
       #dat.out[ r.count  , 'mod.form'  ] <- mf
      
-      
-      
-     
-      
-   {
+
+  {
         
       dat.row <- d.reg.out[ 
         
@@ -78,6 +73,9 @@ for ( r in 1 : 3){  # Rankings among tier (1 to 3)
         )
       
         ,    ]
+     
+     
+    
       
       if (  nrow(  dat.row ) == 0 ) { next}
       
@@ -91,88 +89,89 @@ for ( r in 1 : 3){  # Rankings among tier (1 to 3)
       cur.mod <- dat.row$mod.form
       tier.rank <- dat.row$rank.among.tier
       
-      dat.out[ r.count  ,'mod.id'] <- gen.gg.model.label(  b, p, sx ,    tier.rank , cur.mod , mc)
-      
-      
-      
-      
-      
+      dat.out[ r.count  ,'mod.id'] <- gen.gg.model.label(  b, p, sx ,    tier.rank , cur.mod , mc , TRUE)
       
       
       anim.samp <- dat.row$Total.animal.sample
       
       num.rhs.vars <- length(attr(terms( formula), "term.labels"))
       
-      
+      num.transfs <- 7
 
         # Coefficient values
         intercept <- round( dat.row[,vn.coef.ws.intercept ] , rd.decs.int)
         offset <- round( dat.row[,vn.coef.ws.offset] , rd.decs.offs)
         
-        # extract coefs by variable category
-        coefs.BW <- round( dat.row[,  vns.coef.ws.BW[c(1:6)]   ] , rd.decs.coefs)
-        coefs.MBW <- round( dat.row[,  vns.coef.ws.MBW[c(1:6)]   ] , rd.decs.coefs)
-        coefs.ADG <- round( dat.row[,  vns.coef.ws.ADG[c(1:6)]   ] , rd.decs.coefs)
-        coefs.BW_fM <- round( dat.row[,  vns.coef.ws.BW_fM[c(1:6)]   ] , rd.decs.coefs)
-        coefs.MY <- round( dat.row[,  vns.coef.ws.MY[c(1:6)]   ] , rd.decs.coefs)
+        coef.GRAZ <- round( dat.row[,  vn.coef.ws.GRAZ  ] , rd.decs.coefs)
         
-        coefs.NDF <- round( dat.row[,  vns.coef.ws.NDF[c(1:6)]   ] ,rd.decs.coefs)
-        coefs.ADF <- round( dat.row[,  vns.coef.ws.ADF[c(1:6)]   ] , rd.decs.coefs)
-        coefs.CP <- round( dat.row[,  vns.coef.ws.CP[c(1:6)]   ] , rd.decs.coefs)
-        coefs.EE <- round( dat.row[,  vns.coef.ws.EE[c(1:6)]   ] , rd.decs.coefs)
-        coefs.Ash <- round( dat.row[,  vns.coef.ws.Ash[c(1:6)]   ] , rd.decs.coefs)
-        coefs.ADL <- round( dat.row[,  vns.coef.ws.ADL[c(1:6)]   ] , rd.decs.coefs)
+        # extract coefs by variable category
+        coefs.BW <- round( dat.row[,  vns.coef.ws.BW[c(1:num.transfs)]   ] , rd.decs.coefs)
+        coefs.MBW <- round( dat.row[,  vns.coef.ws.MBW[c(1:num.transfs)]   ] , rd.decs.coefs)
+        coefs.ADG <- round( dat.row[,  vns.coef.ws.ADG[c(1:num.transfs)]   ] , rd.decs.coefs)
+        coefs.BW_fM <- round( dat.row[,  vns.coef.ws.BW_fM[c(1:num.transfs)]   ] , rd.decs.coefs)
+        coefs.MY <- round( dat.row[,  vns.coef.ws.MY[c(1:num.transfs)]   ] , rd.decs.coefs)
+        
+        coefs.NDF <- round( dat.row[,  vns.coef.ws.NDF[c(1:num.transfs)]   ] ,rd.decs.coefs)
+        coefs.ADF <- round( dat.row[,  vns.coef.ws.ADF[c(1:num.transfs)]   ] , rd.decs.coefs)
+        coefs.CP <- round( dat.row[,  vns.coef.ws.CP[c(1:num.transfs)]   ] , rd.decs.coefs)
+        coefs.EE <- round( dat.row[,  vns.coef.ws.EE[c(1:num.transfs)]   ] , rd.decs.coefs)
+        coefs.Ash <- round( dat.row[,  vns.coef.ws.Ash[c(1:num.transfs)]   ] , rd.decs.coefs)
+        coefs.ADL <- round( dat.row[,  vns.coef.ws.ADL[c(1:num.transfs)]   ] , rd.decs.coefs)
         
 
-        coefs.NDF.d <- round( dat.row[,  vns.coef.ws.NDF_Dig[c(1:6)]   ] , rd.decs.coefs)
-        coefs.OM.d <- round( dat.row[,  vns.coef.ws.OM_Digest[c(1:6)]   ] , rd.decs.coefs)
-        coefs.DM.d <- round( dat.row[,  vns.coef.ws.DM_Digest[c(1:6)]   ] , rd.decs.coefs)
+        coefs.NDF.d <- round( dat.row[,  vns.coef.ws.NDF_Dig[c(1:num.transfs)]   ] , rd.decs.coefs)
+        coefs.OM.d <- round( dat.row[,  vns.coef.ws.OM_Digest[c(1:num.transfs)]   ] , rd.decs.coefs)
+        coefs.DM.d <- round( dat.row[,  vns.coef.ws.DM_Digest[c(1:num.transfs)]   ] , rd.decs.coefs)
         
         
         # extract standard errors by variable category
         intercept.se <- round( dat.row[,vn.coef.se.ws.intercept] , rd.decs.int)
         offset.se <- round( dat.row[,vn.coef.se.ws.offset ] , rd.decs.offs)
+        
+        coef.se.GRAZ <- round( dat.row[,  vn.coef.se.ws.GRAZ  ] , rd.decs.coefs)
 
-        coefs.se.BW <- round( dat.row[,  vns.coef.se.ws.BW[c(1:6)]   ] , rd.decs.coefs)
-        coefs.se.MBW <- round( dat.row[,  vns.coef.se.ws.MBW[c(1:6)]   ] , rd.decs.coefs)
-        coefs.se.ADG <- round( dat.row[,  vns.coef.se.ws.ADG[c(1:6)]   ] , rd.decs.coefs)
-        coefs.se.BW_fM <- round( dat.row[,  vns.coef.se.ws.BW_fM[c(1:6)]   ] , rd.decs.coefs)
-        coefs.se.MY <- round( dat.row[,  vns.coef.se.ws.MY[c(1:6)]   ] , rd.decs.coefs)
+        coefs.se.BW <- round( dat.row[,  vns.coef.se.ws.BW[c(1:num.transfs)]   ] , rd.decs.coefs)
+        coefs.se.MBW <- round( dat.row[,  vns.coef.se.ws.MBW[c(1:num.transfs)]   ] , rd.decs.coefs)
+        coefs.se.ADG <- round( dat.row[,  vns.coef.se.ws.ADG[c(1:num.transfs)]   ] , rd.decs.coefs)
+        coefs.se.BW_fM <- round( dat.row[,  vns.coef.se.ws.BW_fM[c(1:num.transfs)]   ] , rd.decs.coefs)
+        coefs.se.MY <- round( dat.row[,  vns.coef.se.ws.MY[c(1:num.transfs)]   ] , rd.decs.coefs)
         
-        coefs.se.NDF <- round( dat.row[,  vns.coef.se.ws.NDF[c(1:6)]   ] , rd.decs.coefs)
-        coefs.se.ADF <- round( dat.row[,  vns.coef.se.ws.ADF[c(1:6)]   ] , rd.decs.coefs)
-        coefs.se.CP <- round( dat.row[,  vns.coef.se.ws.CP[c(1:6)]   ] , rd.decs.coefs)
-        coefs.se.EE <- round( dat.row[,  vns.coef.se.ws.EE[c(1:6)]   ] , rd.decs.coefs)
-        coefs.se.Ash <- round( dat.row[,  vns.coef.se.ws.Ash[c(1:6)]   ] , rd.decs.coefs)
-        coefs.se.ADL <- round( dat.row[,  vns.coef.se.ws.ADL[c(1:6)]   ] , rd.decs.coefs)
+        coefs.se.NDF <- round( dat.row[,  vns.coef.se.ws.NDF[c(1:num.transfs)]   ] , rd.decs.coefs)
+        coefs.se.ADF <- round( dat.row[,  vns.coef.se.ws.ADF[c(1:num.transfs)]   ] , rd.decs.coefs)
+        coefs.se.CP <- round( dat.row[,  vns.coef.se.ws.CP[c(1:num.transfs)]   ] , rd.decs.coefs)
+        coefs.se.EE <- round( dat.row[,  vns.coef.se.ws.EE[c(1:num.transfs)]   ] , rd.decs.coefs)
+        coefs.se.Ash <- round( dat.row[,  vns.coef.se.ws.Ash[c(1:num.transfs)]   ] , rd.decs.coefs)
+        coefs.se.ADL <- round( dat.row[,  vns.coef.se.ws.ADL[c(1:num.transfs)]   ] , rd.decs.coefs)
         
         
-        coefs.se.NDF.d <- round( dat.row[,  vns.coef.se.ws.NDF_Dig[c(1:6)]   ] , rd.decs.coefs)
-        coefs.se.OM.d <- round( dat.row[,  vns.coef.se.ws.OM_Dig[c(1:6)]   ] , rd.decs.coefs)
-        coefs.se.DM.d <- round( dat.row[,  vns.coef.se.ws.DM_Dig[c(1:6)]   ] , rd.decs.coefs)
+        coefs.se.NDF.d <- round( dat.row[,  vns.coef.se.ws.NDF_Dig[c(1:num.transfs)]   ] , rd.decs.coefs)
+        coefs.se.OM.d <- round( dat.row[,  vns.coef.se.ws.OM_Dig[c(1:num.transfs)]   ] , rd.decs.coefs)
+        coefs.se.DM.d <- round( dat.row[,  vns.coef.se.ws.DM_Dig[c(1:num.transfs)]   ] , rd.decs.coefs)
         
         
         # EXTRACT SIGNIFICANCE BY VARIABLE CATEGORY
         intercept.sign <- dat.row[,vn.coef.sign.ws.intercept] 
         offset.sign <-  dat.row[,vn.coef.sign.ws.offset ] 
         
-        coefs.sign.BW <- dat.row[,  vns.coef.sign.ws.BW[c(1:6)]   ] 
-        coefs.sign.MBW <- dat.row[,  vns.coef.sign.ws.MBW[c(1:6)]   ] 
-        coefs.sign.ADG <-  dat.row[,  vns.coef.sign.ws.ADG[c(1:6)]   ] 
-         coefs.sign.BW_fM <-  dat.row[,  vns.coef.sign.ws.BW_frac_Mat[c(1:6)]   ] 
-        coefs.sign.MY <- dat.row[,  vns.coef.sign.ws.MY[c(1:6)]   ] 
+        coef.sign.GRAZ <- dat.row[,  vn.coef.sign.ws.GRAZ  ] 
         
-        coefs.sign.NDF <- dat.row[,  vns.coef.sign.ws.NDF[c(1:6)]   ] 
-        coefs.sign.ADF <- dat.row[,  vns.coef.sign.ws.ADF[c(1:6)]   ] 
-        coefs.sign.CP <- dat.row[,  vns.coef.sign.ws.CP[c(1:6)]   ] 
-        coefs.sign.EE <-  dat.row[,  vns.coef.sign.ws.EE[c(1:6)]   ] 
-        coefs.sign.Ash <- dat.row[,  vns.coef.sign.ws.Ash[c(1:6)]   ] 
-        coefs.sign.ADL <-  dat.row[,  vns.coef.sign.ws.ADL[c(1:6)]   ] 
+        coefs.sign.BW <- dat.row[,  vns.coef.sign.ws.BW[c(1:num.transfs)]   ] 
+        coefs.sign.MBW <- dat.row[,  vns.coef.sign.ws.MBW[c(1:num.transfs)]   ] 
+        coefs.sign.ADG <-  dat.row[,  vns.coef.sign.ws.ADG[c(1:num.transfs)]   ] 
+         coefs.sign.BW_fM <-  dat.row[,  vns.coef.sign.ws.BW_frac_Mat[c(1:num.transfs)]   ] 
+        coefs.sign.MY <- dat.row[,  vns.coef.sign.ws.MY[c(1:num.transfs)]   ] 
+        
+        coefs.sign.NDF <- dat.row[,  vns.coef.sign.ws.NDF[c(1:num.transfs)]   ] 
+        coefs.sign.ADF <- dat.row[,  vns.coef.sign.ws.ADF[c(1:num.transfs)]   ] 
+        coefs.sign.CP <- dat.row[,  vns.coef.sign.ws.CP[c(1:num.transfs)]   ] 
+        coefs.sign.EE <-  dat.row[,  vns.coef.sign.ws.EE[c(1:num.transfs)]   ] 
+        coefs.sign.Ash <- dat.row[,  vns.coef.sign.ws.Ash[c(1:num.transfs)]   ] 
+        coefs.sign.ADL <-  dat.row[,  vns.coef.sign.ws.ADL[c(1:num.transfs)]   ] 
         
         
-        coefs.sign.NDF.d <-  dat.row[,  vns.coef.sign.ws.NDF_Dig[c(1:6)]   ] 
-        coefs.sign.OM.d <- dat.row[,  vns.coef.sign.ws.OM_Dig[c(1:6)]   ]
-        coefs.sign.DM.d <- dat.row[,  vns.coef.sign.ws.DM_Dig[c(1:6)]   ] 
+        coefs.sign.NDF.d <-  dat.row[,  vns.coef.sign.ws.NDF_Dig[c(1:num.transfs)]   ] 
+        coefs.sign.OM.d <- dat.row[,  vns.coef.sign.ws.OM_Dig[c(1:num.transfs)]   ]
+        coefs.sign.DM.d <- dat.row[,  vns.coef.sign.ws.DM_Dig[c(1:num.transfs)]   ] 
         
         
         # Standard error of coefficients
@@ -242,8 +241,8 @@ for ( r in 1 : 3){  # Rankings among tier (1 to 3)
           
         
     
-        num.transfs <- 6
-
+        
+        form.GRAZ <- coef.GRAZ
         forms.BW <- coefs.BW
         forms.BW_fM <- coefs.BW_fM
         forms.MBW <- coefs.MBW
@@ -262,10 +261,12 @@ for ( r in 1 : 3){  # Rankings among tier (1 to 3)
         forms.OM.d <- coefs.OM.d
         forms.DM.d <- coefs.DM.d
         
-        cl.brck <- ') '  ; op.brck <- ' ('
+        cl.brck <- ') '  ; op.brck <- '('
         
+        if (  !is.na( form.GRAZ ) ) {    form.GRAZ <- str_c( form.GRAZ ,   op.brck , coef.se.GRAZ , cl.brck ,   gen.var.alias( GRAZ.var )  )    }   
+      
         
-for (v in 1 : num.transfs ){  if (  is.na( coefs.BW[v] ) ) {   next } else {  forms.BW[v] <- str_c( coefs.BW[v] ,   op.brck , coefs.se.BW[v] , cl.brck ,   gen.var.alias(all.BW.vars[v] )  )    }   }
+for (v in 1 : num.transfs ){  if (  is.na( coefs.BW[v] ) ) {   next } else {  forms.BW[v] <- str_c( coefs.BW[v] ,   op.brck , coefs.se.BW[v] , cl.brck ,   gen.var.alias(all.BW.vars[v]  )  )    }   }
 for (v in 1 : num.transfs ){  if (  is.na( coefs.MBW[v] ) ) {   next } else {  forms.MBW[v] <- str_c( coefs.MBW[v] ,  op.brck , coefs.se.MBW[v] , cl.brck ,   gen.var.alias(all.MBW.vars[v] )  )    }   }
 for (v in 1 : num.transfs ){  if (  is.na( coefs.BW_fM[v] ) ) {   next } else {  forms.BW_fM[v] <- str_c( coefs.BW_fM[v] ,   op.brck , coefs.se.BW_fM[v] , cl.brck ,   gen.var.alias(all.BW_frac_Mat.vars[v] )  )    }   }
 
@@ -284,6 +285,7 @@ for (v in 1 : num.transfs ){  if (  is.na( coefs.OM.d[v] ) ) {   next } else {  
 for (v in 1 : num.transfs ){  if (  is.na( coefs.DM.d[v] ) ) {   next } else {  forms.DM.d[v] <- str_c( coefs.DM.d[v] ,  op.brck , coefs.se.DM.d[v] , cl.brck ,   gen.var.alias(all.DM_digest.vars[v] )  )    }   }
 
 
+        # R form.GRAZ <- coef.GRAZ
         
         # Remove NA elements
         forms.BW <- forms.BW[ which( !is.na(forms.BW)  )    ]
@@ -320,6 +322,8 @@ for (v in 1 : num.transfs ){  if (  is.na( coefs.DM.d[v] ) ) {   next } else {  
           
           }
         
+  
+        if (  !is.na(form.GRAZ)  ) { if ( str_sub(form.GRAZ, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   form.GRAZ   )  } else { form.str <- str_c( form.str , space ,   form.GRAZ   )} }
         
         if (  any(!is.na(forms.BW))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   e   )  } else { form.str <- str_c( form.str , space ,   e   )} }}
         if (  any(!is.na(forms.BW_fM))  ) { for (e in forms.BW_fM){ if ( str_sub(e, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   e   )  } else { form.str <- str_c( form.str , space ,   e   )} }}
@@ -341,12 +345,17 @@ for (v in 1 : num.transfs ){  if (  is.na( coefs.DM.d[v] ) ) {   next } else {  
         if (  any(!is.na(forms.DM.d))  ) { for (e in forms.DM.d){ if ( str_sub(e, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   e   )  } else { form.str <- str_c( form.str , space ,   e   )} }}
         
         
+        dat.out[ r.count  , 'expmnt.samp.size'  ] <- dat.row[, 'Total.exp.sample']
         
-      
+        dat.out[ r.count  , 'treatment.samp.size'  ] <-dat.row[,'Total.trt.sample']
+        dat.out[ r.count  , 'animal.samp.size'  ] <- dat.row[, 'Total.animal.sample']
+  
+        dat.out[ r.count  , 'mod.class'  ] <- model.classes.labels[ mc ]
         dat.out[ r.count  , 'formula'  ] <- form.str 
         dat.out[ r.count   , 'ccc' ] <-    dat.row[,vn.ws.w.CCC]
         dat.out[ r.count   , 'r2' ] <-    dat.row[,vn.ws.w.R2] 
         dat.out[ r.count   , 'r2.ucb' ] <-    dat.row[,vn.R2.ucb ] 
+        dat.out[ r.count   , 'rmse' ] <-    dat.row[,vn.ws.w.RMSE] 
         dat.out[ r.count   , 'nrmse' ] <-    dat.row[,vn.ws.w.nRMSE] 
         
       if (FALSE){
@@ -466,16 +475,14 @@ for (v in 1 : num.transfs ){  if (  is.na( coefs.DM.d[v] ) ) {   next } else {  
     }}}}}}
 
 
-#nrow(dat.out)
-#colnames( dat.out)
-#View(dat.out)
+#  nrow(dat.out)
+#  colnames( dat.out)
+#  View(dat.out)
 
 
 write.xlsx(   dat.out
              , str_c(results.out.dir.bv.data, "results.summary.table.xlsx")
           
 )
-
-
 
 

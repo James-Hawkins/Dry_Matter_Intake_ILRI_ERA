@@ -261,8 +261,7 @@ print(' Creating validation plots ')
   sex <- sex.male[1] 
   
   gg.d.reg.out.bv.Bind.castr.male.all <- gen.gg.valid.data( species.cattle , breed  , 1 , sex )
-  
-  
+
   # FEMALE
   if ( n.sexes == 2 ){
     
@@ -284,17 +283,14 @@ print(' Creating validation plots ')
       
       sex <- sex.female 
       
-      gg.d.reg.out.bv.Bind.non.lact.female.all <- gen.gg.valid.data( species.cattle ,   breed , 3, sex)
+      gg.d.reg.out.bv.Bind.non.lact.female.all <- gen.gg.valid.data( species.cattle ,   breed , 2, sex)
       
     }
     
     
   }
   
-  
-  
-  
-  
+
   # Crossbred( breed.cbred )
   if (  n.breeds == 2  ){
   
@@ -343,6 +339,8 @@ print(' Creating validation plots ')
 
   
 } # Data frame tabulation 
+
+
 
 
 {

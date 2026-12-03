@@ -30,9 +30,6 @@ separator <<- ' + '
 
 # Global variable names
 # Bovines
-gg.x.label.cattle.lo.ndf <<- 'Low NDF'
-gg.x.label.cattle.hi.ndf <<- 'High NDF'
-
 
 
 # Labels for sample sizes
@@ -41,17 +38,6 @@ lab.total.treatment.sample <<- 'n'
 lab.total.animal.sample <<- 'N'
 
 
-ndf.lev.lo <<- 'low'
-ndf.lev.hi <<- 'hi'
-
-ndf.lev.lo.lab <<- 'Low NDF'
-ndf.lev.hi.lab <<- 'High NDF'
-
-ndf.thresh.sheep <<- 385
-ndf.thresh.goat <<- 420
-
-ndf.thresh.cattle.bos.ind <<- 550
-ndf.thresh.cattle.exot <<- 515
 
 
 # Sets
@@ -83,7 +69,7 @@ unique.stages.cond <<- c( 'Growing' , 'Mature')
 
 
 breed.types <<- c(1,2)
-breed.type.labels.bv <<- c('Bos indicus' , 'Exotic/cross')
+breed.type.labels.bv <<- c('Bos indicus' , 'Exotic')
 
 # Production systems
 prod.sys.sint <<- "s.int"
@@ -106,7 +92,9 @@ breed.labels <<- c('Bos indicus', 'Exotic/cross')
 
 # Model levels
 model.class.GBR <<- 1 ; model.class.ME <<- 2
+model.classes.labels <<- c('Gradient boosted' , 'Mixed effects')
 
+phys.levs <<- c(1,2)
 
 
 #if (merge.sexes) { sex.male <- c(sex.male , sex.female)}
@@ -118,9 +106,10 @@ mod.tier.1 <<- c(1:3)
 mod.tier.2 <<- c(4:6)
 mod.tier.3 <<- c(7:9)
 
-tier.label.1 <<- 'Animal only\n' ;   tier.label.2 <<- 'Animal + Diet\nchemical comp.'  ;   tier.label.3 <<- 'Animal + transformed\nDCC+ digestibility'
+tier.label.1 <<- 'Animal\n' ;   tier.label.2 <<- 'Animal & diet\ncomposition'  ;   tier.label.3 <<- 'Animal & diet\ncomp. transformations'
 
 
+pred.var.GRAZ <<-  'is.extensive' 
 pred.var.BW <<-   'bw_kg'
 pred.var.MBW <<-   'Met_bw_kg'
 pred.var.BW.fM <<-   'BW_frac_Mat'
@@ -156,25 +145,25 @@ y.var.reg <<- y.var[2]
 
 
 v.list.DV <<- c( y.var.reg )
-v.list.BW<<- c('dummy' , 'bw_kg' )   
-v.list.MBW<<- c('dummy' , 'Met_bw_kg')   
-v.list.BW.fM  <<- c('dummy' , 'BW_frac_Mat')
+v.list.BW<<- c('bw_kg' )   
+v.list.MBW<<- c( 'Met_bw_kg')   
+v.list.BW.fM  <<- c( 'BW_frac_Mat')
 
 
-v.list.ADG <<- c('dummy' , pred.var.ADG) 
-v.list.MY <<- c('dummy' , pred.var.MY ) 
-v.list.GES <<- c('dummy' , pred.var.GES  ) 
-v.list.CP <<- c('dummy' , pred.var.CP ) 
-v.list.NDF<<- c('dummy' , pred.var.NDF  ) 
-v.list.ADF<<- c('dummy' , pred.var.ADF ) 
-v.list.EE<<- c('dummy' ,  pred.var.EE )  
-v.list.Ash <<- c('dummy' , pred.var.Ash )  
-v.list.NDF.dig<<- c('dummy' , pred.var.NDF_Dig ) 
+v.list.ADG <<- c(pred.var.ADG) 
+v.list.MY <<- c( pred.var.MY ) 
+v.list.GES <<- c( pred.var.GES  ) 
+v.list.CP <<- c( pred.var.CP ) 
+v.list.NDF<<- c( pred.var.NDF  ) 
+v.list.ADF<<- c( pred.var.ADF ) 
+v.list.EE<<- c( pred.var.EE )  
+v.list.Ash <<- c( pred.var.Ash )  
+v.list.NDF.dig<<- c( pred.var.NDF_Dig ) 
 
-v.list.ADL <<- c('dummy' , pred.var.ADL ) 
-v.list.OM.dig <<- c('dummy' , pred.var.OM_Dig  ) 
-v.list.DM.dig <<- c('dummy' , pred.var.DM_Dig   ) 
-v.list.DM <<- c('dummy' , pred.var.DM  ) 
+v.list.ADL <<- c( pred.var.ADL ) 
+v.list.OM.dig <<- c( pred.var.OM_Dig  ) 
+v.list.DM.dig <<- c( pred.var.DM_Dig   ) 
+v.list.DM <<- c( pred.var.DM  ) 
 
 
 
@@ -220,10 +209,6 @@ suffx.mean.s <<- 'mean.s'
 
 
 
-ndf.levs <- c( ndf.lev.lo ,ndf.lev.hi )
-phys.levs <<- c(1 , 2)
-ndf.labs <- c( 'low NDF' ,'high NDF')
-
 
 species.lc.plural.labs <- c('sheep' , 'goats')
 
@@ -239,6 +224,7 @@ ol.rm.gr.goat.hi.ndf <<- FALSE
 
 
 rd.decs.R2 <<- 2
+rd.decs.RMSE <<- 1
 rd.decs.nRMSE <<- 1
 rd.decs.CCC <<- 2
 rd.decs.AIC <<- 0
@@ -246,8 +232,8 @@ rd.decs.VIF <<- 1
 
 rd.decs.int <<- 1
 rd.decs.offs <<- 1
-rd.decs.coefs <<- 1
-rd.decs.SEs <<- 1
+rd.decs.coefs <<- 2
+rd.decs.SEs <<- 2
 rd.decs.corr <<- 2
 
 
@@ -305,11 +291,13 @@ vn.best.global <<-  'is.best.global.model'
 # TEST dataset 
 vn.test.r2 <<- "R2" 
 vn.test.nrmse <<- "nRMSE" 
+vn.test.rmse <<- "RMSE" 
 vn.test.aic <<- "AIC" 
 vn.test.ccc <<- "CCC" 
 
 vn.test.w.r2 <<- "R2.weighted" 
 vn.test.w.nrmse <<- "nRMSE.weighted" 
+vn.test.w.rmse <<- "RMSE.weighted" 
 vn.test.w.aic <<- "AIC.weighted" 
 vn.test.w.ccc <<- "CCC.weighted" 
 
@@ -339,12 +327,14 @@ vn.coef.DM <<- "coef.DM"
 
 vn.best.hypar.w.R2 <<-'best.hypar.w.R2'
 vn.best.hypar.w.nRMSE <<-'best.hypar.w.nRMSE'
+vn.best.hypar.w.RMSE <<-'best.hypar.w.RMSE'
 vn.best.hypar.w.CCC <<-'best.hypar.w.CCC'
 vn.best.hypar.w.AIC <<-'best.hypar.w.AIC'
 
 
 vn.best.hypar.ucb.w.R2 <<-'best.hypar.ucb.w.R2'
 vn.best.hypar.ucb.w.nRMSE <<-'best.hypar.ucb.w.nRMSE'
+vn.best.hypar.ucb.w.RMSE <<-'best.hypar.ucb.w.RMSE'
 vn.best.hypar.ucb.w.CCC <<-'best.hypar.ucb.w.CCC'
 vn.best.hypar.ucb.w.AIC <<-'best.hypar.ucb.w.AIC'
 
@@ -355,12 +345,14 @@ vn.tier.rank <<- 'rank.among.tier'
 
 vn.best.tier.w.R2 <<-'best.tier.w.R2'
 vn.best.tier.w.nRMSE <<-'best.tier.w.nRMSE'
+vn.best.tier.w.RMSE <<-'best.tier.w.RMSE'
 vn.best.tier.w.CCC <<-'best.tier.w.CCC'
 vn.best.tier.w.AIC <<-'best.tier.w.AIC'
 
 
 vn.best.tier.w.R2.ucb <<-'best.tier.w.R2.ucb'
 vn.best.tier.w.nRMSE.ucb <<-'best.tier.w.nRMSE.ucb'
+vn.best.tier.w.RMSE.ucb <<-'best.tier.w.RMSE.ucb'
 vn.best.tier.w.CCC.ucb <<-'best.tier.w.CCC.ucb'
 vn.best.tier.w.AIC.ucb <<-'best.tier.w.AIC.ucb'
 
@@ -368,41 +360,49 @@ vn.best.tier.w.AIC.ucb <<-'best.tier.w.AIC.ucb'
 # Global best - best among all hyperparameters, formulae, and classes
 vn.best.global.w.R2 <<- 'best.global.w.R2'
 vn.best.global.w.nRMSE <<- 'best.global.w.nRMSE'
+vn.best.global.w.RMSE <<- 'best.global.w.RMSE'
 vn.best.global.w.CCC <<- 'best.global.w.CCC'
 vn.best.global.w.AIC <<- 'best.global.w.AIC'
 
 vn.best.global.w.R2.ucb <<- 'best.global.w.R2.ucb'
 vn.best.global.w.nRMSE.ucb <<-'best.global.w.nRMSE.ucb'
+vn.best.global.w.RMSE.ucb <<-'best.global.w.RMSE.ucb'
 vn.best.global.w.CCC.ucb <<-'best.global.w.CCC.ucb'
 vn.best.global.w.AIC.ucb <<- 'best.global.w.AIC.ucb'
 
 vn.R2.mean <<-'R2.mean'
+vn.RMSE.mean <<-'RMSE.mean'
 vn.nRMSE.mean <<-'nRMSE.mean'
 vn.CCC.mean <<-'CCC.mean'
 vn.AIC.mean <<-'AIC.mean'
 
 vn.R2.sd <<-'R2.sd'
+vn.RMSE.sd <<-'RMSE.sd'
 vn.nRMSE.sd <<-'nRMSE.sd'
 vn.CCC.sd <<-'CCC.sd'
 vn.AIC.sd <<- 'AIC.sd'
 
 vn.R2.ucb <<-'R2.ucb'
+vn.RMSE.ucb <<-'RMSE.ucb'
 vn.nRMSE.ucb <<-'nRMSE.ucb'
 vn.CCC.ucb <<-'CCC.ucb'
 vn.AIC.ucb <<-'AIC.ucb'
 
 vn.w.R2.mean <<-'w.R2.mean'
+vn.w.RMSE.mean <<-'w.RMSE.mean'
 vn.w.nRMSE.mean <<-'w.nRMSE.mean'
 vn.w.CCC.mean <<-'w.CCC.mean'
 vn.w.AIC.mean <<-'w.AIC.mean'
 
 vn.w.R2.sd <<-'w.R2.sd'
+vn.w.RMSE.sd <<-'w.RMSE.sd'
 vn.w.nRMSE.sd <<-'w.nRMSE.sd'
 vn.w.CCC.sd <<-'w.CCC.sd'
 vn.w.AIC.sd <<- 'w.AIC.sd'
 
 vn.w.R2.ucb.ur <<-'w.R2.ucb.ur'
 vn.w.R2.ucb <<-'w.R2.ucb'
+vn.w.RMSE.ucb <<-'w.RMSE.ucb'
 vn.w.nRMSE.ucb <<-'w.nRMSE.ucb'
 vn.w.CCC.ucb <<-'w.CCC.ucb'
 vn.w.AIC.ucb <<-'w.AIC.ucb'
@@ -441,11 +441,13 @@ vn.sd.coef.DM <<- 'sd.coef.DM'
 
 # Whole sample performance metrics
 vn.ws.R2 <<-'ws.R2'
+vn.ws.RMSE <<-'ws.RMSE'
 vn.ws.nRMSE <<-'ws.nRMSE'
 vn.ws.CCC <<-'ws.CCC'
 vn.ws.AIC <<-'ws.AIC'
 
 vn.ws.w.R2 <<-'ws.w.R2'
+vn.ws.w.RMSE<<-'ws.w.RMSE'
 vn.ws.w.nRMSE<<-'ws.w.nRMSE'
 vn.ws.w.CCC <<-'ws.w.CCC'
 vn.ws.w.AIC <<-'ws.w.AIC'
@@ -528,6 +530,7 @@ vn.coef.ws.intercept <<- 'ws.coef.intercept'
 vn.coef.ws.offset <<- 'ws.coef.offset'
 vn.coef.ws.offset.plus.intercept <<- 'ws.coef.offset.plus.intercept'
 
+vn.coef.ws.GRAZ <<- 'ws.coef.GRAZ'
 
 vn.coef.ws.bw <<- 'ws.coef.bw_kg'
 vn.coef.ws.bw.e25 <<- 'ws.coef.bw_kg.e25'
@@ -666,6 +669,8 @@ vn.coef.ws.DM.log <<- 'ws.coef.DM_digest.log'
 # Variable names -- coefficient standard errors 
 vn.coef.se.ws.intercept <<- 'ws.coef.se.intercept'
 vn.coef.se.ws.offset <<- 'ws.coef.se.offset'
+
+vn.coef.se.ws.GRAZ <<- 'ws.coef.se.GRAZ'
 
 vn.coef.se.ws.bw <<- 'ws.coef.se.bw_kg'
 vn.coef.se.ws.bw.e25 <<- 'ws.coef.se.bw_kg.e25'
@@ -813,6 +818,7 @@ vn.coef.se.ws.DM.log <<- 'ws.coef.se.DM.log'
 vn.coef.sign.ws.intercept <<- 'ws.coef.sign.intercept'
 vn.coef.sign.ws.offset <<- 'ws.coef.sign.offset'
 
+vn.coef.sign.ws.GRAZ <<- 'ws.coef.sign.GRAZ'
 
 vn.coef.sign.ws.bw <<- 'ws.coef.sign.bw_kg'
 vn.coef.sign.ws.bw.e25 <<- 'ws.coef.sign.bw_kg.e25'
@@ -959,6 +965,7 @@ vn.coef.sign.ws.DM.log <<- 'ws.coef.sign.DM.log'
 
 # Variance inflation factors
 vn.VIF.bw <<- 'vif.bw_kg'
+vn.VIF.GRAZ <<- 'vif.GRAZ'
 vn.VIF.mbw <<- 'vif.Met_bw_kg'
 vn.VIF.bw_fM <<- 'vif.BW_frac_Mat'
 vn.VIF.ADG <<- 'vif.ADG'
@@ -977,8 +984,11 @@ vn.VIF.DM <- 'vif.DM'
 
 
 
-# Coefficient estimates - boot strap
+# Coefficient estimates - BOOTSTRAP
+{
 vn.coef.bs.intercept <<- 'bs.coef.intercept'
+  
+vn.coef.bs.GRAZ <<- 'bs.coef.GRAZ'
 
 vn.coef.bs.bw <<- 'bs.coef.bw_kg'
 vn.coef.bs.bw.e25 <<- 'bs.coef.bw_kg.e25'
@@ -1078,13 +1088,13 @@ vn.coef.bs.NDF_Dig.cbd <<- 'bs.coef.NDF_digest.cbd'
 vn.coef.bs.NDF_Dig.log <<- 'bs.coef.NDF_digest.log'
 
 
-vn.coef.bs.ADL<<- 'bs.coef.Ash'
-vn.coef.bs.Ash.e25 <<- 'bs.coef.Ash_nutrition.e25'
-vn.coef.bs.Ash.sqt <<- 'bs.coef.Ash_nutrition.sqt'
-vn.coef.bs.Ash.e75 <<- 'bs.coef.Ash_nutrition.e75'
-vn.coef.bs.Ash.sqd <<- 'bs.coef.Ash_nutrition.sqd'
-vn.coef.bs.Ash.cbd <<- 'bs.coef.Ash_nutrition.cbd'
-vn.coef.bs.Ash.log <<- 'bs.coef.Ash_nutrition.log'
+vn.coef.bs.ADL <<- 'bs.coef.ADL'
+vn.coef.bs.ADL.e25 <<- 'bs.coef.ADL_nutrition.e25'
+vn.coef.bs.ADL.sqt <<- 'bs.coef.ADL_nutrition.sqt'
+vn.coef.bs.ADL.e75 <<- 'bs.coef.ADL_nutrition.e75'
+vn.coef.bs.ADL.sqd <<- 'bs.coef.ADL_nutrition.sqd'
+vn.coef.bs.ADL.cbd <<- 'bs.coef.ADL_nutrition.cbd'
+vn.coef.bs.ADL.log <<- 'bs.coef.ADL_nutrition.log'
 
 vn.coef.bs.DM_Dig <<- 'bs.coef.DM_digest'
 vn.coef.bs.DM_Dig.e25 <<- 'bs.coef.DM_digest.e25'
@@ -1109,6 +1119,144 @@ vn.coef.bs.DM.e75 <<- 'bs.coef.DM.e75'
 vn.coef.bs.DM.sqd <<- 'bs.coef.DM.sqd'
 vn.coef.bs.DM.cbd <<- 'bs.coef.DM.cbd'
 vn.coef.bs.DM.log <<- 'bs.coef.DM.log'
+}
+
+# Coefficient estimates - TEST DATASET
+{
+  vn.coef.train.intercept <<- 'train.coef.intercept'
+  
+  vn.coef.train.GRAZ <<- 'train.coef.GRAZ'
+  
+  vn.coef.train.bw <<- 'train.coef.bw_kg'
+  vn.coef.train.bw.e25 <<- 'train.coef.bw_kg.e25'
+  vn.coef.train.bw.sqt <<- 'train.coef.bw_kg.sqt'
+  vn.coef.train.bw.e75 <<- 'train.coef.bw_kg.e75'
+  vn.coef.train.bw.sqd <<- 'train.coef.bw_kg.sqd'
+  vn.coef.train.bw.cbd <<- 'train.coef.bw_kg.cbd'
+  vn.coef.train.bw.log <<- 'train.coef.bw_kg.log'
+  
+  vn.coef.train.mbw <<- 'train.coef.Met_bw_kg'
+  vn.coef.train.mbw.e25 <<- 'train.coef.Met_bw_kg.e25'
+  vn.coef.train.mbw.sqt <<- 'train.coef.Met_bw_kg.sqt'
+  vn.coef.train.mbw.e75 <<- 'train.coef.Met_bw_kg.e75'
+  vn.coef.train.mbw.sqd <<- 'train.coef.Met_bw_kg.sqd'
+  vn.coef.train.mbw.cbd <<- 'train.coef.Met_bw_kg.cbd'
+  vn.coef.train.mbw.log <<- 'train.coef.Met_bw_kg.log'
+  
+  vn.coef.train.bw_fM <<- 'train.coef.BW_frac_Mat'
+  vn.coef.train.bw_fM.e25 <<- 'train.coef.BW_frac_Mat.e25'
+  vn.coef.train.bw_fM.sqt <<- 'train.coef.BW_frac_Mat.sqt'
+  vn.coef.train.bw_fM.e75 <<- 'train.coef.BW_frac_Mat.e75'
+  vn.coef.train.bw_fM.sqd <<- 'train.coef.BW_frac_Mat.sqd'
+  vn.coef.train.bw_fM.cbd <<- 'train.coef.BW_frac_Mat.cbd'
+  vn.coef.train.bw_fM.log <<- 'train.coef.BW_frac_Mat.log'
+  
+  
+  vn.coef.train.ADG <<- 'train.coef.adg_kg_day'
+  vn.coef.train.ADG.e25 <<- 'train.coef.adg_kg_day.e25'
+  vn.coef.train.ADG.sqt <<- 'train.coef.adg_kg_day.sqt'
+  vn.coef.train.ADG.e75 <<- 'train.coef.adg_kg_day.e75'
+  vn.coef.train.ADG.sqd <<- 'train.coef.adg_kg_day.sqd'
+  vn.coef.train.ADG.cbd <<- 'train.coef.adg_kg_day.cbd'
+  vn.coef.train.ADG.log <<- 'train.coef.adg_kg_day.log'
+  
+  vn.coef.train.MY <<- 'train.coef.milk_kg_day'  
+  vn.coef.train.MY.e25 <<- 'train.coef.milk_kg_day.e25'
+  vn.coef.train.MY.sqt <<- 'train.coef.milk_kg_day.sqt'
+  vn.coef.train.MY.e75 <<- 'train.coef.milk_kg_day.e75'
+  vn.coef.train.MY.sqd <<- 'train.coef.milk_kg_day.sqd'
+  vn.coef.train.MY.cbd <<- 'train.coef.milk_kg_day.cbd'
+  vn.coef.train.MY.log <<- 'train.coef.milk_kg_day.log'
+  
+  vn.coef.train.GES <<- 'train.coef.is_gestating'  
+  vn.coef.train.GES.e25 <<- 'train.coef.is_gestating.e25'
+  vn.coef.train.GES.sqt <<- 'train.coef.is_gestating.sqt'
+  vn.coef.train.GES.e75 <<- 'train.coef.is_gestating.e75'
+  vn.coef.train.GES.sqd <<- 'train.coef.is_gestating.sqd'
+  vn.coef.train.GES.cbd <<- 'train.coef.is_gestating.cbd'
+  vn.coef.train.GES.log <<- 'train.coef.is_gestating.log'
+  
+  vn.coef.train.NDF <<- 'train.coef.NDF'
+  vn.coef.train.NDF.e25 <<- 'train.coef.NDF.e25'
+  vn.coef.train.NDF.sqt <<- 'train.coef.NDF.sqt'
+  vn.coef.train.NDF.e75 <<- 'train.coef.NDF.e75'
+  vn.coef.train.NDF.sqd <<- 'train.coef.NDF.sqd'
+  vn.coef.train.NDF.cbd <<- 'train.coef.NDF.cbd'
+  vn.coef.train.NDF.log <<- 'train.coef.NDF.log'
+  
+  vn.coef.train.ADF <<- 'train.coef.ADF'
+  vn.coef.train.ADF.e25 <<- 'train.coef.ADF.e25'
+  vn.coef.train.ADF.sqt <<- 'train.coef.ADF.sqt'
+  vn.coef.train.ADF.e75 <<- 'train.coef.ADF.e75'
+  vn.coef.train.ADF.sqd <<- 'train.coef.ADF.sqd'
+  vn.coef.train.ADF.cbd <<- 'train.coef.ADF.cbd'
+  vn.coef.train.ADF.log <<- 'train.coef.ADF.log'
+  
+  vn.coef.train.CP <<- 'train.coef.CP'
+  vn.coef.train.CP.e25 <<- 'train.coef.CP_nutrition.e25'
+  vn.coef.train.CP.sqt <<- 'train.coef.CP_nutrition.sqt'
+  vn.coef.train.CP.e75 <<- 'train.coef.CP_nutrition.e75'
+  vn.coef.train.CP.sqd <<- 'train.coef.CP_nutrition.sqd'
+  vn.coef.train.CP.cbd <<- 'train.coef.CP_nutrition.cbd'
+  vn.coef.train.CP.log <<- 'train.coef.CP_nutrition.log'
+  
+  vn.coef.train.EE <<- 'train.coef.EE'
+  vn.coef.train.EE.e25 <<- 'train.coef.EE_nutrition.e25'
+  vn.coef.train.EE.sqt <<- 'train.coef.EE_nutrition.sqt'
+  vn.coef.train.EE.e75 <<- 'train.coef.EE_nutrition.e75'
+  vn.coef.train.EE.sqd <<- 'train.coef.EE_nutrition.sqd'
+  vn.coef.train.EE.cbd <<- 'train.coef.EE_nutrition.cbd'
+  vn.coef.train.EE.log <<- 'train.coef.EE_nutrition.log'
+  
+  vn.coef.train.Ash <<- 'train.coef.Ash'
+  vn.coef.train.Ash.e25 <<- 'train.coef.Ash_nutrition.e25'
+  vn.coef.train.Ash.sqt <<- 'train.coef.Ash_nutrition.sqt'
+  vn.coef.train.Ash.e75 <<- 'train.coef.Ash_nutrition.e75'
+  vn.coef.train.Ash.sqd <<- 'train.coef.Ash_nutrition.sqd'
+  vn.coef.train.Ash.cbd <<- 'train.coef.Ash_nutrition.cbd'
+  vn.coef.train.Ash.log <<- 'train.coef.Ash_nutrition.log'
+  
+  vn.coef.train.NDF_Dig <<- 'train.coef.NDF_digest'
+  vn.coef.train.NDF_Dig.e25 <<- 'train.coef.NDF_digest.e25'
+  vn.coef.train.NDF_Dig.sqt <<- 'train.coef.NDF_digest.sqt'
+  vn.coef.train.NDF_Dig.e75 <<- 'train.coef.NDF_digest.e75'
+  vn.coef.train.NDF_Dig.sqd <<- 'train.coef.NDF_digest.sqd'
+  vn.coef.train.NDF_Dig.cbd <<- 'train.coef.NDF_digest.cbd'
+  vn.coef.train.NDF_Dig.log <<- 'train.coef.NDF_digest.log'
+  
+  
+  vn.coef.train.ADL <<- 'train.coef.ADL'
+  vn.coef.train.ADL.e25 <<- 'train.coef.ADL_nutrition.e25'
+  vn.coef.train.ADL.sqt <<- 'train.coef.ADL_nutrition.sqt'
+  vn.coef.train.ADL.e75 <<- 'train.coef.ADL_nutrition.e75'
+  vn.coef.train.ADL.sqd <<- 'train.coef.ADL_nutrition.sqd'
+  vn.coef.train.ADL.cbd <<- 'train.coef.ADL_nutrition.cbd'
+  vn.coef.train.ADL.log <<- 'train.coef.ADL_nutrition.log'
+  
+  vn.coef.train.DM_Dig <<- 'train.coef.DM_digest'
+  vn.coef.train.DM_Dig.e25 <<- 'train.coef.DM_digest.e25'
+  vn.coef.train.DM_Dig.sqt <<- 'train.coef.DM_digest.sqt'
+  vn.coef.train.DM_Dig.e75 <<- 'train.coef.DM_digest.e75'
+  vn.coef.train.DM_Dig.sqd <<- 'train.coef.DM_digest.sqd'
+  vn.coef.train.DM_Dig.cbd <<- 'train.coef.DM_digest.cbd'
+  vn.coef.train.DM_Dig.log <<- 'train.coef.DM_digest.log'
+  
+  vn.coef.train.OM_Dig <<- 'train.coef.OM_digest'
+  vn.coef.train.OM_Dig.e25 <<- 'train.coef.OM_digest.e25'
+  vn.coef.train.OM_Dig.sqt <<- 'train.coef.OM_digest.sqt'
+  vn.coef.train.OM_Dig.e75 <<- 'train.coef.OM_digest.e75'
+  vn.coef.train.OM_Dig.sqd <<- 'train.coef.OM_digest.sqd'
+  vn.coef.train.OM_Dig.cbd <<- 'train.coef.OM_digest.cbd'
+  vn.coef.train.OM_Dig.log <<- 'train.coef.OM_digest.log'
+  
+  vn.coef.train.DM <<- 'train.coef.DM'
+  vn.coef.train.DM.e25 <<- 'train.coef.DM.e25'
+  vn.coef.train.DM.sqt <<- 'train.coef.DM.sqt'
+  vn.coef.train.DM.e75 <<- 'train.coef.DM.e75'
+  vn.coef.train.DM.sqd <<- 'train.coef.DM.sqd'
+  vn.coef.train.DM.cbd <<- 'train.coef.DM.cbd'
+  vn.coef.train.DM.log <<- 'train.coef.DM.log'
+}
 
 
 # Fold conditioning

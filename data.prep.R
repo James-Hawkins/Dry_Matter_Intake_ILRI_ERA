@@ -17,7 +17,7 @@ d.raw <<- read_excel(
     # parent.dir ,
          
     #  'Master_ERA_data_2.0.xlsx'   # - My version
-    "Master_ERA_data_2.0_Sisay+Final_Update_Sep2.xlsx"  # - Sisay's version
+    "Master_ERA_data_2.0_Sisay_Dec2.xlsx"  # - Sisay's version
          
          )
                  , sheet = 'feed_intake_raw' 
@@ -135,27 +135,7 @@ d[ d$bw_kg < 20 & !is.na(d$bw_kg) , 'is.lt.20.kg'] <- TRUE
 d[ d$bw_kg >= 20 & !is.na(d$bw_kg) , 'is.lt.20.kg'] <- FALSE
 
 
-# Define NDF levels
-#d$ndf.level <- NA
 
-# Sheep
-#d[ !is.na(d$NDF_nutrition) & d$Species == species.sheep & d$NDF_nutrition <= ndf.thresh.sheep, 'ndf.level'] <- ndf.lev.lo
-#d[ !is.na(d$NDF_nutrition) & d$Species == species.sheep & d$NDF_nutrition > ndf.thresh.sheep, 'ndf.level'] <- ndf.lev.hi
-
-# Goats
-#d[ !is.na(d$NDF_nutrition) & d$Species == species.goat & d$NDF_nutrition <= ndf.thresh.goat , 'ndf.level'] <- ndf.lev.lo
-#d[ !is.na(d$NDF_nutrition) & d$Species == species.goat & d$NDF_nutrition > ndf.thresh.goat, 'ndf.level'] <- ndf.lev.hi
-
-
-
-
-# BOVINES
-#mean( d[   d$breed.type == breed.indig & d$Species == species.cattle &  !is.na(d$NDF_nutrition) , 'NDF_nutrition']  )  
-#mean( d[   d$breed.type == breed.cbred & d$Species == species.cattle & !is.na(d$NDF_nutrition)  , 'NDF_nutrition']  )  
-
-
-#median( d[   d$breed.type == breed.indig & d$Species == species.cattle &  !is.na(d$NDF_nutrition) , 'NDF_nutrition']  )  
-#median( d[   d$breed.type == breed.cbred & d$Species == species.cattle & !is.na(d$NDF_nutrition)  , 'NDF_nutrition']  )  
 
 
 
@@ -163,9 +143,9 @@ d[ d$bw_kg >= 20 & !is.na(d$bw_kg) , 'is.lt.20.kg'] <- FALSE
 unq.prod.sys <- na.omit((unique( d$production.system )))
 
 
-d[!is.na(d$Breed.type.cattle  ) &  d$Species == species.cattle & d$production.system == unq.prod.sys[1]  & !is.na(d$production.system)  , 'prod.sys'] <- prod.sys.sint
-d[!is.na(d$Breed.type.cattle  ) &  d$Species == species.cattle & d$production.system == unq.prod.sys[2]  & !is.na(d$production.system)  , 'prod.sys'] <- prod.sys.ext
-d[!is.na(d$Breed.type.cattle  ) &  d$Species == species.cattle & d$production.system == unq.prod.sys[3]  & !is.na(d$production.system)  , 'prod.sys'] <- prod.sys.ext
+d[!is.na(d$Breed.type.cattle  ) &  d$Species == species.cattle & d$production.system.reported == "intensive"  & !is.na(d$production.system.reported)  , 'prod.sys'] <- prod.sys.sint
+d[!is.na(d$Breed.type.cattle  ) &  d$Species == species.cattle & d$production.system.reported == "semi.intensive"  & !is.na(d$production.system.reported)  , 'prod.sys'] <- prod.sys.ext
+d[!is.na(d$Breed.type.cattle  ) &  d$Species == species.cattle & d$production.system.reported == "extensive"  & !is.na(d$production.system.reported)  , 'prod.sys'] <- prod.sys.ext
 
 
 d[  d$prod.sys == prod.sys.ext & !is.na( d$prod.sys )  ,'is.extensive'] <- 1
@@ -178,39 +158,6 @@ d[  d$prod.sys == prod.sys.sint & !is.na( d$prod.sys ) ,'is.extensive'] <- 0
 unique.b.codes <- unique( d[d$Species == species.cattle & !is.na(d$NDF_nutrition), 'B.Code'  ] ) 
 
 
-
-
-
-
-for ( b.code in unique.b.codes   ){
-  
-  # test: b.code <- unique.b.codes[1]
-  
-  mean.NDF <- mean( d[ !is.na(d$NDF_nutrition) & d$B.Code == b.code  , 'NDF_nutrition'] )
-
-  breed <- d[!is.na(d$NDF_nutrition) & d$B.Code == b.code  , 'breed.type' ][1] 
-  
-  if ( breed == breed.indig ) { ndf.threshold <-  ndf.thresh.cattle.bos.ind }
-  if ( breed == breed.cbred ) { ndf.threshold <-  ndf.thresh.cattle.exot }
-  
-  if ( mean.NDF <= ndf.threshold) { 
-    
-    d[ d$B.Code == b.code  , 'ndf.level'] <- ndf.lev.lo
-    
-    } else if ( mean.NDF > ndf.threshold ) { 
-      
-      d[ d$B.Code == b.code  , 'ndf.level'] <- ndf.lev.hi
-      
-    }
-  
-  
-}
-
-
-
-
-#d[ !is.na(d$NDF_nutrition) & d$Species == species.cattle & d$NDF_nutrition <= ndf.thresh.cattle , 'ndf.level'] <- ndf.lev.lo
-#d[ !is.na(d$NDF_nutrition) & d$Species == species.cattle & d$NDF_nutrition > ndf.thresh.cattle, 'ndf.level'] <- ndf.lev.hi
 
 
 unq.intake.units <- unique(d$feed_intake_unit)
@@ -343,7 +290,7 @@ d.reg.in[d.reg.in$OM_digest >100  & !is.na(d.reg.in$OM_digest) , 'OM_digest'] <-
   
   d.reg.in$Met_bw_kg <- d.reg.in$bw_kg ^ 0.75
   
-  pred.vars <- c( pred.vars ,  'Met_bw_kg' , 'BW_frac_Mat')
+  pred.vars <- unique( c( pred.vars ,  'Met_bw_kg' , 'BW_frac_Mat') )
   
 
   for (v in all.vars){
@@ -373,53 +320,53 @@ d.reg.in[d.reg.in$OM_digest >100  & !is.na(d.reg.in$OM_digest) , 'OM_digest'] <-
     new.var.DV <- str_c( v.list.DV[1] ,s )
     v.list.DV <- append( v.list.DV , new.var.DV )
     
-    new.var.BW <- str_c( v.list.BW[2] ,s )
+    new.var.BW <- str_c( v.list.BW[1] ,s )
     v.list.BW <- append(v.list.BW , new.var.BW )
     
-    new.var.MBW <- str_c( v.list.MBW[2] ,s )
-    v.list.MBW <- append( v.list.MBW, new.var.BW )
+    new.var.MBW <- str_c( v.list.MBW[1] ,s )
+    v.list.MBW <- append( v.list.MBW, new.var.MBW )
     
-    new.var.BW_fM <- str_c( v.list.BW.fM[2] ,s )
+    new.var.BW_fM <- str_c( v.list.BW.fM[1] ,s )
     v.list.BW.fM <- append( v.list.BW.fM, new.var.BW_fM)
     
-    new.var.ADG <- str_c( v.list.ADG[2] ,s )
+    new.var.ADG <- str_c( v.list.ADG[1] ,s )
     v.list.ADG <- append(v.list.ADG , new.var.ADG )
     
-    new.var.MY <- str_c( v.list.MY[2] ,s )
+    new.var.MY <- str_c( v.list.MY[1] ,s )
     v.list.MY <- append(v.list.MY , new.var.MY )
     
-    new.var.GES <- str_c( v.list.GES[2] ,s )
+    new.var.GES <- str_c( v.list.GES[1] ,s )
     v.list.GES <- append(v.list.GES , new.var.GES )
     
-    new.var.CP <- str_c( v.list.CP[2] ,s )
+    new.var.CP <- str_c( v.list.CP[1] ,s )
     v.list.CP <- append(v.list.CP , new.var.CP)
     
-    new.var.NDF <- str_c( v.list.NDF[2] ,s )
+    new.var.NDF <- str_c( v.list.NDF[1] ,s )
     v.list.NDF <- append(v.list.NDF , new.var.NDF )
     
-    new.var.ADF <- str_c( v.list.ADF[2] ,s )
+    new.var.ADF <- str_c( v.list.ADF[1] ,s )
     v.list.ADF <- append(v.list.ADF , new.var.ADF )
     
-    new.var.EE <- str_c( v.list.EE[2] ,s )
+    new.var.EE <- str_c( v.list.EE[1] ,s )
     v.list.EE <- append(v.list.EE , new.var.EE )
     
-    new.var.ASH <- str_c( v.list.Ash[2] ,s )
+    new.var.ASH <- str_c( v.list.Ash[1] ,s )
     v.list.Ash <- append(v.list.Ash , new.var.ASH )
     
-    new.var.NDF.dig <- str_c( v.list.NDF.dig[2] ,s )
+    new.var.NDF.dig <- str_c( v.list.NDF.dig[1] ,s )
     v.list.NDF.dig <- append(v.list.NDF.dig , new.var.NDF.dig  )
     
 
-    new.var.ADL<- str_c( v.list.ADL[2] ,s )
+    new.var.ADL<- str_c( v.list.ADL[1] ,s )
     v.list.ADL <- append(v.list.ADL , new.var.ADL )
     
-    new.var.OM.dig <- str_c( v.list.OM.dig[2] ,s )
+    new.var.OM.dig <- str_c( v.list.OM.dig[1] ,s )
     v.list.OM.dig <- append(v.list.OM.dig , new.var.OM.dig )
     
-    new.var.DM.dig <- str_c( v.list.DM.dig[2] ,s )
+    new.var.DM.dig <- str_c( v.list.DM.dig[1] ,s )
     v.list.DM.dig <- append(v.list.DM.dig , new.var.DM.dig )
     
-    new.var.DM <- str_c( v.list.DM[2] ,s )
+    new.var.DM <- str_c( v.list.DM[1] ,s )
     v.list.DM <- append(v.list.DM , new.var.DM )
     
     
@@ -500,8 +447,7 @@ d.reg.in[d.reg.in$OM_digest >100  & !is.na(d.reg.in$OM_digest) , 'OM_digest'] <-
   
   d.reg.in <- d.reg.in[  d.reg.in$bw_kg > 75 & !is.na(d.reg.in$bw_kg) ,  ]
   
- d.reg.in <- d.reg.in[  !is.na(d.reg.in$ndf.level) ,  ]
- 
+
  # Remove experiments where both (1) DMI is consumed while grazing, and (2) the marker method is not used
  d.reg.in <- d.reg.in[ 
    !( d.reg.in$`Feed.consumed.while.grazing?` == "yes"  

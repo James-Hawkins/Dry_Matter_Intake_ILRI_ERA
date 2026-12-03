@@ -35,7 +35,7 @@ fold.by.exp <<- TRUE
 
 
 # GBR compute SEs
-compute.GBR.SEs <<- TRUE; num.boostraps <<- 2  # Bootstraps must be sufficiently high, e.g. > 20
+compute.GBR.SEs <<- TRUE ; num.boostraps <<- 8  # Bootstraps must be sufficiently high, e.g. > 20
 
 # GBR report SEs in coefficients table (excel file)
 report.GBR.stability <<- FALSE
@@ -106,18 +106,9 @@ remove.outliers.residual.method <<- TRUE
 
 cutoff.ol.s.residual.method <<- 3.5 # Number of standard deviations in regression residual for which higher values get omitted from sample
 
-
-
-#' ordering
-#'  BW in kg
-#''feed_intake_kg_d'
-#' 'NDF_nutrition'
-#'  'CP_nutrition'
-#' 'adg_g_day'
-
-
 outlier.range.minimum.sr <<- c(
-5
+0
+,5
   , 0.4
   , 50
   ,80
@@ -132,7 +123,8 @@ outlier.range.minimum.sr <<- c(
 )
 
 outlier.range.maximum.sr <<- c(
-   120
+  1
+  , 120
   ,12
   , 900
   , 500
@@ -147,12 +139,13 @@ outlier.range.maximum.sr <<- c(
 )
 
 #' ordering
-vars.outlier.ranges
+#vars.outlier.ranges
 
 
 # Bovines
 outlier.range.minimum.bv <<- c(
-  5 #'  BW in kg
+  0
+  , 5 #'  BW in kg
   , 1.2 #''feed_intake_kg_d'
   , 50 #' 'NDF_nutrition'
   , 0.0 #'  'ADF_nutrition'
@@ -167,7 +160,8 @@ outlier.range.minimum.bv <<- c(
 )
 
 outlier.range.maximum.bv <<- c(
-  600
+  1
+  ,600
   ,25
   , 900
   ,  1750

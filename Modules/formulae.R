@@ -85,30 +85,30 @@ x.vars.reg  <- c(
   
   # TIER 2 - Diet chemical comp.
    , "NDF_nutrition" 
-  #  , "ADF_nutrition" 
-  #    ,"CP_nutrition"  
-  #   ,"EE_nutrition"  
-  #  ,"Ash_nutrition" 
-  #  , "ADL_nutrition" 
+    , "ADF_nutrition" 
+      ,"CP_nutrition"  
+     ,"EE_nutrition"  
+    ,"Ash_nutrition" 
+    , "ADL_nutrition" 
   
   
   # TIER 3 - Advanced diet chemical comp. + digestibilities
 
   # Digestibility values
   #  ,"NDF_digest"  
-    ,"OM_digest" 
+  #  ,"OM_digest" 
   # ,"DM_digest"
   
   
   # Transformations of main DCC variables
-   , "NDF_nutrition.e25" 
-     , "NDF_nutrition.sqt" 
-   , "NDF_nutrition.e75" 
-      , "NDF_nutrition.sqd" 
-     , "NDF_nutrition.cbd" 
-     , "NDF_nutrition.log" 
+  #  , "NDF_nutrition.e25" 
+  #     , "NDF_nutrition.sqt" 
+  #  , "NDF_nutrition.e75" 
+  #   , "NDF_nutrition.sqd" 
+  #  , "NDF_nutrition.cbd" 
+  #    , "NDF_nutrition.log" 
   
-     , "CP_nutrition.e25" 
+  # , "CP_nutrition.e25" 
   #   , "CP_nutrition.sqt" 
   #   , "CP_nutrition.e75" 
   #  , "CP_nutrition.sqd" 
@@ -129,7 +129,7 @@ x.vars.reg  <- c(
   #   , "EE_nutrition.cbd" 
   #   , "EE_nutrition.log" 
   
-     , "Ash_nutrition.e25" 
+  #  , "Ash_nutrition.e25" 
   #   , "Ash_nutrition.sqt" 
   #   , "Ash_nutrition.e75" 
   #   , "Ash_nutrition.sqd" 
@@ -265,60 +265,61 @@ AIC( scope.me)
 
 {
   
+
   # Bos indicus
   # MALE -  Castrated
-  GBR.mod.1.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~ bw_kg   )
-  GBR.mod.2.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~  bw_kg   + adg_kg_day  +  adg_kg_day.sqd   )
-  GBR.mod.3.bv.Bind.castr.male <- as.formula(  feed_intake_kg_d  ~  bw_kg   + adg_kg_day  +  adg_kg_day.sqd  + BW_frac_Mat   )
+  GBR.mod.1.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~ bw_kg.log + is.extensive   )
+  GBR.mod.2.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~  bw_kg   + adg_kg_day  +  adg_kg_day.log  + is.extensive )
+  GBR.mod.3.bv.Bind.castr.male <- as.formula(  feed_intake_kg_d  ~  bw_kg   + adg_kg_day  +  adg_kg_day.log  + BW_frac_Mat  + is.extensive )
   
-  GBR.mod.4.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd +  CP_nutrition  )
-  GBR.mod.5.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  Ash_nutrition   )
-  GBR.mod.6.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  NDF_nutrition )
+  GBR.mod.4.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd +  CP_nutrition + is.extensive)
+  GBR.mod.5.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  Ash_nutrition  + is.extensive )
+  GBR.mod.6.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  NDF_nutrition + is.extensive)
   
-  GBR.mod.7.bv.Bind.castr.male <- as.formula(  feed_intake_kg_d  ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd +   Ash_nutrition.cbd   )
-  GBR.mod.8.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~ bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  NDF_nutrition.cbd )
-  GBR.mod.9.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +   CP_nutrition.cbd)
+  GBR.mod.7.bv.Bind.castr.male <- as.formula(  feed_intake_kg_d  ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd +   Ash_nutrition.cbd  + is.extensive )
+  GBR.mod.8.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~ bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  NDF_nutrition.cbd + is.extensive)
+  GBR.mod.9.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +   CP_nutrition.cbd + is.extensive)
   
   # MALE -  Non-castrated
-  GBR.mod.1.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~ bw_kg     )
-  GBR.mod.2.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~  bw_kg   + adg_kg_day  +  adg_kg_day.sqd  )
-  GBR.mod.3.bv.Bind.non.castr.male <- as.formula(  feed_intake_kg_d  ~  bw_kg   + adg_kg_day  +  adg_kg_day.sqd  + BW_frac_Mat   )
+  GBR.mod.1.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~ bw_kg.log    + is.extensive )
+  GBR.mod.2.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~  bw_kg   + adg_kg_day  +  adg_kg_day.log  + is.extensive)
+  GBR.mod.3.bv.Bind.non.castr.male <- as.formula(  feed_intake_kg_d  ~  bw_kg   + adg_kg_day  +  adg_kg_day.sqd  + BW_frac_Mat  + is.extensive )
   
-  GBR.mod.4.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd   )
-  GBR.mod.5.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd     )
-  GBR.mod.6.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd   )
+  GBR.mod.4.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day.log  +  adg_kg_day.log  + is.extensive )
+  GBR.mod.5.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd    + is.extensive )
+  GBR.mod.6.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd   + is.extensive)
   
-  GBR.mod.7.bv.Bind.non.castr.male <- as.formula(  feed_intake_kg_d  ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd +   Ash_nutrition.cbd   )
-  GBR.mod.8.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d  ~ bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  NDF_nutrition.cbd )
-  GBR.mod.9.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +   CP_nutrition.cbd)
+  GBR.mod.7.bv.Bind.non.castr.male <- as.formula(  feed_intake_kg_d  ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd +   Ash_nutrition.cbd  + is.extensive )
+  GBR.mod.8.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d  ~ bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  NDF_nutrition.cbd  + is.extensive)
+  GBR.mod.9.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +   CP_nutrition.cbd + is.extensive)
   
   
   
   # FEMALE - lactating
-  GBR.mod.1.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~ BW_frac_Mat+ milk_prod_kg_d    )
-  GBR.mod.2.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~ BW_frac_Mat + Met_bw_kg + adg_kg_day  + milk_prod_kg_d  )
-  GBR.mod.3.bv.Bind.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat + Met_bw_kg + adg_kg_day  + milk_prod_kg_d  + adg_kg_day.sqd)
+  GBR.mod.1.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~ BW_frac_Mat+ milk_prod_kg_d.log    + is.extensive)
+  GBR.mod.2.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~ BW_frac_Mat + Met_bw_kg.log + adg_kg_day  + milk_prod_kg_d  + is.extensive)
+  GBR.mod.3.bv.Bind.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat + Met_bw_kg + adg_kg_day  + milk_prod_kg_d  + adg_kg_day.log + is.extensive )
   
-  GBR.mod.4.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day +   milk_prod_kg_d )
-  GBR.mod.5.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day  +  milk_prod_kg_d)
-  GBR.mod.6.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day +    milk_prod_kg_d)
+  GBR.mod.4.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day +   milk_prod_kg_d  + is.extensive + CP_nutrition )
+  GBR.mod.5.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day  +  milk_prod_kg_d  + is.extensive + NDF_nutrition)
+  GBR.mod.6.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day +    milk_prod_kg_d  + is.extensive + Ash_nutrition)
   
-  GBR.mod.7.bv.Bind.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat +  adg_kg_day + Ash_nutrition.cbd  + milk_prod_kg_d)
-  GBR.mod.8.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + EE_nutrition.cbd  + milk_prod_kg_d)
-  GBR.mod.9.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + NDF_nutrition.cbd +  milk_prod_kg_d)
+  GBR.mod.7.bv.Bind.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat +  adg_kg_day + Ash_nutrition.cbd  + milk_prod_kg_d + is.extensive)
+  GBR.mod.8.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + EE_nutrition.cbd  + milk_prod_kg_d + is.extensive)
+  GBR.mod.9.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + NDF_nutrition.cbd +  milk_prod_kg_d  + is.extensive)
   
   # FEMALE - non - lactating
-  GBR.mod.1.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~ BW_frac_Mat  )
-  GBR.mod.2.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~ BW_frac_Mat + Met_bw_kg + adg_kg_day   )
-  GBR.mod.3.bv.Bind.non.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat + Met_bw_kg + adg_kg_day + adg_kg_day.sqd)
+  GBR.mod.1.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~ BW_frac_Mat.log + is.extensive )
+  GBR.mod.2.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~ BW_frac_Mat.log + Met_bw_kg + adg_kg_day  + is.extensive )
+  GBR.mod.3.bv.Bind.non.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat + Met_bw_kg + adg_kg_day + adg_kg_day.log   + is.extensive) 
   
-  GBR.mod.4.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  NDF_nutrition )
-  GBR.mod.5.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  CP_nutrition  )
-  GBR.mod.6.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  CP_nutrition.e25 )
+  GBR.mod.4.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  NDF_nutrition + is.extensive)
+  GBR.mod.5.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  CP_nutrition  + is.extensive)
+  GBR.mod.6.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  CP_nutrition.e25 + is.extensive)
   
-  GBR.mod.7.bv.Bind.non.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat +  adg_kg_day + OM_digest )
-  GBR.mod.8.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + NDF_nutrition.cbd  )
-  GBR.mod.9.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + CP_nutrition.e25 )
+  GBR.mod.7.bv.Bind.non.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat +  adg_kg_day + OM_digest  + is.extensive)
+  GBR.mod.8.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + NDF_nutrition.cbd + is.extensive )
+  GBR.mod.9.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + CP_nutrition.e25  + is.extensive)
   
   
   # Crossbreds
@@ -383,58 +384,58 @@ AIC( scope.me)
     
     # Bos indicus
     # MALE -  Castrated
-    ME.mod.1.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~ bw_kg   )
-    ME.mod.2.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~  bw_kg   + adg_kg_day  +  adg_kg_day.sqd )
-    ME.mod.3.bv.Bind.castr.male <- as.formula(  feed_intake_kg_d  ~  bw_kg   + adg_kg_day  +  adg_kg_day.sqd  + BW_frac_Mat  )
+    ME.mod.1.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~ bw_kg.log  + is.extensive )
+    ME.mod.2.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~  bw_kg.log   + adg_kg_day  +  adg_kg_day.sqd + is.extensive)
+    ME.mod.3.bv.Bind.castr.male <- as.formula(  feed_intake_kg_d  ~  bw_kg.log   + adg_kg_day  +  adg_kg_day.sqd  + BW_frac_Mat  + is.extensive)
     
-    ME.mod.4.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd   )
-    ME.mod.5.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd   )
-    ME.mod.6.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd   )
+    ME.mod.4.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg.log  + adg_kg_day  +  adg_kg_day.sqd   + is.extensive)
+    ME.mod.5.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg.log  + adg_kg_day  +  adg_kg_day.sqd  + is.extensive )
+    ME.mod.6.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd  + is.extensive )
     
-    ME.mod.7.bv.Bind.castr.male <- as.formula(  feed_intake_kg_d  ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd +   Ash_nutrition.cbd   )
-    ME.mod.8.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~ bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  NDF_nutrition.cbd )
-    ME.mod.9.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +   CP_nutrition.cbd)
+    ME.mod.7.bv.Bind.castr.male <- as.formula(  feed_intake_kg_d  ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd +   Ash_nutrition.cbd  + is.extensive )
+    ME.mod.8.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~ bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  NDF_nutrition.cbd + is.extensive)
+    ME.mod.9.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +   CP_nutrition.cbd + is.extensive)
     
     # MALE -  Non-castrated
-    ME.mod.1.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~ bw_kg   )
-    ME.mod.2.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~  bw_kg   + adg_kg_day  +  adg_kg_day.sqd )
-    ME.mod.3.bv.Bind.non.castr.male <- as.formula(  feed_intake_kg_d  ~  bw_kg   + adg_kg_day  +  adg_kg_day.sqd  + BW_frac_Mat  )
+    ME.mod.1.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~ bw_kg  + is.extensive )
+    ME.mod.2.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~  bw_kg   + adg_kg_day  +  adg_kg_day.sqd + is.extensive)
+    ME.mod.3.bv.Bind.non.castr.male <- as.formula(  feed_intake_kg_d  ~  bw_kg   + adg_kg_day  +  adg_kg_day.sqd  + BW_frac_Mat  + is.extensive)
     
-    ME.mod.4.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd  )
-    ME.mod.5.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd     )
-    ME.mod.6.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd   )
+    ME.mod.4.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd  + is.extensive)
+    ME.mod.5.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd   + is.extensive  )
+    ME.mod.6.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd  + is.extensive )
     
-    ME.mod.7.bv.Bind.non.castr.male <- as.formula(  feed_intake_kg_d  ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd +   Ash_nutrition.cbd   )
-    ME.mod.8.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d  ~ bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  NDF_nutrition.cbd )
-    ME.mod.9.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +   CP_nutrition.cbd)
+    ME.mod.7.bv.Bind.non.castr.male <- as.formula(  feed_intake_kg_d  ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd +   Ash_nutrition.cbd + is.extensive  )
+    ME.mod.8.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d  ~ bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  NDF_nutrition.cbd + is.extensive)
+    ME.mod.9.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +   CP_nutrition.cbd+ is.extensive)
     
     
     
     # FEMALE - lactating
-    ME.mod.1.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~ BW_frac_Mat+ milk_prod_kg_d  )
-    ME.mod.2.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~ BW_frac_Mat + Met_bw_kg + adg_kg_day  + milk_prod_kg_d  )
-    ME.mod.3.bv.Bind.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat + Met_bw_kg + adg_kg_day  + milk_prod_kg_d  + adg_kg_day.sqd)
+    ME.mod.1.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~ BW_frac_Mat+ milk_prod_kg_d + is.extensive )
+    ME.mod.2.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~ BW_frac_Mat + Met_bw_kg + adg_kg_day  + milk_prod_kg_d  + is.extensive)
+    ME.mod.3.bv.Bind.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat + Met_bw_kg + adg_kg_day  + milk_prod_kg_d  + adg_kg_day.sqd + is.extensive)
     
-    ME.mod.4.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day )
-    ME.mod.5.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day  )
-    ME.mod.6.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day )
+    ME.mod.4.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + is.extensive + milk_prod_kg_d  + NDF_nutrition )  
+    ME.mod.5.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day + is.extensive + milk_prod_kg_d  + CP_nutrition)
+    ME.mod.6.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day + is.extensive + milk_prod_kg_d  + Ash_nutrition )
     
-    ME.mod.7.bv.Bind.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat +  adg_kg_day + Ash_nutrition.cbd  + milk_prod_kg_d)
-    ME.mod.8.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + EE_nutrition.cbd  + milk_prod_kg_d)
-    ME.mod.9.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + NDF_nutrition.cbd +  milk_prod_kg_d)
+    ME.mod.7.bv.Bind.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat +  adg_kg_day + Ash_nutrition.cbd  + milk_prod_kg_d + is.extensive)
+    ME.mod.8.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + EE_nutrition.cbd  + milk_prod_kg_d + is.extensive)
+    ME.mod.9.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + NDF_nutrition.cbd +  milk_prod_kg_d + is.extensive)
     
     # FEMALE - non - lactating
-    ME.mod.1.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~ BW_frac_Mat  )
-    ME.mod.2.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~ BW_frac_Mat + Met_bw_kg + adg_kg_day    )
-    ME.mod.3.bv.Bind.non.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat + Met_bw_kg + adg_kg_day  +  adg_kg_day.sqd)
+    ME.mod.1.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~ BW_frac_Mat  + is.extensive)
+    ME.mod.2.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~ BW_frac_Mat + Met_bw_kg + adg_kg_day  + is.extensive  )
+    ME.mod.3.bv.Bind.non.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat + Met_bw_kg + adg_kg_day  +  adg_kg_day.sqd + is.extensive)
     
-    ME.mod.4.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day )
-    ME.mod.5.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day   )
-    ME.mod.6.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day )
+    ME.mod.4.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + is.extensive)
+    ME.mod.5.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day  + is.extensive )
+    ME.mod.6.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day + is.extensive)
     
-    ME.mod.7.bv.Bind.non.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat +  adg_kg_day + Ash_nutrition.cbd  )
-    ME.mod.8.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + EE_nutrition.cbd  )
-    ME.mod.9.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + NDF_nutrition.cbd )
+    ME.mod.7.bv.Bind.non.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat +  adg_kg_day + Ash_nutrition.cbd + is.extensive )
+    ME.mod.8.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + EE_nutrition.cbd  + is.extensive)
+    ME.mod.9.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + NDF_nutrition.cbd + is.extensive)
     
     
     # Crossbreds

@@ -5,7 +5,8 @@
 
 pred.vars <<- c(
   
-  pred.var.BW
+  pred.var.GRAZ
+  ,  pred.var.BW
   ,   pred.var.MBW
   , pred.var.BW.fM
   , pred.var.ADG
@@ -34,7 +35,8 @@ all.vars <- c( pred.vars , c(y.var.reg))
 
 vars.outlier.ranges <<- c(
   
-  'bw_kg'
+   'is.extensive'
+ , 'bw_kg'
   , 'feed_intake_kg_d'
   
   
@@ -84,125 +86,48 @@ model.variables.identifiers <<- c(
 )
 
 
-{
 
-model.variables.all <<- c(
+{
+  
+model.perf.summary.variables.all <<- c(
+  
   
   model.variables.identifiers
   
-  , vn.weight.list 
   
-  , vn.mod.object 
-  , vn.mod.object.ws 
-  
-  # GBR hyperparameters
-  #, vn.k 
-  , vn.nu
-  , vn.m.stop
-  
-  # Model ranking
-  
-  , vn.best.in.formula
+  ,  vn.best.in.formula 
   , vn.is.best.tier 
+  , vn.best.in.class 
+  , vn.best.global 
   , vn.tier.rank 
-  , vn.best.in.class
-  , vn.best.global
   
   
+  # TEST DATASET PERFORMANCE METRICS
+  ,vn.test.r2
+  , vn.test.w.r2
   
-  # Fold - specific test results
-  , vn.test.r2 
-  , vn.test.w.r2 
+  ,vn.test.rmse
+  , vn.test.w.rmse
   
-  , vn.test.nrmse
+  ,vn.test.nrmse
   , vn.test.w.nrmse
   
-  , vn.test.w.aic 
-  , vn.test.aic 
   
-  , vn.test.ccc
-  , vn.test.w.ccc 
+  # Fold averaged performance metrics
+  # Basic (unweighted) performance metrics
+  , vn.R2.mean 
+  , vn.RMSE.mean 
+  , vn.nRMSE.mean 
+  , vn.CCC.mean 
+  , vn.AIC.mean 
   
+  , vn.R2.sd 
+  , vn.RMSE.sd 
+  , vn.nRMSE.sd 
+  , vn.CCC.sd 
+  , vn.AIC.sd 
   
-  # Fold specific coefficients
-  , vn.coef.int 
-  ,vn.coef.offset.plus.intercept 
-  
-  , vn.coef.BW 
-  , vn.coef.MBW 
-  , vn.coef.BW_fM
-  ,vn.coef.ADG 
-  , vn.coef.MY
-  , vn.coef.NDF 
-  , vn.coef.ADF 
-  ,vn.coef.CP 
-  ,vn.coef.EE
-  ,vn.coef.Ash
-  , vn.coef.NDF_digest 
-  ,vn.coef.ADL
-  , vn.coef.OM_digest 
-  , vn.coef.DM_digest 
-  , vn.coef.DM_digest 
-  
-  
-  # Best among hyper parameters
-  ,vn.best.hypar.w.R2 
-  ,vn.best.hypar.w.nRMSE 
-  ,vn.best.hypar.w.CCC 
-  ,vn.best.hypar.w.AIC
-  
-  ,vn.best.hypar.ucb.w.R2 
-  ,vn.best.hypar.ucb.w.nRMSE 
-  ,vn.best.hypar.ucb.w.CCC 
-  ,vn.best.hypar.ucb.w.AIC 
-  
-  
-  # Best in tier (all formulae in current tier (and class))
-  ,vn.best.tier.w.R2 
-  ,vn.best.tier.w.nRMSE 
-  ,vn.best.tier.w.CCC 
-  ,vn.best.tier.w.AIC 
-  
-  ,vn.best.tier.w.R2.ucb 
-  ,vn.best.tier.w.nRMSE.ucb 
-  ,vn.best.tier.w.CCC.ucb 
-  ,vn.best.tier.w.AIC.ucb 
-  
-  # Global best - best among all hyperparameters, formulae, and classes
-  ,vn.best.global.w.R2 
-  ,vn.best.global.w.nRMSE 
-  ,vn.best.global.w.CCC 
-  ,vn.best.global.w.AIC
-  
-  ,vn.best.global.w.R2.ucb
-  ,vn.best.global.w.nRMSE.ucb 
-  ,vn.best.global.w.CCC.ucb 
-  ,vn.best.global.w.AIC.ucb
-  
-  
-  # Mean performance metrics across all folds
-  ,vn.R2.mean 
-  ,vn.nRMSE.mean 
-  ,vn.CCC.mean 
-  ,vn.AIC.mean 
-  
-  ,vn.w.R2.mean
-  ,vn.w.nRMSE.mean 
-  ,vn.w.CCC.mean 
-  ,vn.w.AIC.mean 
-  
-  # SD in performance metrics across all folds
-  ,vn.R2.sd
-  ,vn.nRMSE.sd 
-  ,vn.CCC.sd 
-  ,vn.AIC.sd 
-  
-  ,vn.w.R2.sd 
-  ,vn.w.nRMSE.sd 
-  ,vn.w.CCC.sd 
-  ,vn.w.AIC.sd 
-  
-  # UCB in performance metrics across all folds
+  # Upper conf bounds
   ,vn.R2.ucb 
   ,vn.nRMSE.ucb 
   ,vn.CCC.ucb 
@@ -215,399 +140,1138 @@ model.variables.all <<- c(
   ,vn.w.AIC.ucb 
   
   
-  # Fold averaged metrics
-  #  ,vn.mn.coef.int 
-  # ,vn.mn.coef.BW 
-  # ,vn.mn.coef.ADG 
-  # ,vn.mn.coef.NDF 
-  # ,vn.mn.coef.CP 
-  # ,vn.mn.coef.NDF_digest 
+  
+  # Basic (weighted) performance metrics
+  , vn.w.R2.mean 
+  , vn.w.RMSE.mean 
+  , vn.w.nRMSE.mean 
+  , vn.w.CCC.mean 
+  #, vn.w.AIC.mean 
   
   
-  #  ,vn.sd.coef.int 
-  # ,vn.sd.coef.BW 
-  # ,vn.sd.coef.ADG 
-  #,vn.sd.coef.NDF 
-  #,vn.sd.coef.CP 
-  #,vn.sd.coef.NDF_digest 
+  , vn.w.R2.sd 
+  , vn.w.RMSE.sd 
+  , vn.w.nRMSE.sd 
+  , vn.w.CCC.sd
+  , vn.w.AIC.sd 
   
   
   # Whole sample performance metrics
   ,vn.ws.R2 
+  ,vn.ws.RMSE
   ,vn.ws.nRMSE
   ,vn.ws.CCC 
   ,vn.ws.AIC 
   
   ,vn.ws.w.R2 
+  ,vn.ws.w.RMSE
   ,vn.ws.w.nRMSE
   ,vn.ws.w.CCC 
   ,vn.ws.w.AIC 
   
-  # Coefficient estimates
-  , vn.coef.ws.intercept
+  
+)
+  
+} # Performance summary variables
 
-  ,  vn.coef.se.ws.intercept
-  ,  vn.coef.sign.ws.intercept
+
+{
+fold.cond.variables.all <<- c(
+  
+  model.variables.identifiers
+  
+  , vn.train.t.IDS
+  , vn.train.t.IDS.length
+  
+  , vn.test.t.IDS
+  , vn.test.t.IDS.length
+  
+  , vn.t.IDS.CCs
+  , vn.t.IDS.CCs.remaining
   
   
-  , vn.coef.ws.offset 
-  ,  vn.coef.se.ws.offset
-  ,  vn.coef.sign.ws.offset
   
-  , vn.coef.ws.offset.plus.intercept 
+)
   
+} # Fold parameters
+
+variable.names.sub.sample <- c(
   
+  model.variables.identifiers
+  ,  vn.all.treatment.IDs
+  ,  vn.all.experiment.IDs
   
-  , vn.coef.ws.bw 
-  , vn.coef.ws.bw.e25 
-  , vn.coef.ws.bw.sqt 
-  , vn.coef.ws.bw.e75 
-  , vn.coef.ws.bw.sqd 
-  , vn.coef.ws.bw.cbd 
+  , vn.total.exp.sample.size
+  , vn.total.trt.sample.size
+  , vn.total.animal.sample.size
   
-  , vn.coef.ws.mbw 
-  , vn.coef.ws.mbw.e25 
-  , vn.coef.ws.mbw.sqt 
-  , vn.coef.ws.mbw.e75 
-  , vn.coef.ws.mbw.sqd 
-  , vn.coef.ws.mbw.cbd 
-  
-  , vn.coef.ws.bw_frac_Mat 
-  , vn.coef.ws.bw_frac_Mat.e25 
-  , vn.coef.ws.bw_frac_Mat.sqt 
-  , vn.coef.ws.bw_frac_Mat.e75 
-  , vn.coef.ws.bw_frac_Mat.sqd 
-  , vn.coef.ws.bw_frac_Mat.cbd 
-  
-  , vn.coef.ws.ADG 
-  , vn.coef.ws.ADG.e25 
-  , vn.coef.ws.ADG.sqt 
-  , vn.coef.ws.ADG.e75 
-  , vn.coef.ws.ADG.sqd 
-  , vn.coef.ws.ADG.cbd 
-  
-  , vn.coef.ws.MY 
-  , vn.coef.ws.MY.e25 
-  , vn.coef.ws.MY.sqt 
-  , vn.coef.ws.MY.e75 
-  , vn.coef.ws.MY.sqd 
-  , vn.coef.ws.MY.cbd 
-  
-  , vn.coef.ws.GES 
-  , vn.coef.ws.GES.e25 
-  , vn.coef.ws.GES.sqt 
-  , vn.coef.ws.GES.e75 
-  , vn.coef.ws.GES.sqd 
-  , vn.coef.ws.GES.cbd 
-  
-  , vn.coef.ws.NDF 
-  , vn.coef.ws.NDF.e25 
-  , vn.coef.ws.NDF.sqt 
-  , vn.coef.ws.NDF.e75 
-  , vn.coef.ws.NDF.sqd 
-  , vn.coef.ws.NDF.cbd 
-  
-  , vn.coef.ws.ADF 
-  , vn.coef.ws.ADF.e25 
-  , vn.coef.ws.ADF.sqt 
-  , vn.coef.ws.ADF.e75 
-  , vn.coef.ws.ADF.sqd 
-  , vn.coef.ws.ADF.cbd 
-  
-  , vn.coef.ws.CP 
-  , vn.coef.ws.CP.e25 
-  , vn.coef.ws.CP.sqt
-  , vn.coef.ws.CP.e75 
-  , vn.coef.ws.CP.sqd 
-  , vn.coef.ws.CP.cbd 
-  
-  , vn.coef.ws.EE 
-  , vn.coef.ws.EE.e25 
-  , vn.coef.ws.EE.sqt 
-  , vn.coef.ws.EE.e75 
-  , vn.coef.ws.EE.sqd 
-  , vn.coef.ws.EE.cbd 
-  
-  , vn.coef.ws.Ash 
-  , vn.coef.ws.Ash.e25 
-  , vn.coef.ws.Ash.sqt 
-  , vn.coef.ws.Ash.e75 
-  , vn.coef.ws.Ash.sqd 
-  , vn.coef.ws.Ash.cbd 
-  
-  , vn.coef.ws.NDF_Dig 
-  , vn.coef.ws.NDF_Dig.e25 
-  , vn.coef.ws.NDF_Dig.sqt 
-  , vn.coef.ws.NDF_Dig.e75 
-  , vn.coef.ws.NDF_Dig.sqd 
-  , vn.coef.ws.NDF_Dig.cbd 
-  
-  , vn.coef.ws.ADL 
-  , vn.coef.ws.ADL.e25 
-  , vn.coef.ws.ADL.sqt 
-  , vn.coef.ws.ADL.e75 
-  , vn.coef.ws.ADL.sqd 
-  , vn.coef.ws.ADL.cbd 
-  
-  , vn.coef.ws.DM_Dig 
-  , vn.coef.ws.DM_Dig.e25 
-  , vn.coef.ws.DM_Dig.sqt 
-  , vn.coef.ws.DM_Dig.e75 
-  , vn.coef.ws.DM_Dig.sqd 
-  , vn.coef.ws.DM_Dig.cbd 
-  
-  , vn.coef.ws.OM_Dig 
-  , vn.coef.ws.OM_Dig.e25 
-  , vn.coef.ws.OM_Dig.sqt 
-  , vn.coef.ws.OM_Dig.e75 
-  , vn.coef.ws.OM_Dig.sqd 
-  , vn.coef.ws.OM_Dig.cbd 
-  
-  , vn.coef.ws.DM 
-  , vn.coef.ws.DM.e25 
-  , vn.coef.ws.DM.sqt 
-  , vn.coef.ws.DM.e75 
-  , vn.coef.ws.DM.sqd 
-  , vn.coef.ws.DM.cbd 
+)
+
+
+
+
+# COEFFICIENT VARIABLES
+{
+  # Whole sample
+  vns.coef.ws.BW <<- c(
+    vn.coef.ws.bw
+    , vn.coef.ws.bw.e25
+    
+    , vn.coef.ws.bw.sqt
+    , vn.coef.ws.bw.e75
+    , vn.coef.ws.bw.sqd
+    , vn.coef.ws.bw.cbd
+    , vn.coef.ws.bw.log
+  )
   
   
-  # Standard errors
-  , vn.coef.se.ws.intercept 
-  , vn.coef.se.ws.offset
+  vns.coef.ws.MBW <<- c(
+    vn.coef.ws.mbw
+    , vn.coef.ws.mbw.e25
+    
+    , vn.coef.ws.mbw.sqt
+    , vn.coef.ws.mbw.e75
+    , vn.coef.ws.mbw.sqd
+    , vn.coef.ws.mbw.cbd
+    , vn.coef.ws.mbw.log
+  )
+  
+  vns.coef.ws.BW_fM <<- c(
+    vn.coef.ws.bw_frac_Mat
+    , vn.coef.ws.bw_frac_Mat.e25
+    
+    , vn.coef.ws.bw_frac_Mat.sqt
+    , vn.coef.ws.bw_frac_Mat.e75
+    , vn.coef.ws.bw_frac_Mat.sqd
+    , vn.coef.ws.bw_frac_Mat.cbd
+    , vn.coef.ws.bw_frac_Mat.log
+  )
+  
+  vns.coef.ws.ADG <<- c(
+    vn.coef.ws.ADG
+    , vn.coef.ws.ADG.e25
+    
+    , vn.coef.ws.ADG.sqt
+    , vn.coef.ws.ADG.e75
+    , vn.coef.ws.ADG.sqd
+    , vn.coef.ws.ADG.cbd
+    , vn.coef.ws.ADG.log
+  )
+  
+  vns.coef.ws.MY <<- c(
+    vn.coef.ws.MY
+    , vn.coef.ws.MY.e25
+    
+    , vn.coef.ws.MY.sqt
+    , vn.coef.ws.MY.e75
+    , vn.coef.ws.MY.sqd
+    , vn.coef.ws.MY.cbd
+    , vn.coef.ws.MY.log
+  )
+  
+  vns.coef.ws.GES <<- c(
+    vn.coef.ws.GES
+    , vn.coef.ws.GES.e25
+    
+    , vn.coef.ws.GES.sqt
+    , vn.coef.ws.GES.e75
+    , vn.coef.ws.GES.sqd
+    , vn.coef.ws.GES.cbd
+    , vn.coef.ws.GES.log
+  )
+  
+  vns.coef.ws.NDF <<- c(
+    vn.coef.ws.NDF
+    , vn.coef.ws.NDF.e25
+    
+    , vn.coef.ws.NDF.sqt
+    , vn.coef.ws.NDF.e75
+    , vn.coef.ws.NDF.sqd
+    , vn.coef.ws.NDF.cbd
+    , vn.coef.ws.NDF.log
+  )
+  
+  vns.coef.ws.ADF <<- c(
+    vn.coef.ws.ADF
+    , vn.coef.ws.ADF.e25
+    
+    , vn.coef.ws.ADF.sqt
+    , vn.coef.ws.ADF.e75
+    , vn.coef.ws.ADF.sqd
+    , vn.coef.ws.ADF.cbd
+    , vn.coef.ws.ADF.log
+  )
+  
+  vns.coef.ws.CP <<- c(
+    vn.coef.ws.CP
+    , vn.coef.ws.CP.e25
+    
+    , vn.coef.ws.CP.sqt
+    , vn.coef.ws.CP.e75
+    , vn.coef.ws.CP.sqd
+    , vn.coef.ws.CP.cbd
+    , vn.coef.ws.CP.log
+  )
+  
+  vns.coef.ws.EE <<- c(
+    vn.coef.ws.EE
+    , vn.coef.ws.EE.e25
+    
+    , vn.coef.ws.EE.sqt
+    , vn.coef.ws.EE.e75
+    , vn.coef.ws.EE.sqd
+    , vn.coef.ws.EE.cbd
+    , vn.coef.ws.EE.log
+  )
+  
+  vns.coef.ws.Ash <<- c(
+    vn.coef.ws.Ash
+    , vn.coef.ws.Ash.e25
+    
+    , vn.coef.ws.Ash.sqt
+    , vn.coef.ws.Ash.e75
+    , vn.coef.ws.Ash.sqd
+    , vn.coef.ws.Ash.cbd
+    , vn.coef.ws.Ash.log
+  )
+  
+  vns.coef.ws.NDF_Dig <<- c(
+    vn.coef.ws.NDF_Dig
+    , vn.coef.ws.NDF_Dig.e25
+    
+    , vn.coef.ws.NDF_Dig.sqt
+    , vn.coef.ws.NDF_Dig.e75
+    , vn.coef.ws.NDF_Dig.sqd
+    , vn.coef.ws.NDF_Dig.cbd
+    , vn.coef.ws.NDF_Dig.log
+  )
   
   
-  , vn.coef.se.ws.bw 
-  , vn.coef.se.ws.bw.e25 
-  , vn.coef.se.ws.bw.sqt 
-  , vn.coef.se.ws.bw.e75 
-  , vn.coef.se.ws.bw.sqd 
-  , vn.coef.se.ws.bw.cbd 
+  vns.coef.ws.ADL <<- c(
+    vn.coef.ws.ADL
+    , vn.coef.ws.ADL.e25
+    
+    , vn.coef.ws.ADL.sqt
+    , vn.coef.ws.ADL.e75
+    , vn.coef.ws.ADL.sqd
+    , vn.coef.ws.ADL.cbd
+    , vn.coef.ws.ADL.log
+  )
   
-  , vn.coef.se.ws.mbw 
-  , vn.coef.se.ws.mbw.e25 
-  , vn.coef.se.ws.mbw.sqt 
-  , vn.coef.se.ws.mbw.e75 
-  , vn.coef.se.ws.mbw.sqd 
-  , vn.coef.se.ws.mbw.cbd 
+  vns.coef.ws.DM_Digest <<- c(
+    vn.coef.ws.DM_Dig
+    , vn.coef.ws.DM_Dig.e25
+    
+    , vn.coef.ws.DM_Dig.sqt
+    , vn.coef.ws.DM_Dig.e75
+    , vn.coef.ws.DM_Dig.sqd
+    , vn.coef.ws.DM_Dig.cbd
+    , vn.coef.ws.DM_Dig.log
+  )
   
-  , vn.coef.se.ws.bw_frac_Mat
-  , vn.coef.se.ws.bw_frac_Mat.e25 
-  , vn.coef.se.ws.bw_frac_Mat.sqt 
-  , vn.coef.se.ws.bw_frac_Mat.e75 
-  , vn.coef.se.ws.bw_frac_Mat.sqd 
-  , vn.coef.se.ws.bw_frac_Mat.cbd 
+  vns.coef.ws.OM_Digest <<- c(
+    vn.coef.ws.OM_Dig
+    , vn.coef.ws.OM_Dig.e25
+    
+    , vn.coef.ws.OM_Dig.sqt
+    , vn.coef.ws.OM_Dig.e75
+    , vn.coef.ws.OM_Dig.sqd
+    , vn.coef.ws.OM_Dig.cbd
+    , vn.coef.ws.OM_Dig.log
+  )
   
-  , vn.coef.se.ws.ADG 
-  , vn.coef.se.ws.ADG.e25 
-  , vn.coef.se.ws.ADG.sqt 
-  , vn.coef.se.ws.ADG.e75 
-  , vn.coef.se.ws.ADG.sqd 
-  , vn.coef.se.ws.ADG.cbd 
+  vns.coef.ws.DM <<- c(
+    vn.coef.ws.DM
+    , vn.coef.ws.DM.e25
+    
+    , vn.coef.ws.DM.sqt
+    , vn.coef.ws.DM.e75
+    , vn.coef.ws.DM.sqd
+    , vn.coef.ws.DM.cbd
+    , vn.coef.ws.DM.log
+  )
   
-  , vn.coef.se.ws.MY 
-  , vn.coef.se.ws.MY.e25 
-  , vn.coef.se.ws.MY.sqt 
-  , vn.coef.se.ws.MY.e75 
-  , vn.coef.se.ws.MY.sqd 
-  , vn.coef.se.ws.MY.cbd 
+  vns.coef.ws.ALL <<- c(
+    
+    vn.coef.ws.intercept
+    , vn.coef.ws.offset
+    
+    , vn.coef.ws.GRAZ
+    , vns.coef.ws.BW 
+    ,  vns.coef.ws.MBW
+    ,  vns.coef.ws.BW_fM
+    ,  vns.coef.ws.BW_fM
+    
+    ,  vns.coef.ws.ADG
+    ,  vns.coef.ws.MY
+    
+    ,   vns.coef.ws.NDF
+    ,   vns.coef.ws.ADF
+    ,   vns.coef.ws.CP
+    
+    ,   vns.coef.ws.EE
+    ,   vns.coef.ws.Ash
+    ,   vns.coef.ws.ADL
+    
+    ,   vns.coef.ws.NDF_Dig
+    ,   vns.coef.ws.DM_Digest
+    ,   vns.coef.ws.OM_Digest
+    
+  )
   
-  , vn.coef.se.ws.GES 
-  , vn.coef.se.ws.GES.e25 
-  , vn.coef.se.ws.GES.sqt 
-  , vn.coef.se.ws.GES.e75 
-  , vn.coef.se.ws.GES.sqd 
-  , vn.coef.se.ws.GES.cbd 
+}
+
+# STANDARD ERRORS OF COEFFICIENTS
+{
   
-  
-  , vn.coef.se.ws.NDF 
-  , vn.coef.se.ws.NDF.e25 
-  , vn.coef.se.ws.NDF.sqt 
-  , vn.coef.se.ws.NDF.e75 
-  , vn.coef.se.ws.NDF.sqd 
-  , vn.coef.se.ws.NDF.cbd 
-  
-  , vn.coef.se.ws.ADF 
-  , vn.coef.se.ws.ADF.e25 
-  , vn.coef.se.ws.ADF.sqt 
-  , vn.coef.se.ws.ADF.e75 
-  , vn.coef.se.ws.ADF.sqd 
-  , vn.coef.se.ws.ADF.cbd 
-  
-  , vn.coef.se.ws.CP 
-  , vn.coef.se.ws.CP.e25 
-  , vn.coef.se.ws.CP.sqt
-  , vn.coef.se.ws.CP.e75 
-  , vn.coef.se.ws.CP.sqd 
-  , vn.coef.se.ws.CP.cbd 
-  
-  , vn.coef.se.ws.EE 
-  , vn.coef.se.ws.EE.e25 
-  , vn.coef.se.ws.EE.sqt 
-  , vn.coef.se.ws.EE.e75 
-  , vn.coef.se.ws.EE.sqd 
-  , vn.coef.se.ws.EE.cbd 
-  
-  , vn.coef.se.ws.Ash 
-  , vn.coef.se.ws.Ash.e25 
-  , vn.coef.se.ws.Ash.sqt 
-  , vn.coef.se.ws.Ash.e75 
-  , vn.coef.se.ws.Ash.sqd 
-  , vn.coef.se.ws.Ash.cbd 
-  
-  , vn.coef.se.ws.NDF_Dig 
-  , vn.coef.se.ws.NDF_Dig.e25 
-  , vn.coef.se.ws.NDF_Dig.sqt 
-  , vn.coef.se.ws.NDF_Dig.e75 
-  , vn.coef.se.ws.NDF_Dig.sqd 
-  , vn.coef.se.ws.NDF_Dig.cbd 
-  
-  , vn.coef.se.ws.ADL 
-  , vn.coef.se.ws.ADL.e25 
-  , vn.coef.se.ws.ADL.sqt 
-  , vn.coef.se.ws.ADL.e75 
-  , vn.coef.se.ws.ADL.sqd 
-  , vn.coef.se.ws.ADL.cbd 
-  
-  , vn.coef.se.ws.OM_Dig 
-  , vn.coef.se.ws.OM_Dig.e25 
-  , vn.coef.se.ws.OM_Dig.sqt 
-  , vn.coef.se.ws.OM_Dig.e75 
-  , vn.coef.se.ws.OM_Dig.sqd 
-  , vn.coef.se.ws.OM_Dig.cbd 
-  
-  , vn.coef.se.ws.DM_Dig 
-  , vn.coef.se.ws.DM_Dig.e25 
-  , vn.coef.se.ws.DM_Dig.sqt 
-  , vn.coef.se.ws.DM_Dig.e75 
-  , vn.coef.se.ws.DM_Dig.sqd 
-  , vn.coef.se.ws.DM_Dig.cbd 
+  vns.coef.se.ws.BW <<- c(
+    vn.coef.se.ws.bw
+    , vn.coef.se.ws.bw.e25
+    
+    , vn.coef.se.ws.bw.sqt
+    , vn.coef.se.ws.bw.e75
+    , vn.coef.se.ws.bw.sqd
+    , vn.coef.se.ws.bw.cbd
+    , vn.coef.se.ws.bw.log
+  )
   
   
-  , vn.coef.se.ws.DM 
-  , vn.coef.se.ws.DM.e25 
-  , vn.coef.se.ws.DM.sqt 
-  , vn.coef.se.ws.DM.e75 
-  , vn.coef.se.ws.DM.sqd 
-  , vn.coef.se.ws.DM.cbd 
+  vns.coef.se.ws.MBW <<- c(
+    vn.coef.se.ws.mbw
+    , vn.coef.se.ws.mbw.e25
+    
+    , vn.coef.se.ws.mbw.sqt
+    , vn.coef.se.ws.mbw.e75
+    , vn.coef.se.ws.mbw.sqd
+    , vn.coef.se.ws.mbw.cbd
+    , vn.coef.se.ws.mbw.log
+  )
+  
+  vns.coef.se.ws.BW_fM <<- c(
+    vn.coef.se.ws.bw_frac_Mat
+    , vn.coef.se.ws.bw_frac_Mat.e25
+    
+    , vn.coef.se.ws.bw_frac_Mat.sqt
+    , vn.coef.se.ws.bw_frac_Mat.e75
+    , vn.coef.se.ws.bw_frac_Mat.sqd
+    , vn.coef.se.ws.bw_frac_Mat.cbd
+    , vn.coef.se.ws.bw_frac_Mat.log
+  )
   
   
-  # Statistical significance
-  , vn.coef.sign.ws.bw 
-  , vn.coef.sign.ws.bw.e25 
-  , vn.coef.sign.ws.bw.sqt 
-  , vn.coef.sign.ws.bw.e75 
-  , vn.coef.sign.ws.bw.sqd 
-  , vn.coef.sign.ws.bw.cbd 
+  vns.coef.se.ws.ADG <<- c(
+    vn.coef.se.ws.ADG
+    , vn.coef.se.ws.ADG.e25
+    
+    , vn.coef.se.ws.ADG.sqt
+    , vn.coef.se.ws.ADG.e75
+    , vn.coef.se.ws.ADG.sqd
+    , vn.coef.se.ws.ADG.cbd
+    , vn.coef.se.ws.ADG.log
+  )
   
-  , vn.coef.sign.ws.mbw 
-  , vn.coef.sign.ws.mbw.e25 
-  , vn.coef.sign.ws.mbw.sqt 
-  , vn.coef.sign.ws.mbw.e75 
-  , vn.coef.sign.ws.mbw.sqd 
-  , vn.coef.sign.ws.mbw.cbd 
+  vns.coef.se.ws.MY <<- c(
+    vn.coef.se.ws.MY
+    , vn.coef.se.ws.MY.e25
+    
+    , vn.coef.se.ws.MY.sqt
+    , vn.coef.se.ws.MY.e75
+    , vn.coef.se.ws.MY.sqd
+    , vn.coef.se.ws.MY.cbd
+    , vn.coef.se.ws.MY.log
+  )
   
-  , vn.coef.sign.ws.BW_frac_Mat
-  , vn.coef.sign.ws.BW_frac_Mat.e25 
-  , vn.coef.sign.ws.BW_frac_Mat.sqt 
-  , vn.coef.sign.ws.BW_frac_Mat.e75 
-  , vn.coef.sign.ws.BW_frac_Mat.sqd 
-  , vn.coef.sign.ws.BW_frac_Mat.cbd 
-  
-  
-  , vn.coef.sign.ws.ADG 
-  , vn.coef.sign.ws.ADG.e25 
-  , vn.coef.sign.ws.ADG.sqt 
-  , vn.coef.sign.ws.ADG.e75 
-  , vn.coef.sign.ws.ADG.sqd 
-  , vn.coef.sign.ws.ADG.cbd 
-  
-  , vn.coef.sign.ws.MY 
-  , vn.coef.sign.ws.MY.e25 
-  , vn.coef.sign.ws.MY.sqt 
-  , vn.coef.sign.ws.MY.e75 
-  , vn.coef.sign.ws.MY.sqd 
-  , vn.coef.sign.ws.MY.cbd 
-  
-  , vn.coef.sign.ws.GES 
-  , vn.coef.sign.ws.GES.e25 
-  , vn.coef.sign.ws.GES.sqt 
-  , vn.coef.sign.ws.GES.e75 
-  , vn.coef.sign.ws.GES.sqd 
-  , vn.coef.sign.ws.GES.cbd 
+  vns.coef.se.ws.GES <<- c(
+    vn.coef.se.ws.GES
+    , vn.coef.se.ws.GES.e25
+    
+    , vn.coef.se.ws.GES.sqt
+    , vn.coef.se.ws.GES.e75
+    , vn.coef.se.ws.GES.sqd
+    , vn.coef.se.ws.GES.cbd
+    , vn.coef.se.ws.GES.log
+  )
   
   
-  , vn.coef.sign.ws.NDF 
-  , vn.coef.sign.ws.NDF.e25 
-  , vn.coef.sign.ws.NDF.sqt 
-  , vn.coef.sign.ws.NDF.e75 
-  , vn.coef.sign.ws.NDF.sqd 
-  , vn.coef.sign.ws.NDF.cbd 
+  vns.coef.se.ws.NDF <<- c(
+    vn.coef.se.ws.NDF
+    , vn.coef.se.ws.NDF.e25
+    
+    , vn.coef.se.ws.NDF.sqt
+    , vn.coef.se.ws.NDF.e75
+    , vn.coef.se.ws.NDF.sqd
+    , vn.coef.se.ws.NDF.cbd
+    , vn.coef.se.ws.NDF.log
+  )
   
-  , vn.coef.sign.ws.ADF 
-  , vn.coef.sign.ws.ADF.e25 
-  , vn.coef.sign.ws.ADF.sqt 
-  , vn.coef.sign.ws.ADF.e75 
-  , vn.coef.sign.ws.ADF.sqd 
-  , vn.coef.sign.ws.ADF.cbd 
+  vns.coef.se.ws.ADF <<- c(
+    vn.coef.se.ws.ADF
+    , vn.coef.se.ws.ADF.e25
+    
+    , vn.coef.se.ws.ADF.sqt
+    , vn.coef.se.ws.ADF.e75
+    , vn.coef.se.ws.ADF.sqd
+    , vn.coef.se.ws.ADF.cbd
+    , vn.coef.se.ws.ADF.log
+  )
   
-  , vn.coef.sign.ws.CP 
-  , vn.coef.sign.ws.CP.e25 
-  , vn.coef.sign.ws.CP.sqt
-  , vn.coef.sign.ws.CP.e75 
-  , vn.coef.sign.ws.CP.sqd 
-  , vn.coef.sign.ws.CP.cbd 
+  vns.coef.se.ws.CP <<- c(
+    vn.coef.se.ws.CP
+    , vn.coef.se.ws.CP.e25
+    
+    , vn.coef.se.ws.CP.sqt
+    , vn.coef.se.ws.CP.e75
+    , vn.coef.se.ws.CP.sqd
+    , vn.coef.se.ws.CP.cbd
+    , vn.coef.se.ws.CP.log
+  )
   
-  , vn.coef.sign.ws.EE 
-  , vn.coef.sign.ws.EE.e25 
-  , vn.coef.sign.ws.EE.sqt 
-  , vn.coef.sign.ws.EE.e75 
-  , vn.coef.sign.ws.EE.sqd 
-  , vn.coef.sign.ws.EE.cbd 
+  vns.coef.se.ws.EE <<- c(
+    vn.coef.se.ws.EE
+    , vn.coef.se.ws.EE.e25
+    
+    , vn.coef.se.ws.EE.sqt
+    , vn.coef.se.ws.EE.e75
+    , vn.coef.se.ws.EE.sqd
+    , vn.coef.se.ws.EE.cbd
+    , vn.coef.se.ws.EE.log
+  )
   
-  , vn.coef.sign.ws.Ash 
-  , vn.coef.sign.ws.Ash.e25 
-  , vn.coef.sign.ws.Ash.sqt 
-  , vn.coef.sign.ws.Ash.e75 
-  , vn.coef.sign.ws.Ash.sqd 
-  , vn.coef.sign.ws.Ash.cbd 
+  vns.coef.se.ws.Ash <<- c(
+    vn.coef.se.ws.Ash
+    , vn.coef.se.ws.Ash.e25
+    
+    , vn.coef.se.ws.Ash.sqt
+    , vn.coef.se.ws.Ash.e75
+    , vn.coef.se.ws.Ash.sqd
+    , vn.coef.se.ws.Ash.cbd
+    , vn.coef.se.ws.Ash.log
+  )
   
-  , vn.coef.sign.ws.NDF_Dig 
-  , vn.coef.sign.ws.NDF_Dig.e25 
-  , vn.coef.sign.ws.NDF_Dig.sqt 
-  , vn.coef.sign.ws.NDF_Dig.e75 
-  , vn.coef.sign.ws.NDF_Dig.sqd 
-  , vn.coef.sign.ws.NDF_Dig.cbd 
+  vns.coef.se.ws.NDF_Dig <<- c(
+    vn.coef.se.ws.NDF_Dig
+    , vn.coef.se.ws.NDF_Dig.e25
+    
+    , vn.coef.se.ws.NDF_Dig.sqt
+    , vn.coef.se.ws.NDF_Dig.e75
+    , vn.coef.se.ws.NDF_Dig.sqd
+    , vn.coef.se.ws.NDF_Dig.cbd
+    , vn.coef.se.ws.NDF_Dig.log
+  )
   
-  , vn.coef.sign.ws.ADL 
-  , vn.coef.sign.ws.ADL.e25 
-  , vn.coef.sign.ws.ADL.sqt 
-  , vn.coef.sign.ws.ADL.e75 
-  , vn.coef.sign.ws.ADL.sqd 
-  , vn.coef.sign.ws.ADL.cbd 
+  vns.coef.se.ws.ADL <<- c(
+    vn.coef.se.ws.ADL
+    , vn.coef.se.ws.ADL.e25
+    
+    , vn.coef.se.ws.ADL.sqt
+    , vn.coef.se.ws.ADL.e75
+    , vn.coef.se.ws.ADL.sqd
+    , vn.coef.se.ws.ADL.cbd
+    , vn.coef.se.ws.ADL.log
+  )
   
-  , vn.coef.sign.ws.OM_Dig 
-  , vn.coef.sign.ws.OM_Dig.e25 
-  , vn.coef.sign.ws.OM_Dig.sqt 
-  , vn.coef.sign.ws.OM_Dig.e75 
-  , vn.coef.sign.ws.OM_Dig.sqd 
-  , vn.coef.sign.ws.OM_Dig.cbd 
+  vns.coef.se.ws.OM_Dig <<- c(
+    vn.coef.se.ws.OM_Dig
+    , vn.coef.se.ws.OM_Dig.e25
+    
+    , vn.coef.se.ws.OM_Dig.sqt
+    , vn.coef.se.ws.OM_Dig.e75
+    , vn.coef.se.ws.OM_Dig.sqd
+    , vn.coef.se.ws.OM_Dig.cbd
+    , vn.coef.se.ws.OM_Dig.log
+  )
   
-  , vn.coef.sign.ws.DM_Dig 
-  , vn.coef.sign.ws.DM_Dig.e25 
-  , vn.coef.sign.ws.DM_Dig.sqt 
-  , vn.coef.sign.ws.DM_Dig.e75 
-  , vn.coef.sign.ws.DM_Dig.sqd 
-  , vn.coef.sign.ws.DM_Dig.cbd 
+  vns.coef.se.ws.DM_Dig <<- c(
+    vn.coef.se.ws.DM_Dig
+    , vn.coef.se.ws.DM_Dig.e25
+    
+    , vn.coef.se.ws.DM_Dig.sqt
+    , vn.coef.se.ws.DM_Dig.e75
+    , vn.coef.se.ws.DM_Dig.sqd
+    , vn.coef.se.ws.DM_Dig.cbd
+    , vn.coef.se.ws.DM_Dig.log
+  )
+  
+  vns.coef.se.ws.DM <<- c(
+    vn.coef.se.ws.DM
+    , vn.coef.se.ws.DM.e25
+    
+    , vn.coef.se.ws.DM.sqt
+    , vn.coef.se.ws.DM.e75
+    , vn.coef.se.ws.DM.sqd
+    , vn.coef.se.ws.DM.cbd
+    , vn.coef.se.ws.DM.log
+  )
   
   
-  , vn.coef.sign.ws.DM 
-  , vn.coef.sign.ws.DM.e25 
-  , vn.coef.sign.ws.DM.sqt 
-  , vn.coef.sign.ws.DM.e75 
-  , vn.coef.sign.ws.DM.sqd 
-  , vn.coef.sign.ws.DM.cbd 
+  vns.coef.se.ws.ALL <<- c(
+    
+    vn.coef.se.ws.intercept
+    , vn.coef.se.ws.offset
+    
+    , vn.coef.se.ws.GRAZ
+    , vns.coef.se.ws.BW
+    ,  vns.coef.se.ws.MBW
+    , vns.coef.se.ws.BW_fM
+    , vns.coef.se.ws.ADG
+    , vns.coef.se.ws.MY
+    
+    , vns.coef.se.ws.NDF
+    , vns.coef.se.ws.ADF
+    , vns.coef.se.ws.CP
+    
+    , vns.coef.se.ws.EE
+    , vns.coef.se.ws.Ash
+    , vns.coef.se.ws.ADL
+    
+    , vns.coef.se.ws.OM_Dig
+    , vns.coef.se.ws.DM_Dig
+    , vns.coef.se.ws.NDF_Dig
+  )
+}
+
+# SIGNIFICANCE OF COEFFICIENTS
+{
   
-  # Variance inflation factors
+  vns.coef.sign.ws.BW <<- c(
+    vn.coef.sign.ws.bw
+    , vn.coef.sign.ws.bw.e25
+    
+    , vn.coef.sign.ws.bw.sqt
+    , vn.coef.sign.ws.bw.e75
+    , vn.coef.sign.ws.bw.sqd
+    , vn.coef.sign.ws.bw.cbd
+    , vn.coef.sign.ws.bw.log
+  )
+  
+  
+  vns.coef.sign.ws.MBW <<- c(
+    vn.coef.sign.ws.mbw
+    , vn.coef.sign.ws.mbw.e25
+    
+    , vn.coef.sign.ws.mbw.sqt
+    , vn.coef.sign.ws.mbw.e75
+    , vn.coef.sign.ws.mbw.sqd
+    , vn.coef.sign.ws.mbw.cbd
+    , vn.coef.sign.ws.mbw.log
+  )
+  
+  vns.coef.sign.ws.BW_frac_Mat <<- c(
+    vn.coef.sign.ws.BW_frac_Mat
+    , vn.coef.sign.ws.BW_frac_Mat.e25
+    
+    , vn.coef.sign.ws.BW_frac_Mat.sqt
+    , vn.coef.sign.ws.BW_frac_Mat.e75
+    , vn.coef.sign.ws.BW_frac_Mat.sqd
+    , vn.coef.sign.ws.BW_frac_Mat.cbd
+    , vn.coef.sign.ws.BW_frac_Mat.log
+  )
+  
+  
+  vns.coef.sign.ws.ADG <<- c(
+    vn.coef.sign.ws.ADG
+    , vn.coef.sign.ws.ADG.e25
+    
+    , vn.coef.sign.ws.ADG.sqt
+    , vn.coef.sign.ws.ADG.e75
+    , vn.coef.sign.ws.ADG.sqd
+    , vn.coef.sign.ws.ADG.cbd
+    , vn.coef.sign.ws.ADG.log
+  )
+  
+  vns.coef.sign.ws.MY <<- c(
+    vn.coef.sign.ws.MY
+    , vn.coef.sign.ws.MY.e25
+    
+    , vn.coef.sign.ws.MY.sqt
+    , vn.coef.sign.ws.MY.e75
+    , vn.coef.sign.ws.MY.sqd
+    , vn.coef.sign.ws.MY.cbd
+    , vn.coef.sign.ws.MY.log
+  )
+  
+  vns.coef.sign.ws.GES <<- c(
+    vn.coef.sign.ws.GES
+    , vn.coef.sign.ws.GES.e25
+    
+    , vn.coef.sign.ws.GES.sqt
+    , vn.coef.sign.ws.GES.e75
+    , vn.coef.sign.ws.GES.sqd
+    , vn.coef.sign.ws.GES.cbd
+    , vn.coef.sign.ws.GES.log
+  )
+  
+  
+  vns.coef.sign.ws.NDF <<- c(
+    vn.coef.sign.ws.NDF
+    , vn.coef.sign.ws.NDF.e25
+    
+    , vn.coef.sign.ws.NDF.sqt
+    , vn.coef.sign.ws.NDF.e75
+    , vn.coef.sign.ws.NDF.sqd
+    , vn.coef.sign.ws.NDF.cbd
+    , vn.coef.sign.ws.NDF.log
+  )
+  
+  vns.coef.sign.ws.ADF <<- c(
+    vn.coef.sign.ws.ADF
+    , vn.coef.sign.ws.ADF.e25
+    
+    , vn.coef.sign.ws.ADF.sqt
+    , vn.coef.sign.ws.ADF.e75
+    , vn.coef.sign.ws.ADF.sqd
+    , vn.coef.sign.ws.ADF.cbd
+    , vn.coef.sign.ws.ADF.log
+  )
+  
+  vns.coef.sign.ws.CP <<- c(
+    vn.coef.sign.ws.CP
+    , vn.coef.sign.ws.CP.e25
+    
+    , vn.coef.sign.ws.CP.sqt
+    , vn.coef.sign.ws.CP.e75
+    , vn.coef.sign.ws.CP.sqd
+    , vn.coef.sign.ws.CP.cbd
+    , vn.coef.sign.ws.CP.log
+  )
+  
+  vns.coef.sign.ws.EE <<- c(
+    vn.coef.sign.ws.EE
+    , vn.coef.sign.ws.EE.e25
+    
+    , vn.coef.sign.ws.EE.sqt
+    , vn.coef.sign.ws.EE.e75
+    , vn.coef.sign.ws.EE.sqd
+    , vn.coef.sign.ws.EE.cbd
+    , vn.coef.sign.ws.EE.log
+  )
+  
+  vns.coef.sign.ws.Ash <<- c(
+    vn.coef.sign.ws.Ash
+    , vn.coef.sign.ws.Ash.e25
+    
+    , vn.coef.sign.ws.Ash.sqt
+    , vn.coef.sign.ws.Ash.e75
+    , vn.coef.sign.ws.Ash.sqd
+    , vn.coef.sign.ws.Ash.cbd
+    , vn.coef.sign.ws.Ash.log
+  )
+  
+  vns.coef.sign.ws.NDF_Dig <<- c(
+    vn.coef.sign.ws.NDF_Dig
+    , vn.coef.sign.ws.NDF_Dig.e25
+    
+    , vn.coef.sign.ws.NDF_Dig.sqt
+    , vn.coef.sign.ws.NDF_Dig.e75
+    , vn.coef.sign.ws.NDF_Dig.sqd
+    , vn.coef.sign.ws.NDF_Dig.cbd
+    , vn.coef.sign.ws.NDF_Dig.log
+  )
+  
+  vns.coef.sign.ws.ADL <<- c(
+    vn.coef.sign.ws.ADL
+    , vn.coef.sign.ws.ADL.e25
+    
+    , vn.coef.sign.ws.ADL.sqt
+    , vn.coef.sign.ws.ADL.e75
+    , vn.coef.sign.ws.ADL.sqd
+    , vn.coef.sign.ws.ADL.cbd
+    , vn.coef.sign.ws.ADL.log
+  )
+  
+  vns.coef.sign.ws.OM_Dig <<- c(
+    vn.coef.sign.ws.OM_Dig
+    , vn.coef.sign.ws.OM_Dig.e25
+    
+    , vn.coef.sign.ws.OM_Dig.sqt
+    , vn.coef.sign.ws.OM_Dig.e75
+    , vn.coef.sign.ws.OM_Dig.sqd
+    , vn.coef.sign.ws.OM_Dig.cbd
+    , vn.coef.sign.ws.OM_Dig.log
+  )
+  
+  vns.coef.sign.ws.DM_Dig <<- c(
+    vn.coef.sign.ws.DM_Dig
+    , vn.coef.sign.ws.DM_Dig.e25
+    
+    , vn.coef.sign.ws.DM_Dig.sqt
+    , vn.coef.sign.ws.DM_Dig.e75
+    , vn.coef.sign.ws.DM_Dig.sqd
+    , vn.coef.sign.ws.DM_Dig.cbd
+    , vn.coef.sign.ws.DM_Dig.log
+  )
+  
+  vns.coef.sign.ws.DM <<- c(
+    vn.coef.sign.ws.DM
+    , vn.coef.sign.ws.DM.e25
+    
+    , vn.coef.sign.ws.DM.sqt
+    , vn.coef.sign.ws.DM.e75
+    , vn.coef.sign.ws.DM.sqd
+    , vn.coef.sign.ws.DM.cbd
+    , vn.coef.sign.ws.DM.log
+  )
+  
+  vns.coef.sign.ws.ALL <<- c(
+    
+    vn.coef.sign.ws.intercept
+    , vn.coef.sign.ws.offset
+    , vn.coef.sign.ws.GRAZ
+    
+    , vns.coef.sign.ws.BW 
+    , vns.coef.sign.ws.MBW 
+    , vns.coef.sign.ws.BW_frac_Mat 
+    
+    , vns.coef.sign.ws.ADG 
+    , vns.coef.sign.ws.MY 
+    
+    , vns.coef.sign.ws.NDF 
+    , vns.coef.sign.ws.ADF
+    , vns.coef.sign.ws.CP
+    
+    , vns.coef.sign.ws.EE 
+    , vns.coef.sign.ws.Ash 
+    , vns.coef.sign.ws.ADL 
+    
+    , vns.coef.sign.ws.NDF_Dig
+    , vns.coef.sign.ws.DM_Dig
+    , vns.coef.sign.ws.OM_Dig
+  )
+  
+}
+
+# Bootstrap coefficients
+{
+  # Whole sample
+  vns.coef.bs.BW <<- c(
+    vn.coef.bs.bw
+    , vn.coef.bs.bw.e25
+    
+    , vn.coef.bs.bw.sqt
+    , vn.coef.bs.bw.e75
+    , vn.coef.bs.bw.sqd
+    , vn.coef.bs.bw.cbd
+    , vn.coef.bs.bw.log
+  )
+  
+  
+  vns.coef.bs.MBW <<- c(
+    vn.coef.bs.mbw
+    , vn.coef.bs.mbw.e25
+    
+    , vn.coef.bs.mbw.sqt
+    , vn.coef.bs.mbw.e75
+    , vn.coef.bs.mbw.sqd
+    , vn.coef.bs.mbw.cbd
+    , vn.coef.bs.mbw.log
+  )
+  
+  vns.coef.bs.BW_fM <<- c(
+    vn.coef.bs.bw_fM
+    , vn.coef.bs.bw_fM.e25
+    
+    , vn.coef.bs.bw_fM.sqt
+    , vn.coef.bs.bw_fM.e75
+    , vn.coef.bs.bw_fM.sqd
+    , vn.coef.bs.bw_fM.cbd
+    , vn.coef.bs.bw_fM.log
+  )
+  
+  vns.coef.bs.ADG <<- c(
+    vn.coef.bs.ADG
+    , vn.coef.bs.ADG.e25
+    
+    , vn.coef.bs.ADG.sqt
+    , vn.coef.bs.ADG.e75
+    , vn.coef.bs.ADG.sqd
+    , vn.coef.bs.ADG.cbd
+    , vn.coef.bs.ADG.log
+  )
+  
+  
+  vns.coef.bs.MY <<- c(
+    vn.coef.bs.MY
+    , vn.coef.bs.MY.e25
+    
+    , vn.coef.bs.MY.sqt
+    , vn.coef.bs.MY.e75
+    , vn.coef.bs.MY.sqd
+    , vn.coef.bs.MY.cbd
+    , vn.coef.bs.MY.log
+  )
+  
+  
+  vns.coef.bs.GES <<- c(
+    vn.coef.bs.GES
+    , vn.coef.bs.GES.e25
+    
+    , vn.coef.bs.GES.sqt
+    , vn.coef.bs.GES.e75
+    , vn.coef.bs.GES.sqd
+    , vn.coef.bs.GES.cbd
+    , vn.coef.bs.GES.log
+  )
+  
+  vns.coef.bs.NDF <<- c(
+    vn.coef.bs.NDF
+    , vn.coef.bs.NDF.e25
+    
+    , vn.coef.bs.NDF.sqt
+    , vn.coef.bs.NDF.e75
+    , vn.coef.bs.NDF.sqd
+    , vn.coef.bs.NDF.cbd
+    , vn.coef.bs.NDF.log
+  )
+  
+  vns.coef.bs.ADF <<- c(
+    vn.coef.bs.ADF
+    , vn.coef.bs.ADF.e25
+    
+    , vn.coef.bs.ADF.sqt
+    , vn.coef.bs.ADF.e75
+    , vn.coef.bs.ADF.sqd
+    , vn.coef.bs.ADF.cbd
+    , vn.coef.bs.ADF.log
+  )
+  
+  vns.coef.bs.CP <<- c(
+    vn.coef.bs.CP
+    , vn.coef.bs.CP.e25
+    
+    , vn.coef.bs.CP.sqt
+    , vn.coef.bs.CP.e75
+    , vn.coef.bs.CP.sqd
+    , vn.coef.bs.CP.cbd
+    , vn.coef.bs.CP.log
+  )
+  
+  vns.coef.bs.EE <<- c(
+    vn.coef.bs.EE
+    , vn.coef.bs.EE.e25
+    
+    , vn.coef.bs.EE.sqt
+    , vn.coef.bs.EE.e75
+    , vn.coef.bs.EE.sqd
+    , vn.coef.bs.EE.cbd
+    , vn.coef.bs.EE.log
+  )
+  
+  vns.coef.bs.Ash <<- c(
+    vn.coef.bs.Ash
+    , vn.coef.bs.Ash.e25
+    
+    , vn.coef.bs.Ash.sqt
+    , vn.coef.bs.Ash.e75
+    , vn.coef.bs.Ash.sqd
+    , vn.coef.bs.Ash.cbd
+    , vn.coef.bs.Ash.log
+  )
+  
+  vns.coef.bs.NDF_Dig <<- c(
+    vn.coef.bs.NDF_Dig
+    , vn.coef.bs.NDF_Dig.e25
+    
+    , vn.coef.bs.NDF_Dig.sqt
+    , vn.coef.bs.NDF_Dig.e75
+    , vn.coef.bs.NDF_Dig.sqd
+    , vn.coef.bs.NDF_Dig.cbd
+    , vn.coef.bs.NDF_Dig.log
+  )
+  
+  
+  vns.coef.bs.ADL<<- c(
+    vn.coef.bs.Ash
+    , vn.coef.bs.Ash.e25
+    
+    , vn.coef.bs.Ash.sqt
+    , vn.coef.bs.Ash.e75
+    , vn.coef.bs.Ash.sqd
+    , vn.coef.bs.Ash.cbd
+    , vn.coef.bs.Ash.log
+  )
+  
+  vns.coef.bs.OM_Dig <<- c(
+    vn.coef.bs.OM_Dig
+    , vn.coef.bs.OM_Dig.e25
+    
+    , vn.coef.bs.OM_Dig.sqt
+    , vn.coef.bs.OM_Dig.e75
+    , vn.coef.bs.OM_Dig.sqd
+    , vn.coef.bs.OM_Dig.cbd
+    , vn.coef.bs.OM_Dig.log
+  )
+  
+  vns.coef.bs.DM_Dig <<- c(
+    vn.coef.bs.DM_Dig
+    , vn.coef.bs.DM_Dig.e25
+    
+    , vn.coef.bs.DM_Dig.sqt
+    , vn.coef.bs.DM_Dig.e75
+    , vn.coef.bs.DM_Dig.sqd
+    , vn.coef.bs.DM_Dig.cbd
+    , vn.coef.bs.DM_Dig.log
+  )
+  
+  vns.coef.bs.DM <<- c(
+    vn.coef.bs.DM
+    , vn.coef.bs.DM.e25
+    
+    , vn.coef.bs.DM.sqt
+    , vn.coef.bs.DM.e75
+    , vn.coef.bs.DM.sqd
+    , vn.coef.bs.DM.cbd
+    , vn.coef.bs.DM.log
+  )
+  
+  vns.coef.bs.All <<- c(
+    
+    vn.coef.bs.intercept
+    #, vn.coef.bs.offset
+    
+    , vns.coef.bs.BW
+    ,  vns.coef.bs.MBW
+    ,   vns.coef.bs.BW_fM
+    ,vns.coef.bs.ADG
+    
+    
+    ,vns.coef.bs.NDF
+    ,vns.coef.bs.ADF
+    
+    ,vns.coef.bs.CP
+    
+    ,vns.coef.bs.EE
+    ,vns.coef.bs.Ash
+    ,vns.coef.bs.NDF_Dig
+    
+    ,vns.coef.bs.EE
+    ,vns.coef.bs.Ash
+    ,vns.coef.bs.ADL
+    ,vns.coef.bs.OM_Dig
+    ,vns.coef.bs.DM_Dig
+    ,vns.coef.bs.DM
+  )
+  
+  
+} 
+
+# Train dataset coefficients
+{
+  
+  # Whole sample
+  vns.coef.train.BW <<- c(
+    vn.coef.train.bw
+    , vn.coef.train.bw.e25
+    
+    , vn.coef.train.bw.sqt
+    , vn.coef.train.bw.e75
+    , vn.coef.train.bw.sqd
+    , vn.coef.train.bw.cbd
+    , vn.coef.train.bw.log
+  )
+  
+  
+  vns.coef.train.MBW <<- c(
+    vn.coef.train.mbw
+    , vn.coef.train.mbw.e25
+    
+    , vn.coef.train.mbw.sqt
+    , vn.coef.train.mbw.e75
+    , vn.coef.train.mbw.sqd
+    , vn.coef.train.mbw.cbd
+    , vn.coef.train.mbw.log
+  )
+  
+  vns.coef.train.BW_fM <<- c(
+    vn.coef.train.bw_fM
+    , vn.coef.train.bw_fM.e25
+    
+    , vn.coef.train.bw_fM.sqt
+    , vn.coef.train.bw_fM.e75
+    , vn.coef.train.bw_fM.sqd
+    , vn.coef.train.bw_fM.cbd
+    , vn.coef.train.bw_fM.log
+  )
+  
+  vns.coef.train.ADG <<- c(
+    vn.coef.train.ADG
+    , vn.coef.train.ADG.e25
+    
+    , vn.coef.train.ADG.sqt
+    , vn.coef.train.ADG.e75
+    , vn.coef.train.ADG.sqd
+    , vn.coef.train.ADG.cbd
+    , vn.coef.train.ADG.log
+  )
+  
+  
+  vns.coef.train.MY <<- c(
+    vn.coef.train.MY
+    , vn.coef.train.MY.e25
+    
+    , vn.coef.train.MY.sqt
+    , vn.coef.train.MY.e75
+    , vn.coef.train.MY.sqd
+    , vn.coef.train.MY.cbd
+    , vn.coef.train.MY.log
+  )
+  
+  
+  vns.coef.train.GES <<- c(
+    vn.coef.train.GES
+    , vn.coef.train.GES.e25
+    
+    , vn.coef.train.GES.sqt
+    , vn.coef.train.GES.e75
+    , vn.coef.train.GES.sqd
+    , vn.coef.train.GES.cbd
+    , vn.coef.train.GES.log
+  )
+  
+  vns.coef.train.NDF <<- c(
+    vn.coef.train.NDF
+    , vn.coef.train.NDF.e25
+    
+    , vn.coef.train.NDF.sqt
+    , vn.coef.train.NDF.e75
+    , vn.coef.train.NDF.sqd
+    , vn.coef.train.NDF.cbd
+    , vn.coef.train.NDF.log
+  )
+  
+  vns.coef.train.ADF <<- c(
+    vn.coef.train.ADF
+    , vn.coef.train.ADF.e25
+    
+    , vn.coef.train.ADF.sqt
+    , vn.coef.train.ADF.e75
+    , vn.coef.train.ADF.sqd
+    , vn.coef.train.ADF.cbd
+    , vn.coef.train.ADF.log
+  )
+  
+  vns.coef.train.CP <<- c(
+    vn.coef.train.CP
+    , vn.coef.train.CP.e25
+    
+    , vn.coef.train.CP.sqt
+    , vn.coef.train.CP.e75
+    , vn.coef.train.CP.sqd
+    , vn.coef.train.CP.cbd
+    , vn.coef.train.CP.log
+  )
+  
+  vns.coef.train.EE <<- c(
+    vn.coef.train.EE
+    , vn.coef.train.EE.e25
+    
+    , vn.coef.train.EE.sqt
+    , vn.coef.train.EE.e75
+    , vn.coef.train.EE.sqd
+    , vn.coef.train.EE.cbd
+    , vn.coef.train.EE.log
+  )
+  
+  vns.coef.train.Ash <<- c(
+    vn.coef.train.Ash
+    , vn.coef.train.Ash.e25
+    
+    , vn.coef.train.Ash.sqt
+    , vn.coef.train.Ash.e75
+    , vn.coef.train.Ash.sqd
+    , vn.coef.train.Ash.cbd
+    , vn.coef.train.Ash.log
+  )
+  
+  vns.coef.train.NDF_Dig <<- c(
+    vn.coef.train.NDF_Dig
+    , vn.coef.train.NDF_Dig.e25
+    
+    , vn.coef.train.NDF_Dig.sqt
+    , vn.coef.train.NDF_Dig.e75
+    , vn.coef.train.NDF_Dig.sqd
+    , vn.coef.train.NDF_Dig.cbd
+    , vn.coef.train.NDF_Dig.log
+  )
+  
+  
+  vns.coef.train.ADL<<- c(
+    vn.coef.train.ADL
+    , vn.coef.train.ADL.e25
+    
+    , vn.coef.train.ADL.sqt
+    , vn.coef.train.ADL.e75
+    , vn.coef.train.ADL.sqd
+    , vn.coef.train.ADL.cbd
+    , vn.coef.train.ADL.log
+  )
+  
+  vns.coef.train.OM_Dig <<- c(
+    vn.coef.train.OM_Dig
+    , vn.coef.train.OM_Dig.e25
+    
+    , vn.coef.train.OM_Dig.sqt
+    , vn.coef.train.OM_Dig.e75
+    , vn.coef.train.OM_Dig.sqd
+    , vn.coef.train.OM_Dig.cbd
+    , vn.coef.train.OM_Dig.log
+  )
+  
+  vns.coef.train.DM_Dig <<- c(
+    vn.coef.train.DM_Dig
+    , vn.coef.train.DM_Dig.e25
+    
+    , vn.coef.train.DM_Dig.sqt
+    , vn.coef.train.DM_Dig.e75
+    , vn.coef.train.DM_Dig.sqd
+    , vn.coef.train.DM_Dig.cbd
+    , vn.coef.train.DM_Dig.log
+  )
+  
+  vns.coef.train.DM <<- c(
+    vn.coef.train.DM
+    , vn.coef.train.DM.e25
+    
+    , vn.coef.train.DM.sqt
+    , vn.coef.train.DM.e75
+    , vn.coef.train.DM.sqd
+    , vn.coef.train.DM.cbd
+    , vn.coef.train.DM.log
+  )
+  
+  vns.coef.train.ALL <<- c(
+    
+    
+    vn.coef.train.intercept
+   # , vn.coef.train.offset
+   , vn.coef.train.GRAZ
+   
+    , vns.coef.train.BW
+    ,  vns.coef.train.MBW
+    ,   vns.coef.train.BW_fM
+    ,vns.coef.train.ADG
+    
+    
+    ,vns.coef.train.NDF
+    ,vns.coef.train.ADF
+    
+    ,vns.coef.train.CP
+    
+    ,vns.coef.train.EE
+    ,vns.coef.train.Ash
+    ,vns.coef.train.ADL
+   
+   ,vns.coef.train.NDF_Dig
+    ,vns.coef.train.OM_Dig
+    ,vns.coef.train.DM_Dig
+  )
+  
+  
+} 
+
+# VIFs all
+{
+vns.VIF.ALL <<- c(
+   vn.VIF.GRAZ
   , vn.VIF.bw 
   , vn.VIF.mbw 
   , vn.VIF.bw_fM
@@ -623,9 +1287,25 @@ model.variables.all <<- c(
   , vn.VIF.DM_Dig 
   , vn.VIF.OM_Dig 
   , vn.VIF.DM
+   )
   
   
-  # Variable importance (ML methods only)
+}
+
+# ALL COEF variables
+{
+  
+coefficients.variables.all <<- c(
+  
+  model.variables.identifiers
+  , vns.coef.ws.ALL 
+  , vns.coef.se.ws.ALL
+  , vns.coef.sign.ws.ALL
+  , vns.coef.bs.All
+  , vns.coef.train.ALL
+  , vns.VIF.ALL
+  
+       # Variable importance (ML methods only)
   ,vn.mn.var.imp.int 
   ,vn.mn.var.imp.BW 
   ,vn.mn.var.imp.MBW 
@@ -681,1039 +1361,112 @@ model.variables.all <<- c(
   ,vn.sd.var.imp.DM_digest
   ,vn.sd.var.imp.OM_digest 
   ,vn.sd.var.imp.DM
-  
-  
-  # Validation plots
-  , vn.ws.observed
-  ,  vn.ws.predicted
-  , vn.ws.predicted.base
-  , vn.ws.residuals
-  , vn.ws.rms.residuals
-  
-  
-  
-  
-  # Fold conditioning
-  
-  ,  vn.all.treatment.IDs
-  ,  vn.all.experiment.IDs
-  
-  
-  , vn.train.t.IDS 
-  , vn.train.t.IDS.length  
-  
-  , vn.test.t.IDS 
-  , vn.test.t.IDS.length
-  
-  , vn.t.IDS.CCs 
-  , vn.t.IDS.CCs.remaining 
-  
-  
-  , vn.total.exp.sample.size
-  , vn.total.trt.sample.size
-  , vn.total.animal.sample.size
-  
-  
-  , vn.all.data 
-  , vn.r.cond 
-  
 )
   
-} # All out variables
-
-{
-  
-model.perf.summary.variables.all <<- c(
-  
-  
-  model.variables.identifiers
-  
-  
-  ,  vn.best.in.formula 
-  , vn.is.best.tier 
-  , vn.best.in.class 
-  , vn.best.global 
-  
-  
-  
-  ,vn.test.r2
-  , vn.test.w.r2
-  
-  ,vn.test.nrmse
-  , vn.test.w.nrmse
-  
-  
-  # Fold averaged performance metrics
-  # Basic (unweighted) performance metrics
-  , vn.R2.mean 
-  , vn.nRMSE.mean 
-  , vn.CCC.mean 
-  , vn.AIC.mean 
-  
-  , vn.R2.sd 
-  , vn.nRMSE.sd 
-  , vn.CCC.sd 
-  , vn.AIC.sd 
-  
-  
-  # Basic (weighted) performance metrics
-  , vn.w.R2.mean 
-  , vn.w.nRMSE.mean 
-  , vn.w.CCC.mean 
-  #, vn.w.AIC.mean 
-  
-  
-  , vn.w.R2.sd 
-  , vn.w.nRMSE.sd 
-  , vn.w.CCC.sd
-  , vn.w.AIC.sd 
-  
-  
-  # Whole sample performance metrics
-  ,vn.ws.R2 
-  ,vn.ws.nRMSE
-  ,vn.ws.CCC 
-  ,vn.ws.AIC 
-  
-  ,vn.ws.w.R2 
-  ,vn.ws.w.nRMSE
-  ,vn.ws.w.CCC 
-  ,vn.ws.w.AIC 
-  
-  
-)
-  
-} # Performance summary variables
-
-
-{
-fold.cond.variables.all <<- c(
-  
-  model.variables.identifiers
-  
-  , vn.train.t.IDS
-  , vn.train.t.IDS.length
-  
-  , vn.test.t.IDS
-  , vn.test.t.IDS.length
-  
-  , vn.t.IDS.CCs
-  , vn.t.IDS.CCs.remaining
-  
-  
-  
-)
-  
-} # fold parmaters
-
-variable.names.sub.sample <- c(
-  
-  model.variables.identifiers
-  ,  vn.all.treatment.IDs
-  ,  vn.all.experiment.IDs
-  
-  , vn.total.exp.sample.size
-  , vn.total.trt.sample.size
-  , vn.total.animal.sample.size
-  
-)
-
-
-
-coefficients.variables.all <<-c(
-  
-  model.variables.identifiers
-  
-  
-  ,  vn.coef.ws.intercept 
-  ,  vn.coef.se.ws.intercept
-  ,  vn.coef.sign.ws.intercept
-  
-  
-  , vn.coef.ws.offset 
-  , vn.coef.se.ws.offset 
-  , vn.coef.sign.ws.offset 
-  
-  , vn.coef.ws.offset.plus.intercept 
-  
-  
-  , vn.coef.ws.bw 
-  , vn.coef.se.ws.bw
-  , vn.coef.sign.ws.bw
-  
-  , vn.coef.ws.mbw 
-  , vn.coef.se.ws.mbw
-  , vn.coef.sign.ws.mbw
-  
-  , vn.coef.ws.bw_frac_Mat 
-  , vn.coef.se.ws.bw_frac_Mat 
-  , vn.coef.sign.ws.BW_frac_Mat 
-  
-  
-  , vn.coef.ws.ADG 
-  , vn.coef.se.ws.ADG
-  , vn.coef.sign.ws.ADG
-  
-  
-  , vn.coef.ws.MY
-  ,  vn.coef.se.ws.MY
-  ,  vn.coef.sign.ws.MY
-  
-  , vn.coef.ws.NDF 
-  , vn.coef.se.ws.NDF
-  , vn.coef.sign.ws.NDF
-  
-  
-  , vn.coef.ws.ADF 
-  , vn.coef.se.ws.ADF
-  , vn.coef.sign.ws.ADF
-  
-  , vn.coef.ws.CP 
-  , vn.coef.se.ws.CP
-  , vn.coef.sign.ws.CP
-  
-  
-  ,vn.coef.ws.Ash 
-  , vn.coef.se.ws.Ash
-  , vn.coef.sign.ws.Ash
-  
-  ,vn.coef.ws.EE 
-  ,  vn.coef.se.ws.EE
-  ,  vn.coef.sign.ws.EE
-  
-  ,vn.coef.ws.NDF_Dig
-  ,  vn.coef.se.ws.DM_Dig
-  ,  vn.coef.sign.ws.DM_Dig
-  
-  
-  , vn.coef.ws.ADL
-  ,  vn.coef.se.ws.ADL
-  ,  vn.coef.sign.ws.ADL
-  
-  
-  , vn.coef.ws.DM_Dig
-  ,  vn.coef.se.ws.DM_Dig
-  ,  vn.coef.sign.ws.DM_Dig
-  
-  , vn.coef.ws.OM_Dig
-  ,  vn.coef.se.ws.OM_Dig
-  ,  vn.coef.sign.ws.OM_Dig
-  
-  , vn.coef.ws.DM
-  ,  vn.coef.se.ws.DM
-  ,  vn.coef.sign.ws.DM
-  
-  
-  # Extended variable coefficients
-  
-  , vn.coef.ws.bw.sqt
-  , vn.coef.se.ws.bw.sqt
-  , vn.coef.ws.bw.sqd
-  , vn.coef.se.ws.bw.sqd
-  
-  , vn.coef.ws.mbw.sqt
-  , vn.coef.se.ws.mbw.sqt
-  , vn.coef.ws.mbw.sqd
-  , vn.coef.se.ws.mbw.sqd
-  
-  , vn.coef.ws.bw_frac_Mat.sqt
-  , vn.coef.se.ws.bw_frac_Mat.sqt
-  , vn.coef.ws.bw_frac_Mat.sqd
-  , vn.coef.se.ws.bw_frac_Mat.sqd
-  
-  , vn.coef.ws.ADG.sqt  
-  , vn.coef.se.ws.ADG.sqt
-  , vn.coef.ws.ADG.sqd
-  , vn.coef.se.ws.ADG.sqd
-  
-  , vn.coef.ws.NDF.sqt  
-  , vn.coef.se.ws.NDF.sqt
-  , vn.coef.ws.NDF.sqd
-  , vn.coef.se.ws.NDF.sqd
-  
-  , vn.coef.ws.ADF.sqt  
-  , vn.coef.se.ws.ADF.sqt
-  , vn.coef.ws.ADF.sqd
-  , vn.coef.se.ws.ADF.sqd
-  
-  , vn.coef.ws.CP.sqt  
-  , vn.coef.se.ws.CP.sqt
-  , vn.coef.ws.CP.sqd
-  , vn.coef.se.ws.CP.sqd
-  
-  
-  # Variance inflation factors
-  , vn.VIF.bw 
-  , vn.VIF.mbw 
-  , vn.VIF.bw_fM 
-  , vn.VIF.ADG 
-  , vn.VIF.MY 
-  , vn.VIF.NDF 
-  , vn.VIF.ADF 
-  , vn.VIF.CP 
-  , vn.VIF.EE 
-  , vn.VIF.Ash 
-  , vn.VIF.NDF_Dig 
-  , vn.VIF.DM_Dig 
-  , vn.VIF.OM_Dig 
-  , vn.VIF.DM
-  
-) 
-
-
-
-# Groupings of coefficient variables
-
-# Whole sample
-vns.coef.ws.BW <<- c(
-  vn.coef.ws.bw
-  , vn.coef.ws.bw.e25
-  
-  , vn.coef.ws.bw.sqt
-  , vn.coef.ws.bw.e75
-  , vn.coef.ws.bw.sqd
-  , vn.coef.ws.bw.cbd
-  , vn.coef.ws.bw.log
-)
-
-
-vns.coef.ws.MBW <<- c(
-  vn.coef.ws.mbw
-  , vn.coef.ws.mbw.e25
-  
-  , vn.coef.ws.mbw.sqt
-  , vn.coef.ws.mbw.e75
-  , vn.coef.ws.mbw.sqd
-  , vn.coef.ws.mbw.cbd
-  , vn.coef.ws.mbw.log
-)
-
-vns.coef.ws.BW_fM <<- c(
-  vn.coef.ws.bw_frac_Mat
-  , vn.coef.ws.bw_frac_Mat.e25
-  
-  , vn.coef.ws.bw_frac_Mat.sqt
-  , vn.coef.ws.bw_frac_Mat.e75
-  , vn.coef.ws.bw_frac_Mat.sqd
-  , vn.coef.ws.bw_frac_Mat.cbd
-  , vn.coef.ws.bw_frac_Mat.log
-)
-
-vns.coef.ws.ADG <<- c(
-  vn.coef.ws.ADG
-  , vn.coef.ws.ADG.e25
-  
-  , vn.coef.ws.ADG.sqt
-  , vn.coef.ws.ADG.e75
-  , vn.coef.ws.ADG.sqd
-  , vn.coef.ws.ADG.cbd
-  , vn.coef.ws.ADG.log
-)
-
-vns.coef.ws.MY <<- c(
-  vn.coef.ws.MY
-  , vn.coef.ws.MY.e25
-  
-  , vn.coef.ws.MY.sqt
-  , vn.coef.ws.MY.e75
-  , vn.coef.ws.MY.sqd
-  , vn.coef.ws.MY.cbd
-  , vn.coef.ws.MY.log
-)
-
-vns.coef.ws.GES <<- c(
-  vn.coef.ws.GES
-  , vn.coef.ws.GES.e25
-  
-  , vn.coef.ws.GES.sqt
-  , vn.coef.ws.GES.e75
-  , vn.coef.ws.GES.sqd
-  , vn.coef.ws.GES.cbd
-  , vn.coef.ws.GES.log
-)
-
-vns.coef.ws.NDF <<- c(
-  vn.coef.ws.NDF
-  , vn.coef.ws.NDF.e25
-  
-  , vn.coef.ws.NDF.sqt
-  , vn.coef.ws.NDF.e75
-  , vn.coef.ws.NDF.sqd
-  , vn.coef.ws.NDF.cbd
-  , vn.coef.ws.NDF.log
-)
-
-vns.coef.ws.ADF <<- c(
-  vn.coef.ws.ADF
-  , vn.coef.ws.ADF.e25
-  
-  , vn.coef.ws.ADF.sqt
-  , vn.coef.ws.ADF.e75
-  , vn.coef.ws.ADF.sqd
-  , vn.coef.ws.ADF.cbd
-  , vn.coef.ws.ADF.log
-)
-
-vns.coef.ws.CP <<- c(
-  vn.coef.ws.CP
-  , vn.coef.ws.CP.e25
-  
-  , vn.coef.ws.CP.sqt
-  , vn.coef.ws.CP.e75
-  , vn.coef.ws.CP.sqd
-  , vn.coef.ws.CP.cbd
-  , vn.coef.ws.CP.log
-)
-
-vns.coef.ws.EE <<- c(
-  vn.coef.ws.EE
-  , vn.coef.ws.EE.e25
-  
-  , vn.coef.ws.EE.sqt
-  , vn.coef.ws.EE.e75
-  , vn.coef.ws.EE.sqd
-  , vn.coef.ws.EE.cbd
-  , vn.coef.ws.EE.log
-)
-
-vns.coef.ws.Ash <<- c(
-  vn.coef.ws.Ash
-  , vn.coef.ws.Ash.e25
-  
-  , vn.coef.ws.Ash.sqt
-  , vn.coef.ws.Ash.e75
-  , vn.coef.ws.Ash.sqd
-  , vn.coef.ws.Ash.cbd
-  , vn.coef.ws.Ash.log
-)
-
-vns.coef.ws.NDF_Dig <<- c(
-  vn.coef.ws.NDF_Dig
-  , vn.coef.ws.NDF_Dig.e25
-  
-  , vn.coef.ws.NDF_Dig.sqt
-  , vn.coef.ws.NDF_Dig.e75
-  , vn.coef.ws.NDF_Dig.sqd
-  , vn.coef.ws.NDF_Dig.cbd
-  , vn.coef.ws.NDF_Dig.log
-)
-
-
-vns.coef.ws.ADL <<- c(
-  vn.coef.ws.ADL
-  , vn.coef.ws.ADL.e25
-  
-  , vn.coef.ws.ADL.sqt
-  , vn.coef.ws.ADL.e75
-  , vn.coef.ws.ADL.sqd
-  , vn.coef.ws.ADL.cbd
-  , vn.coef.ws.ADL.log
-)
-
-vns.coef.ws.DM_Digest <<- c(
-  vn.coef.ws.DM_Dig
-  , vn.coef.ws.DM_Dig.e25
-  
-  , vn.coef.ws.DM_Dig.sqt
-  , vn.coef.ws.DM_Dig.e75
-  , vn.coef.ws.DM_Dig.sqd
-  , vn.coef.ws.DM_Dig.cbd
-  , vn.coef.ws.DM_Dig.log
-)
-
-vns.coef.ws.OM_Digest <<- c(
-  vn.coef.ws.OM_Dig
-  , vn.coef.ws.OM_Dig.e25
-  
-  , vn.coef.ws.OM_Dig.sqt
-  , vn.coef.ws.OM_Dig.e75
-  , vn.coef.ws.OM_Dig.sqd
-  , vn.coef.ws.OM_Dig.cbd
-  , vn.coef.ws.OM_Dig.log
-)
-
-vns.coef.ws.DM <<- c(
-  vn.coef.ws.DM
-  , vn.coef.ws.DM.e25
-  
-  , vn.coef.ws.DM.sqt
-  , vn.coef.ws.DM.e75
-  , vn.coef.ws.DM.sqd
-  , vn.coef.ws.DM.cbd
-  , vn.coef.ws.DM.log
-)
-
-# STANDARD ERRORS OF COEFFICIENTS
-
-vns.coef.se.ws.BW <<- c(
-  vn.coef.se.ws.bw
-  , vn.coef.se.ws.bw.e25
-  
-  , vn.coef.se.ws.bw.sqt
-  , vn.coef.se.ws.bw.e75
-  , vn.coef.se.ws.bw.sqd
-  , vn.coef.se.ws.bw.cbd
-  , vn.coef.se.ws.bw.log
-)
-
-
-vns.coef.se.ws.MBW <<- c(
-  vn.coef.se.ws.mbw
-  , vn.coef.se.ws.mbw.e25
-  
-  , vn.coef.se.ws.mbw.sqt
-  , vn.coef.se.ws.mbw.e75
-  , vn.coef.se.ws.mbw.sqd
-  , vn.coef.se.ws.mbw.cbd
-  , vn.coef.se.ws.mbw.log
-)
-
-vns.coef.se.ws.BW_fM <<- c(
-  vn.coef.se.ws.bw_frac_Mat
-  , vn.coef.se.ws.bw_frac_Mat.e25
-  
-  , vn.coef.se.ws.bw_frac_Mat.sqt
-  , vn.coef.se.ws.bw_frac_Mat.e75
-  , vn.coef.se.ws.bw_frac_Mat.sqd
-  , vn.coef.se.ws.bw_frac_Mat.cbd
-  , vn.coef.se.ws.bw_frac_Mat.log
-)
-
-
-vns.coef.se.ws.ADG <<- c(
-  vn.coef.se.ws.ADG
-  , vn.coef.se.ws.ADG.e25
-  
-  , vn.coef.se.ws.ADG.sqt
-  , vn.coef.se.ws.ADG.e75
-  , vn.coef.se.ws.ADG.sqd
-  , vn.coef.se.ws.ADG.cbd
-  , vn.coef.se.ws.ADG.log
-)
-
-vns.coef.se.ws.MY <<- c(
-  vn.coef.se.ws.MY
-  , vn.coef.se.ws.MY.e25
-  
-  , vn.coef.se.ws.MY.sqt
-  , vn.coef.se.ws.MY.e75
-  , vn.coef.se.ws.MY.sqd
-  , vn.coef.se.ws.MY.cbd
-  , vn.coef.se.ws.MY.log
-)
-
-vns.coef.se.ws.GES <<- c(
-  vn.coef.se.ws.GES
-  , vn.coef.se.ws.GES.e25
-  
-  , vn.coef.se.ws.GES.sqt
-  , vn.coef.se.ws.GES.e75
-  , vn.coef.se.ws.GES.sqd
-  , vn.coef.se.ws.GES.cbd
-  , vn.coef.se.ws.GES.log
-)
-
-
-vns.coef.se.ws.NDF <<- c(
-  vn.coef.se.ws.NDF
-  , vn.coef.se.ws.NDF.e25
-  
-  , vn.coef.se.ws.NDF.sqt
-  , vn.coef.se.ws.NDF.e75
-  , vn.coef.se.ws.NDF.sqd
-  , vn.coef.se.ws.NDF.cbd
-  , vn.coef.se.ws.NDF.log
-)
-
-vns.coef.se.ws.ADF <<- c(
-  vn.coef.se.ws.ADF
-  , vn.coef.se.ws.ADF.e25
-  
-  , vn.coef.se.ws.ADF.sqt
-  , vn.coef.se.ws.ADF.e75
-  , vn.coef.se.ws.ADF.sqd
-  , vn.coef.se.ws.ADF.cbd
-  , vn.coef.se.ws.ADF.log
-)
-
-vns.coef.se.ws.CP <<- c(
-  vn.coef.se.ws.CP
-  , vn.coef.se.ws.CP.e25
-  
-  , vn.coef.se.ws.CP.sqt
-  , vn.coef.se.ws.CP.e75
-  , vn.coef.se.ws.CP.sqd
-  , vn.coef.se.ws.CP.cbd
-  , vn.coef.se.ws.CP.log
-)
-
-vns.coef.se.ws.EE <<- c(
-  vn.coef.se.ws.EE
-  , vn.coef.se.ws.EE.e25
-  
-  , vn.coef.se.ws.EE.sqt
-  , vn.coef.se.ws.EE.e75
-  , vn.coef.se.ws.EE.sqd
-  , vn.coef.se.ws.EE.cbd
-  , vn.coef.se.ws.EE.log
-)
-
-vns.coef.se.ws.Ash <<- c(
-  vn.coef.se.ws.Ash
-  , vn.coef.se.ws.Ash.e25
-  
-  , vn.coef.se.ws.Ash.sqt
-  , vn.coef.se.ws.Ash.e75
-  , vn.coef.se.ws.Ash.sqd
-  , vn.coef.se.ws.Ash.cbd
-  , vn.coef.se.ws.Ash.log
-)
-
-vns.coef.se.ws.NDF_Dig <<- c(
-  vn.coef.se.ws.NDF_Dig
-  , vn.coef.se.ws.NDF_Dig.e25
-  
-  , vn.coef.se.ws.NDF_Dig.sqt
-  , vn.coef.se.ws.NDF_Dig.e75
-  , vn.coef.se.ws.NDF_Dig.sqd
-  , vn.coef.se.ws.NDF_Dig.cbd
-  , vn.coef.se.ws.NDF_Dig.log
-)
-
-vns.coef.se.ws.ADL <<- c(
-  vn.coef.se.ws.ADL
-  , vn.coef.se.ws.ADL.e25
-  
-  , vn.coef.se.ws.ADL.sqt
-  , vn.coef.se.ws.ADL.e75
-  , vn.coef.se.ws.ADL.sqd
-  , vn.coef.se.ws.ADL.cbd
-  , vn.coef.se.ws.ADL.log
-)
-
-vns.coef.se.ws.OM_Dig <<- c(
-  vn.coef.se.ws.OM_Dig
-  , vn.coef.se.ws.OM_Dig.e25
-  
-  , vn.coef.se.ws.OM_Dig.sqt
-  , vn.coef.se.ws.OM_Dig.e75
-  , vn.coef.se.ws.OM_Dig.sqd
-  , vn.coef.se.ws.OM_Dig.cbd
-  , vn.coef.se.ws.OM_Dig.log
-)
-
-vns.coef.se.ws.DM_Dig <<- c(
-  vn.coef.se.ws.DM_Dig
-  , vn.coef.se.ws.DM_Dig.e25
-  
-  , vn.coef.se.ws.DM_Dig.sqt
-  , vn.coef.se.ws.DM_Dig.e75
-  , vn.coef.se.ws.DM_Dig.sqd
-  , vn.coef.se.ws.DM_Dig.cbd
-  , vn.coef.se.ws.DM_Dig.log
-)
-
-vns.coef.se.ws.DM <<- c(
-  vn.coef.se.ws.DM
-  , vn.coef.se.ws.DM.e25
-  
-  , vn.coef.se.ws.DM.sqt
-  , vn.coef.se.ws.DM.e75
-  , vn.coef.se.ws.DM.sqd
-  , vn.coef.se.ws.DM.cbd
-  , vn.coef.se.ws.DM.log
-)
-
-
-# SIGNIFICANCE OF COEFFICIENTS
-
-{
-  
-vns.coef.sign.ws.BW <<- c(
-  vn.coef.sign.ws.bw
-  , vn.coef.sign.ws.bw.e25
-  
-  , vn.coef.sign.ws.bw.sqt
-  , vn.coef.sign.ws.bw.e75
-  , vn.coef.sign.ws.bw.sqd
-  , vn.coef.sign.ws.bw.cbd
-  , vn.coef.sign.ws.bw.log
-)
-
-
-vns.coef.sign.ws.MBW <<- c(
-  vn.coef.sign.ws.mbw
-  , vn.coef.sign.ws.mbw.e25
-  
-  , vn.coef.sign.ws.mbw.sqt
-  , vn.coef.sign.ws.mbw.e75
-  , vn.coef.sign.ws.mbw.sqd
-  , vn.coef.sign.ws.mbw.cbd
-  , vn.coef.sign.ws.mbw.log
-)
-
-vns.coef.sign.ws.BW_frac_Mat <<- c(
-  vn.coef.sign.ws.BW_frac_Mat
-  , vn.coef.sign.ws.BW_frac_Mat.e25
-  
-  , vn.coef.sign.ws.BW_frac_Mat.sqt
-  , vn.coef.sign.ws.BW_frac_Mat.e75
-  , vn.coef.sign.ws.BW_frac_Mat.sqd
-  , vn.coef.sign.ws.BW_frac_Mat.cbd
-  , vn.coef.sign.ws.BW_frac_Mat.log
-)
-
-
-vns.coef.sign.ws.ADG <<- c(
-  vn.coef.sign.ws.ADG
-  , vn.coef.sign.ws.ADG.e25
-  
-  , vn.coef.sign.ws.ADG.sqt
-  , vn.coef.sign.ws.ADG.e75
-  , vn.coef.sign.ws.ADG.sqd
-  , vn.coef.sign.ws.ADG.cbd
-  , vn.coef.sign.ws.ADG.log
-)
-
-vns.coef.sign.ws.MY <<- c(
-  vn.coef.sign.ws.MY
-  , vn.coef.sign.ws.MY.e25
-  
-  , vn.coef.sign.ws.MY.sqt
-  , vn.coef.sign.ws.MY.e75
-  , vn.coef.sign.ws.MY.sqd
-  , vn.coef.sign.ws.MY.cbd
-  , vn.coef.sign.ws.MY.log
-)
-
-vns.coef.sign.ws.GES <<- c(
-  vn.coef.sign.ws.GES
-  , vn.coef.sign.ws.GES.e25
-  
-  , vn.coef.sign.ws.GES.sqt
-  , vn.coef.sign.ws.GES.e75
-  , vn.coef.sign.ws.GES.sqd
-  , vn.coef.sign.ws.GES.cbd
-  , vn.coef.sign.ws.GES.log
-)
-
-
-vns.coef.sign.ws.NDF <<- c(
-  vn.coef.sign.ws.NDF
-  , vn.coef.sign.ws.NDF.e25
-  
-  , vn.coef.sign.ws.NDF.sqt
-  , vn.coef.sign.ws.NDF.e75
-  , vn.coef.sign.ws.NDF.sqd
-  , vn.coef.sign.ws.NDF.cbd
-  , vn.coef.sign.ws.NDF.log
-)
-
-vns.coef.sign.ws.ADF <<- c(
-  vn.coef.sign.ws.ADF
-  , vn.coef.sign.ws.ADF.e25
-  
-  , vn.coef.sign.ws.ADF.sqt
-  , vn.coef.sign.ws.ADF.e75
-  , vn.coef.sign.ws.ADF.sqd
-  , vn.coef.sign.ws.ADF.cbd
-  , vn.coef.sign.ws.ADF.log
-)
-
-vns.coef.sign.ws.CP <<- c(
-  vn.coef.sign.ws.CP
-  , vn.coef.sign.ws.CP.e25
-  
-  , vn.coef.sign.ws.CP.sqt
-  , vn.coef.sign.ws.CP.e75
-  , vn.coef.sign.ws.CP.sqd
-  , vn.coef.sign.ws.CP.cbd
-  , vn.coef.sign.ws.CP.log
-)
-
-vns.coef.sign.ws.EE <<- c(
-  vn.coef.sign.ws.EE
-  , vn.coef.sign.ws.EE.e25
-  
-  , vn.coef.sign.ws.EE.sqt
-  , vn.coef.sign.ws.EE.e75
-  , vn.coef.sign.ws.EE.sqd
-  , vn.coef.sign.ws.EE.cbd
-  , vn.coef.sign.ws.EE.log
-)
-
-vns.coef.sign.ws.Ash <<- c(
-  vn.coef.sign.ws.Ash
-  , vn.coef.sign.ws.Ash.e25
-  
-  , vn.coef.sign.ws.Ash.sqt
-  , vn.coef.sign.ws.Ash.e75
-  , vn.coef.sign.ws.Ash.sqd
-  , vn.coef.sign.ws.Ash.cbd
-  , vn.coef.sign.ws.Ash.log
-)
-
-vns.coef.sign.ws.NDF_Dig <<- c(
-  vn.coef.sign.ws.NDF_Dig
-  , vn.coef.sign.ws.NDF_Dig.e25
-  
-  , vn.coef.sign.ws.NDF_Dig.sqt
-  , vn.coef.sign.ws.NDF_Dig.e75
-  , vn.coef.sign.ws.NDF_Dig.sqd
-  , vn.coef.sign.ws.NDF_Dig.cbd
-  , vn.coef.sign.ws.NDF_Dig.log
-)
-
-vns.coef.sign.ws.ADL <<- c(
-  vn.coef.sign.ws.ADL
-  , vn.coef.sign.ws.ADL.e25
-  
-  , vn.coef.sign.ws.ADL.sqt
-  , vn.coef.sign.ws.ADL.e75
-  , vn.coef.sign.ws.ADL.sqd
-  , vn.coef.sign.ws.ADL.cbd
-  , vn.coef.sign.ws.ADL.log
-)
-
-vns.coef.sign.ws.OM_Dig <<- c(
-  vn.coef.sign.ws.OM_Dig
-  , vn.coef.sign.ws.OM_Dig.e25
-  
-  , vn.coef.sign.ws.OM_Dig.sqt
-  , vn.coef.sign.ws.OM_Dig.e75
-  , vn.coef.sign.ws.OM_Dig.sqd
-  , vn.coef.sign.ws.OM_Dig.cbd
-  , vn.coef.sign.ws.OM_Dig.log
-)
-
-vns.coef.sign.ws.DM_Dig <<- c(
-  vn.coef.sign.ws.DM_Dig
-  , vn.coef.sign.ws.DM_Dig.e25
-  
-  , vn.coef.sign.ws.DM_Dig.sqt
-  , vn.coef.sign.ws.DM_Dig.e75
-  , vn.coef.sign.ws.DM_Dig.sqd
-  , vn.coef.sign.ws.DM_Dig.cbd
-  , vn.coef.sign.ws.DM_Dig.log
-)
-
-vns.coef.sign.ws.DM <<- c(
-  vn.coef.sign.ws.DM
-  , vn.coef.sign.ws.DM.e25
-  
-  , vn.coef.sign.ws.DM.sqt
-  , vn.coef.sign.ws.DM.e75
-  , vn.coef.sign.ws.DM.sqd
-  , vn.coef.sign.ws.DM.cbd
-  , vn.coef.sign.ws.DM.log
-)
-
 }
 
-# Bootstrap coefficients
 
-# Whole sample
-vns.coef.bs.BW <<- c(
-  vn.coef.bs.bw
-  , vn.coef.bs.bw.e25
+{
   
-  , vn.coef.bs.bw.sqt
-  , vn.coef.bs.bw.e75
-  , vn.coef.bs.bw.sqd
-  , vn.coef.bs.bw.cbd
-  , vn.coef.bs.bw.log
+model.variables.all <<- unique( c(
+    
+    model.variables.identifiers
+    
+    , vn.weight.list 
+    
+    , vn.mod.object 
+    , vn.mod.object.ws 
+    
+    # GBR hyperparameters
+    #, vn.k 
+    , vn.nu
+    , vn.m.stop
+    
+    # Model ranking and performance summary
+  
+   , model.perf.summary.variables.all 
+    
+
+    # Regression coefficients
+    , coefficients.variables.all
+    
+    
+    
+    # Best among hyper parameters
+     ,vn.best.hypar.w.R2 
+     ,vn.best.hypar.w.nRMSE 
+     ,vn.best.hypar.w.CCC 
+     ,vn.best.hypar.w.AIC
+    
+     ,vn.best.hypar.ucb.w.R2 
+    ,vn.best.hypar.ucb.w.nRMSE 
+    ,vn.best.hypar.ucb.w.CCC 
+     ,vn.best.hypar.ucb.w.AIC 
+    
+    
+    # Best in tier (all formulae in current tier (and class))
+     ,vn.best.tier.w.R2 
+     ,vn.best.tier.w.nRMSE 
+    ,vn.best.tier.w.CCC 
+     ,vn.best.tier.w.AIC 
+    
+     ,vn.best.tier.w.R2.ucb 
+    ,vn.best.tier.w.nRMSE.ucb 
+     ,vn.best.tier.w.CCC.ucb 
+     ,vn.best.tier.w.AIC.ucb 
+    
+    # Global best - best among all hyperparameters, formulae, and classes
+    ,vn.best.global.w.R2 
+     ,vn.best.global.w.nRMSE 
+     ,vn.best.global.w.CCC 
+     ,vn.best.global.w.AIC
+    
+    ,vn.best.global.w.R2.ucb
+    ,vn.best.global.w.nRMSE.ucb 
+    ,vn.best.global.w.CCC.ucb 
+    ,vn.best.global.w.AIC.ucb
+    
+  
+    
+    # Validation plots
+    , vn.ws.observed
+    ,  vn.ws.predicted
+    , vn.ws.predicted.base
+    , vn.ws.residuals
+    , vn.ws.rms.residuals
+    
+    
+    
+    
+    # Fold conditioning
+    ,  vn.all.treatment.IDs
+    ,  vn.all.experiment.IDs
+    
+    
+    , vn.train.t.IDS 
+    , vn.train.t.IDS.length  
+    
+    , vn.test.t.IDS 
+    , vn.test.t.IDS.length
+    
+    , vn.t.IDS.CCs 
+    , vn.t.IDS.CCs.remaining 
+    
+    
+    , vn.total.exp.sample.size
+    , vn.total.trt.sample.size
+    , vn.total.animal.sample.size
+    
+    
+    , vn.all.data 
+    , vn.r.cond 
+    
+  ) 
 )
-
-
-vns.coef.bs.MBW <<- c(
-  vn.coef.bs.mbw
-  , vn.coef.bs.mbw.e25
-  
-  , vn.coef.bs.mbw.sqt
-  , vn.coef.bs.mbw.e75
-  , vn.coef.bs.mbw.sqd
-  , vn.coef.bs.mbw.cbd
-  , vn.coef.bs.mbw.log
-)
-
-vns.coef.bs.BW_fM <<- c(
-  vn.coef.bs.bw_fM
-  , vn.coef.bs.bw_fM.e25
-  
-  , vn.coef.bs.bw_fM.sqt
-  , vn.coef.bs.bw_fM.e75
-  , vn.coef.bs.bw_fM.sqd
-  , vn.coef.bs.bw_fM.cbd
-  , vn.coef.bs.bw_fM.log
-)
-
-vns.coef.bs.ADG <<- c(
-  vn.coef.bs.ADG
-  , vn.coef.bs.ADG.e25
-  
-  , vn.coef.bs.ADG.sqt
-  , vn.coef.bs.ADG.e75
-  , vn.coef.bs.ADG.sqd
-  , vn.coef.bs.ADG.cbd
-  , vn.coef.bs.ADG.log
-)
-
-
-vns.coef.bs.MY <<- c(
-  vn.coef.bs.MY
-  , vn.coef.bs.MY.e25
-  
-  , vn.coef.bs.MY.sqt
-  , vn.coef.bs.MY.e75
-  , vn.coef.bs.MY.sqd
-  , vn.coef.bs.MY.cbd
-  , vn.coef.bs.MY.log
-)
-
-
-vns.coef.bs.GES <<- c(
-  vn.coef.bs.GES
-  , vn.coef.bs.GES.e25
-  
-  , vn.coef.bs.GES.sqt
-  , vn.coef.bs.GES.e75
-  , vn.coef.bs.GES.sqd
-  , vn.coef.bs.GES.cbd
-  , vn.coef.bs.GES.log
-)
-
-vns.coef.bs.NDF <<- c(
-  vn.coef.bs.NDF
-  , vn.coef.bs.NDF.e25
-  
-  , vn.coef.bs.NDF.sqt
-  , vn.coef.bs.NDF.e75
-  , vn.coef.bs.NDF.sqd
-  , vn.coef.bs.NDF.cbd
-  , vn.coef.bs.NDF.log
-)
-
-vns.coef.bs.ADF <<- c(
-  vn.coef.bs.ADF
-  , vn.coef.bs.ADF.e25
-  
-  , vn.coef.bs.ADF.sqt
-  , vn.coef.bs.ADF.e75
-  , vn.coef.bs.ADF.sqd
-  , vn.coef.bs.ADF.cbd
-  , vn.coef.bs.ADF.log
-)
-
-vns.coef.bs.CP <<- c(
-  vn.coef.bs.CP
-  , vn.coef.bs.CP.e25
-  
-  , vn.coef.bs.CP.sqt
-  , vn.coef.bs.CP.e75
-  , vn.coef.bs.CP.sqd
-  , vn.coef.bs.CP.cbd
-  , vn.coef.bs.CP.log
-)
-
-vns.coef.bs.EE <<- c(
-  vn.coef.bs.EE
-  , vn.coef.bs.EE.e25
-  
-  , vn.coef.bs.EE.sqt
-  , vn.coef.bs.EE.e75
-  , vn.coef.bs.EE.sqd
-  , vn.coef.bs.EE.cbd
-  , vn.coef.bs.EE.log
-)
-
-vns.coef.bs.Ash <<- c(
-  vn.coef.bs.Ash
-  , vn.coef.bs.Ash.e25
-  
-  , vn.coef.bs.Ash.sqt
-  , vn.coef.bs.Ash.e75
-  , vn.coef.bs.Ash.sqd
-  , vn.coef.bs.Ash.cbd
-  , vn.coef.bs.Ash.log
-)
-
-vns.coef.bs.NDF_Dig <<- c(
-  vn.coef.bs.NDF_Dig
-  , vn.coef.bs.NDF_Dig.e25
-  
-  , vn.coef.bs.NDF_Dig.sqt
-  , vn.coef.bs.NDF_Dig.e75
-  , vn.coef.bs.NDF_Dig.sqd
-  , vn.coef.bs.NDF_Dig.cbd
-  , vn.coef.bs.NDF_Dig.log
-)
-
-
-vns.coef.bs.ADL<<- c(
-  vn.coef.bs.Ash
-  , vn.coef.bs.Ash.e25
-  
-  , vn.coef.bs.Ash.sqt
-  , vn.coef.bs.Ash.e75
-  , vn.coef.bs.Ash.sqd
-  , vn.coef.bs.Ash.cbd
-  , vn.coef.bs.Ash.log
-)
-
-vns.coef.bs.OM_Dig <<- c(
-  vn.coef.bs.OM_Dig
-  , vn.coef.bs.OM_Dig.e25
-  
-  , vn.coef.bs.OM_Dig.sqt
-  , vn.coef.bs.OM_Dig.e75
-  , vn.coef.bs.OM_Dig.sqd
-  , vn.coef.bs.OM_Dig.cbd
-  , vn.coef.bs.OM_Dig.log
-)
-
-vns.coef.bs.DM_Dig <<- c(
-  vn.coef.bs.DM_Dig
-  , vn.coef.bs.DM_Dig.e25
-  
-  , vn.coef.bs.DM_Dig.sqt
-  , vn.coef.bs.DM_Dig.e75
-  , vn.coef.bs.DM_Dig.sqd
-  , vn.coef.bs.DM_Dig.cbd
-  , vn.coef.bs.DM_Dig.log
-)
-
-vns.coef.bs.DM <<- c(
-  vn.coef.bs.DM
-  , vn.coef.bs.DM.e25
-  
-  , vn.coef.bs.DM.sqt
-  , vn.coef.bs.DM.e75
-  , vn.coef.bs.DM.sqd
-  , vn.coef.bs.DM.cbd
-  , vn.coef.bs.DM.log
-)
-
-vns.coef.bs.All <<- c(
-  vns.coef.bs.BW
-  ,  vns.coef.bs.MBW
-  ,   vns.coef.bs.BW_fM
-  ,vns.coef.bs.ADG
   
   
-  ,vns.coef.bs.NDF
-  ,vns.coef.bs.ADF
   
-  ,vns.coef.bs.CP
-  
-  ,vns.coef.bs.EE
-  ,vns.coef.bs.Ash
-  ,vns.coef.bs.NDF_Dig
-  
-  ,vns.coef.bs.ADL
-  ,vns.coef.bs.OM_Dig
-  ,vns.coef.bs.DM_Dig
-  ,vns.coef.bs.DM
-)
+} # All out variables
 
 
 
@@ -1722,7 +1475,9 @@ vns.coef.bs.All <<- c(
 all.x.vars <<- c(  
   
   
-  "bw_kg" 
+  'is.extensive'
+  
+  , "bw_kg" 
   , "bw_kg.e25" 
   , "bw_kg.sqt" 
   , "bw_kg.e75"  
@@ -1895,6 +1650,7 @@ main.x.vars <<- all.x.vars[ which(
 ]
 
 
+GRAZ.var <<-   'is.extensive'
 
 all.BW.vars <<- all.x.vars[which(  str_detect(  all.x.vars ,'bw' ) & !(str_detect(  all.x.vars ,'Met' )) ) ] 
 all.MBW.vars <<- all.x.vars[which(  str_detect(  all.x.vars ,'Met_bw' ) ) ] 
@@ -1932,10 +1688,11 @@ suffixes.labs <<-  c(
 
 form.aliases <<- rep(NA, length(all.x.vars) )
 
+label.alias.GRAZ <<- 'GRZ'
 label.alias.BW <<- 'BW'
-label.alias.MBW <<- 'Met_BW'
-label.alias.BWFM <<- 'BW_Frac_MBW'
-label.alias.ADG <<-'ADG'
+label.alias.MBW <<- 'MBW'
+label.alias.BWFM <<- 'BW/Mat'
+label.alias.ADG <<-'DG'
 
 label.alias.MY <<-'MY'
 label.alias.GES <<-'GES'
@@ -1953,12 +1710,13 @@ label.alias.DM <<- 'DM'
 
 label.alias.NDFxNDFD <<- 'NDF*NDFD'
 
-for (e in 1:length(all.x.vars)){
+for ( e in 1 : length( all.x.vars) ) {
   
   # test c.var <- x.vars[1]
   
   c.var <- all.x.vars[e]
   
+  if ( str_detect( c.var , 'is.ext' )   ){  lab.2.add <- label.alias.GRAZ }
   if ( str_detect( c.var , 'bw_kg' )   ){  lab.2.add <- label.alias.BW }
   if ( str_detect( c.var , 'Met_bw_kg' )   ){  lab.2.add <- label.alias.MBW }
   if ( str_detect( c.var , 'BW_frac_Mat' )   ){  lab.2.add <- label.alias.BWFM  }

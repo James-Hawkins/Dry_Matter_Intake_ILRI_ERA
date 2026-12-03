@@ -18,6 +18,7 @@ library('performance')
 library(MASS)
 library('ggh4x')
 library(sjPlot)
+library(stringr)
 
 
 

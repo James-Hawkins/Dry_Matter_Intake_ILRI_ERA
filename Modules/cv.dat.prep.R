@@ -5,7 +5,7 @@
   
 {
   
-d.reg.in.min.vars <-  ( !is.na(d.reg.in$feed_intake_g_d) & !is.na(d.reg.in$bw_kg) &  !is.na(d.reg.in$adg_kg_day) &  !is.na(d.reg.in$Sample.size)  & !is.na(d.reg.in$prod.sys ))
+d.reg.in.min.vars <-  ( !is.na(d.reg.in$feed_intake_g_d) & !is.na(d.reg.in$bw_kg)  &  !is.na(d.reg.in$Sample.size)  & !is.na(d.reg.in$is.extensive ))
   
 
 d.reg.in.dont.exclude <- ( d.reg.in.min.vars )
@@ -30,7 +30,6 @@ d.reg.in.dont.exclude <- ( d.reg.in.min.vars )
   
   cnd.bv.Btau.lact.female.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.cattle & d.reg.in$sex %in% sex.female  & d.reg.in$is_lactating  & d.reg.in$breed.type  %in% breed.cbred & d.reg.in.dont.exclude ) 
   cnd.bv.Btau.non.lact.female.pre.ol <- (d.reg.in.min.vars & d.reg.in$Species == species.cattle & d.reg.in$sex %in% sex.female & !d.reg.in$is_lactating   & d.reg.in$breed.type  %in% breed.cbred & d.reg.in.dont.exclude ) 
-  
   
 
   #  ~ ~ - - - - - - Outlier control --
@@ -68,7 +67,6 @@ d.reg.in.dont.exclude <- ( d.reg.in.min.vars )
     
   d.reg.in <- ols.status.variable.range.method( cnd.sp.male.pre.ol )
   d.reg.in <- ols.status.variable.range.method( cnd.sp.female.pre.ol )
-  
   
   d.reg.in <- ols.status.variable.range.method( cnd.gt.male.pre.ol )
   d.reg.in <- ols.status.variable.range.method( cnd.gt.female.pre.ol )
