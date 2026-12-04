@@ -179,8 +179,8 @@ d$feeding.level.g.d.g.bw <-   d$feeding.level.g.d.kg.bw / 1000
 
 # Lactation/gestation controls
 d$milk_prod_kg_d <- 0 
-d[d$Stage.harmonized ==  "lactating.adult.female" & !is.na(d$Stage.harmonized) & !is.na(d$milk_kg_day) , 'milk_prod_kg_d' ] <-  d[d$Stage.harmonized ==  "lactating.adult.female" & !is.na(d$Stage.harmonized) & !is.na(d$milk_kg_day) , 'milk_kg_day' ]
-d[d$Stage.harmonized !=  "lactating.adult.female" & !is.na(d$Stage.harmonized) , 'milk_prod_kg_d' ] <- 0  
+d[  ( d$Stage.harmonized ==  "lactating.adult.female" |   d$milk_kg_day > 0 ) & !is.na(d$Stage.harmonized) & !is.na(d$milk_kg_day) , 'milk_prod_kg_d' ] <-  d[( d$Stage.harmonized ==  "lactating.adult.female" |   d$milk_kg_day > 0 ) & !is.na(d$Stage.harmonized) & !is.na(d$milk_kg_day) , 'milk_kg_day' ]
+d[ ( d$Stage.harmonized !=  "lactating.adult.female"   ) & !is.na(d$Stage.harmonized) & !is.na(d$milk_kg_day) , 'milk_prod_kg_d' ] <- 0  
 
 d$is_gestating <- FALSE
 d[d$Stage.harmonized ==  "gestating.adult.female" & !is.na(d$Stage.harmonized) , 'is_gestating' ] <-  TRUE
@@ -188,8 +188,8 @@ d[d$Stage.harmonized !=  "gestating.adult.female" & !is.na(d$Stage.harmonized) ,
 
 
 d$is_lactating <- FALSE
-d[d$Stage.harmonized ==  "lactating.adult.female" & !is.na(d$Stage.harmonized) , 'is_lactating' ] <-  TRUE
-d[d$Stage.harmonized !=  "lactating.adult.female" & !is.na(d$Stage.harmonized) , 'is_lactating' ] <-  FALSE
+d[( d$Stage.harmonized ==  "lactating.adult.female" |   d$milk_kg_day > 0 ) & !is.na(d$Stage.harmonized) & !is.na(d$milk_kg_day)  , 'is_lactating' ] <-  TRUE
+d[( d$Stage.harmonized !=  "lactating.adult.female" |   d$milk_kg_day == 0  ) & !is.na(d$Stage.harmonized) & !is.na(d$milk_kg_day) , 'is_lactating' ] <-  FALSE
   
 d$is_castrate <- FALSE
 d[  (  d$Stage.harmonized ==  "adult.male.castrate"  | d$Stage.harmonized ==  "growing.male.castrate"   ) & !is.na(d$Stage.harmonized) , 'is_castrate' ] <-  TRUE

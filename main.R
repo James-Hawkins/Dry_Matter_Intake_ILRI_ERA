@@ -14,6 +14,7 @@ formulae.defs() # Define formulae
 colnames( d.reg.out)
 
 
+d.reg
 
 
 for ( r in 1 : (  nrow(d.reg.out.null)  )  ){

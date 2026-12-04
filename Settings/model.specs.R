@@ -3,17 +3,17 @@
 LR.only <<- TRUE # True if only working on large ruminants 
 
 merge.sexes <<- FALSE # Do you merge both male and female (if yes, set n.sexes to 1)
-merge.breeds <<- TRUE # Do you merge both Indigenous (Bos indicus) and exotic (crossbred/purebred Bos taurus)
+merge.breeds <<- FALSE # Do you merge both Indigenous (Bos indicus) and exotic (crossbred/purebred Bos taurus)
 
 # Sub-samples
 n.species <<- 1 # number of species (i.e. sheep, goat, cattle)
 n.phys.stat <<- 2
 n.sexes <<- 2 # number of sexes (i.e. male, female)
-n.breeds <<- 1 # number of breed types 
+n.breeds <<- 2 # number of breed types 
 
 
 
-formulae.duplicate <<- TRUE # To duplicate the first sex/phys.type formulae for all other strata
+formulae.duplicate <<- FALSE # To duplicate the first sex/phys.type formulae for all other strata
 
 if (  merge.breeds ) { n.breeds <<- 1 ; breed.indig  <<- c( breed.indig  , breed.cbred )  ;  breeds <<- c(breed.indig )} else { n.breeds <<- 2  ; breeds <- c(breed.indig , breed.cbred)}
 
@@ -37,7 +37,7 @@ fold.by.exp <<- TRUE
 
 
 # GBR compute SEs
-compute.GBR.SEs <<- TRUE ; num.boostraps <<- 5  # Bootstraps must be sufficiently high, e.g. > 20
+compute.GBR.SEs <<-   TRUE ; num.boostraps <<- 9  # Bootstraps must be sufficiently high, e.g. > 20
 
 # GBR report SEs in coefficients table (excel file)
 report.GBR.stability <<- FALSE
@@ -106,7 +106,7 @@ remove.outliers.range.method <<- TRUE
 remove.outliers.residual.method <<- TRUE
 
 
-cutoff.ol.s.residual.method <<- 3.5 # Number of standard deviations in regression residual for which higher values get omitted from sample
+cutoff.ol.s.residual.method <<- 2.75 # Number of standard deviations in regression residual for which higher values get omitted from sample
 
 outlier.range.minimum.sr <<- c(
 0
@@ -163,17 +163,17 @@ outlier.range.minimum.bv <<- c(
 
 outlier.range.maximum.bv <<- c(
   1
-  ,600
-  ,25
-  , 900
-  ,  1750
-  , 350
-  , 65
-  , 300
+  ,600 #'  BW in kg
+  , 30 #''feed_intake_kg_d'
+  , 800 #' 'NDF_nutrition'
+  ,  750 #'  'ADF_nutrition'
+  , 350 #'  'CP_nutrition'
+  , 65 #'  ether extract
+  , 300 #'  Ash
   , 2.000
-  , 1000
-  , 1000
-  , 1000
+  , 1000 #' Digestibility
+  , 1000 #' Digestibility
+  , 1000 #' Digestibility
   , 1000
 )
 
