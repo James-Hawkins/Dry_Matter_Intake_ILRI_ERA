@@ -1,4 +1,6 @@
+
 # source(str_c(  modules.dir  ,'cv.dat.prep.R')  )
+
 
 { 
   
@@ -135,8 +137,7 @@ d.reg.in.dont.exclude <- ( d.reg.in.min.vars )
     
   }
   
-  
-  
+
 
 } # OUTLIER CONTROL
   
@@ -206,6 +207,8 @@ for (b in 1 :   n.breeds) {
     # If merging sexes, default to just sex == 1
     if ( merge.sexes ){ col.sexes <-  col.sexes[ which(col.sexes != 2) ]  } 
     
+    # If merging breeeds, default to just sex == 1
+    if ( merge.breeds ){ col.breeds <-  col.breeds[ which(col.breeds != 2) ]  } 
     
     
     col.mf <-  rep(1,   n.folds * n.phys.stat * n.sexes * n.breeds * n.mod.vers  ) 
@@ -353,23 +356,6 @@ for (b in 1 :   n.breeds) {
   reg.out.cond.bv.Btau.non.lact.female <- (d.reg.out$species == species.cattle &  d.reg.out$sex %in% sex.female & d.reg.out$phys.stat == 2 & d.reg.out$breed %in% breed.cbred & !is.na(d.reg.out$breed))
   
   
-  # Reg in conditions
-
-  
-  # Bovines
-  # reg.in.cond.bv.Bind.castr.male <<- (d.reg.in$Species ==  species.cattle & d.reg.in$is_castrate  & d.reg.in$sex %in% sex.male & d.reg.in$breed.type %in% breed.indig & !is.na(d.reg.in$breed.type))
-  # reg.in.cond.bv.Bind.non.castr.male <<- (d.reg.in$Species ==  species.cattle & !d.reg.in$is_castrate  & d.reg.in$sex %in% sex.male & d.reg.in$breed.type %in% breed.indig & !is.na(d.reg.in$breed.type))
-  
-  # reg.in.cond.bv.Btau.castr.male <<- (d.reg.in$Species ==  species.cattle & d.reg.in$is_castrate & d.reg.in$sex %in% sex.male & d.reg.in$breed.type %in% breed.cbred & !is.na(d.reg.in$breed.type))
-  # reg.in.cond.bv.Btau.non.castr.male <<- (d.reg.in$Species ==  species.cattle & !d.reg.in$is_castrate  & d.reg.in$sex %in% sex.male & d.reg.in$breed.type %in% breed.cbred & !is.na(d.reg.in$breed.type))
-  
-  
-  
-  # reg.in.cond.bv.Bind.lact.female <<- (d.reg.in$Species ==  species.cattle & d.reg.in$is_lactating & d.reg.in$sex %in% sex.female & d.reg.in$breed.type %in% breed.indig & !is.na(d.reg.in$breed.type))
-  
-  #  reg.in.cond.bv.Btau.female <<- (d.reg.in$Species ==  species.cattle & d.reg.in$ndf == ndf.lev.lo & d.reg.in$sex %in% sex.female & d.reg.in$breed.type %in% breed.cbred & !is.na(d.reg.in$breed.type))
-  
-  
   # Reg out row conditions
   d.reg.out[ reg.out.cond.shp.male , 'r.cond'] <- listify( cnd.sp.male)
   d.reg.out[ reg.out.cond.shp.female , 'r.cond'] <- listify( cnd.sp.female)
@@ -384,10 +370,8 @@ for (b in 1 :   n.breeds) {
   d.reg.out[ reg.out.cond.bv.Btau.castr.male, 'r.cond'] <-  listify( cnd.bv.Btau.castr.male  )
   d.reg.out[ reg.out.cond.bv.Btau.non.castr.male, 'r.cond'] <-  listify( cnd.bv.Btau.non.castr.male  )
   
-  
   d.reg.out[ reg.out.cond.bv.Bind.lact.female , 'r.cond'] <-  listify( cnd.bv.Bind.lact.female  )
   d.reg.out[ reg.out.cond.bv.Bind.non.lact.female , 'r.cond'] <-  listify( cnd.bv.Bind.non.lact.female  )
-  
   
   d.reg.out[ reg.out.cond.bv.Btau.lact.female, 'r.cond'] <-  listify( cnd.bv.Btau.lact.female  )
   d.reg.out[ reg.out.cond.bv.Btau.non.lact.female, 'r.cond'] <-  listify( cnd.bv.Btau.non.lact.female  )
@@ -458,7 +442,7 @@ for (b in 1 :   n.breeds) {
   
 
   
-  # Sample sizes per species-ndf level
+  # treatment/control groups per species-ndf level
   d.reg.out[ reg.out.cond.shp.male , vn.total.trt.sample.size    ] <- length(unique(d.reg.in[ cnd.sp.male , 'ut.id']))
   d.reg.out[ reg.out.cond.shp.female , vn.total.trt.sample.size   ] <- length(unique(d.reg.in[ cnd.sp.female , 'ut.id']))
   

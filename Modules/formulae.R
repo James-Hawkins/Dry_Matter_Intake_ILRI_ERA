@@ -268,13 +268,13 @@ AIC( scope.me)
 
   # Bos indicus
   # MALE -  Castrated
-  GBR.mod.1.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~ bw_kg.log + is.extensive   )
-  GBR.mod.2.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~  bw_kg   + adg_kg_day  +  adg_kg_day.log  + is.extensive )
-  GBR.mod.3.bv.Bind.castr.male <- as.formula(  feed_intake_kg_d  ~  bw_kg   + adg_kg_day  +  adg_kg_day.log  + BW_frac_Mat  + is.extensive )
+  GBR.mod.1.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~ bw_kg + is.extensive   )
+  GBR.mod.2.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~  bw_kg   + adg_kg_day  +   + is.extensive )
+  GBR.mod.3.bv.Bind.castr.male <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat  + adg_kg_day     + is.extensive )
   
-  GBR.mod.4.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd +  CP_nutrition + is.extensive)
-  GBR.mod.5.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  Ash_nutrition  + is.extensive )
-  GBR.mod.6.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  NDF_nutrition + is.extensive)
+  GBR.mod.4.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +    CP_nutrition + is.extensive)
+  GBR.mod.5.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +    Ash_nutrition  + is.extensive )
+  GBR.mod.6.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +   NDF_nutrition + is.extensive)
   
   GBR.mod.7.bv.Bind.castr.male <- as.formula(  feed_intake_kg_d  ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd +   Ash_nutrition.cbd  + is.extensive )
   GBR.mod.8.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~ bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  NDF_nutrition.cbd + is.extensive)
@@ -614,9 +614,9 @@ mod.9.gt.hi.ndf.female <- mod.9.sp.hi.ndf.female
 
 
 # ~ ------ ~ DATAFRAME INSERTIONS
-
-
 {
+
+if ( formulae.duplicate) {    duplicate.formulae() }  
   
 {
   model.cond <- d.reg.out$mod.class == model.class.GBR

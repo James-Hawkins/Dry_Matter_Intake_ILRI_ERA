@@ -81,7 +81,7 @@ if (r.count == 1){    dat.out <- gen.dat.out()        }
       
      # dat.row <-    dat.row[1,]
       
-      dat.out[ r.count  , 'mod.class'  ] <-  dat.row$mod.class
+     
       mc <- dat.row$mod.class
     
       formula <- de.listify(   dat.row$form  )
@@ -89,7 +89,15 @@ if (r.count == 1){    dat.out <- gen.dat.out()        }
       cur.mod <- dat.row$mod.form
       tier.rank <- dat.row$rank.among.tier
       
+      
+      
       dat.out[ r.count  ,'mod.id'] <- gen.gg.model.label(  b, p, sx ,    tier.rank , cur.mod , mc , TRUE)
+      dat.out[ r.count  , 'mod.class'  ] <-  dat.row$mod.class
+      
+      dat.out[ r.count  , 'expmnt.samp.size'  ] <- dat.row[, 'Total.exp.sample']
+      dat.out[ r.count  , 'treatment.samp.size'  ] <-dat.row[,'Total.trt.sample']
+      dat.out[ r.count  , 'animal.samp.size'  ] <- dat.row[, 'Total.animal.sample']
+      
       
       
       anim.samp <- dat.row$Total.animal.sample
@@ -216,7 +224,8 @@ if (r.count == 1){    dat.out <- gen.dat.out()        }
             DM.d.stability <-  stab.probs[  pred.var.DM_Dig ]
             
             
-          } else{
+          
+            } else{
             
             
             intercept.stability <-  0
@@ -240,7 +249,30 @@ if (r.count == 1){    dat.out <- gen.dat.out()        }
           }
           
         
-    
+        # Add significance levels right after the coefficient
+        if (  !is.na( coef.GRAZ ) )  {  coef.GRAZ <- str_c(  coef.GRAZ ,   stat.significance( as.numeric(coef.GRAZ) ,  as.numeric(coef.se.GRAZ) , anim.samp ,  num.rhs.vars  , TRUE ))  }
+      
+        
+         for (v in 1 : num.transfs ){  if (  is.na( coefs.BW[v] ) ) {   next } else {  coefs.BW[v] <- str_c(  coefs.BW[v] ,   stat.significance( as.numeric(coefs.BW[v]) ,  as.numeric(coefs.se.BW[v]) , anim.samp ,  num.rhs.vars  , TRUE ))  }}
+        for (v in 1 : num.transfs ){  if (  is.na( coefs.BW_fM[v] ) ) {   next } else {  coefs.BW_fM[v] <- str_c(  coefs.BW_fM[v] ,   stat.significance( as.numeric(coefs.BW_fM[v]) ,  as.numeric(coefs.se.BW_fM[v]) , anim.samp ,  num.rhs.vars  , TRUE ))  }}
+        for (v in 1 : num.transfs ){  if (  is.na( coefs.MBW[v] ) ) {   next } else {  coefs.MBW[v] <- str_c(  coefs.MBW[v] ,   stat.significance( as.numeric(coefs.MBW[v]) ,  as.numeric(coefs.se.MBW[v]) , anim.samp ,  num.rhs.vars  , TRUE))  }}
+        for (v in 1 : num.transfs ){  if (  is.na( coefs.ADG[v] ) ) {   next } else {  coefs.ADG[v] <- str_c(  coefs.ADG[v] ,   stat.significance( as.numeric(coefs.ADG[v]) ,  as.numeric(coefs.se.ADG[v]) , anim.samp ,  num.rhs.vars  , TRUE))  }}
+        for (v in 1 : num.transfs ){  if (  is.na( coefs.MY[v] ) ) {   next } else {  coefs.MY[v] <- str_c(  coefs.MY[v] ,   stat.significance( as.numeric(coefs.MY[v]) ,  as.numeric(coefs.se.MY[v]) , anim.samp ,  num.rhs.vars  , TRUE))  }}
+        for (v in 1 : num.transfs ){  if (  is.na( coefs.NDF[v] ) ) {   next } else {  coefs.NDF[v] <- str_c(  coefs.NDF[v] ,   stat.significance( as.numeric(coefs.NDF[v]) ,  as.numeric(coefs.se.NDF[v]) , anim.samp ,  num.rhs.vars  , TRUE))  }}
+        for (v in 1 : num.transfs ){  if (  is.na( coefs.ADF[v] ) ) {   next } else {  coefs.ADF[v] <- str_c(  coefs.ADF[v] ,   stat.significance( as.numeric(coefs.ADF[v]) ,  as.numeric(coefs.se.ADF[v]) , anim.samp ,  num.rhs.vars  , TRUE))  }}
+        for (v in 1 : num.transfs ){  if (  is.na( coefs.CP[v] ) ) {   next } else {  coefs.CP[v] <- str_c(  coefs.CP[v] ,   stat.significance( as.numeric(coefs.CP[v]) ,  as.numeric(coefs.se.CP[v]) , anim.samp ,  num.rhs.vars  , TRUE ))  }}
+        for (v in 1 : num.transfs ){  if (  is.na( coefs.EE[v] ) ) {   next } else {  coefs.EE[v] <- str_c(  coefs.EE[v] ,   stat.significance( as.numeric(coefs.EE[v]) ,  as.numeric(coefs.se.EE[v]) , anim.samp ,  num.rhs.vars  , TRUE))  }}
+        for (v in 1 : num.transfs ){  if (  is.na( coefs.Ash[v]) | is.na(coefs.se.Ash[v] ) ) {   next } else {  coefs.Ash[v] <- str_c(  coefs.Ash[v] ,   stat.significance( as.numeric(coefs.Ash[v]) ,  as.numeric(coefs.se.Ash[v]) , anim.samp ,  num.rhs.vars  , TRUE))  }}
+        for (v in 1 : num.transfs ){  if (  is.na( coefs.ADL[v] ) ) {   next } else {  coefs.ADL[v] <- str_c(  coefs.ADL[v] ,   stat.significance( as.numeric(coefs.ADL[v]) ,  as.numeric(coefs.se.ADL[v]) , anim.samp ,  num.rhs.vars  , TRUE))  }}
+        
+        
+        for (v in 1 : num.transfs ){  if (  is.na( coefs.NDF.d[v] ) ) {   next } else {  coefs.NDF.d[v] <- str_c(  coefs.NDF.d[v] ,   stat.significance( as.numeric(coefs.NDF.d[v]) ,  as.numeric(coefs.se.NDF.d[v]) , anim.samp ,  num.rhs.vars  , TRUE))  }}
+        for (v in 1 : num.transfs ){  if (  is.na( coefs.OM.d[v] ) ) {   next } else {  coefs.OM.d[v] <- str_c(  coefs.OM.d[v] ,   stat.significance( as.numeric(coefs.OM.d[v]) ,  as.numeric(coefs.se.OM.d[v]) , anim.samp ,  num.rhs.vars  , TRUE))  }}
+
+        for (v in 1 : num.transfs ){  if (  is.na( coefs.DM.d[v] ) ) {   next } else {  coefs.DM.d[v] <- str_c(  coefs.DM.d[v] ,   stat.significance( as.numeric(coefs.DM.d[v]) ,  as.numeric(coefs.se.DM.d[v]) , anim.samp ,  num.rhs.vars  , TRUE))  }}
+       
+        
+         
         
         form.GRAZ <- coef.GRAZ
         forms.BW <- coefs.BW
@@ -313,17 +345,36 @@ for (v in 1 : num.transfs ){  if (  is.na( coefs.DM.d[v] ) ) {   next } else {  
         
         form.intercept <- str_c( intercept , '(', intercept.se , ')'  )
         
-        form.str <- str_c( form.intercept   )
+        form.str <- str_c( 'DMI = ' ,form.intercept   )
         
         if ( mc  ==  model.class.GBR ){ 
           
           form.offset <- str_c( offset , '(', offset.se , ')'  )
           form.str <- str_c( form.str ,  pls ,   form.offset   )       
           
-          }
+        }
         
-  
-        if (  !is.na(form.GRAZ)  ) { if ( str_sub(form.GRAZ, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   form.GRAZ   )  } else { form.str <- str_c( form.str , space ,   form.GRAZ   )} }
+        # If element 1 == -1 ; add a space
+        if ( !is.na(form.GRAZ) & str_sub(form.GRAZ, 1, 1) == '-' ){     form.GRAZ <- str_c('- ' , str_sub(form.GRAZ, start = 2, end = nchar(form.GRAZ))   )        }
+        if (  any(!is.na(forms.BW))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )        }}}
+          if (  any(!is.na(forms.MBW))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )         }}}
+            if (  any(!is.na(forms.BW_fM))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )         }}}
+              if (  any(!is.na(forms.MY))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )        }}}
+                if (  any(!is.na(forms.ADG))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )         }}}
+                  if (  any(!is.na(forms.NDF))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )        }}}
+                    if (  any(!is.na(forms.ADF))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )         }}}
+                      if (  any(!is.na(forms.CP))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )        }}}
+                        if (  any(!is.na(forms.EE))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )        }}}
+                          if (  any(!is.na(forms.Ash))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )        }}}
+                            if (  any(!is.na(forms.ADL))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )         }}}
+                              if (  any(!is.na(forms.NDF.d))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )         }}}
+                                if (  any(!is.na(forms.OM.d))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )         }}}
+                                  if (  any(!is.na(forms.DM.d))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )         }}}
+                                    
+        
+      
+      
+       if (  !is.na(form.GRAZ)  ) { if ( str_sub(form.GRAZ, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   form.GRAZ   )  } else { form.str <- str_c( form.str , space ,  form.GRAZ   )} }
         
         if (  any(!is.na(forms.BW))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   e   )  } else { form.str <- str_c( form.str , space ,   e   )} }}
         if (  any(!is.na(forms.BW_fM))  ) { for (e in forms.BW_fM){ if ( str_sub(e, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   e   )  } else { form.str <- str_c( form.str , space ,   e   )} }}
@@ -345,16 +396,12 @@ for (v in 1 : num.transfs ){  if (  is.na( coefs.DM.d[v] ) ) {   next } else {  
         if (  any(!is.na(forms.DM.d))  ) { for (e in forms.DM.d){ if ( str_sub(e, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   e   )  } else { form.str <- str_c( form.str , space ,   e   )} }}
         
         
-        dat.out[ r.count  , 'expmnt.samp.size'  ] <- dat.row[, 'Total.exp.sample']
-        
-        dat.out[ r.count  , 'treatment.samp.size'  ] <-dat.row[,'Total.trt.sample']
-        dat.out[ r.count  , 'animal.samp.size'  ] <- dat.row[, 'Total.animal.sample']
-  
-        dat.out[ r.count  , 'mod.class'  ] <- model.classes.labels[ mc ]
+      
+        dat.out[ r.count  , 'mod.class'  ] <- model.classes.labels.abbv[ mc ]
         dat.out[ r.count  , 'formula'  ] <- form.str 
         dat.out[ r.count   , 'ccc' ] <-    dat.row[,vn.ws.w.CCC]
-        dat.out[ r.count   , 'r2' ] <-    dat.row[,vn.ws.w.R2] 
-        dat.out[ r.count   , 'r2.ucb' ] <-    dat.row[,vn.R2.ucb ] 
+        dat.out[ r.count   , 'adj.r2' ] <-    dat.row[,vn.ws.w.R2] 
+        dat.out[ r.count   , 'adj.r2.ucb' ] <-    dat.row[,vn.R2.ucb ] 
         dat.out[ r.count   , 'rmse' ] <-    dat.row[,vn.ws.w.RMSE] 
         dat.out[ r.count   , 'nrmse' ] <-    dat.row[,vn.ws.w.nRMSE] 
         
@@ -478,11 +525,19 @@ for (v in 1 : num.transfs ){  if (  is.na( coefs.DM.d[v] ) ) {   next } else {  
 #  nrow(dat.out)
 #  colnames( dat.out)
 #  View(dat.out)
+colnames( dat.out )
 
 
-write.xlsx(   dat.out
-             , str_c(results.out.dir.bv.data, "results.summary.table.xlsx")
-          
-)
+# Sub-divide dataframe by breed/sex
+dat.out.Bind.fe <- dat.out[  dat.out$breed ==  1 & dat.out$sex == 2 , -c(which(colnames(dat.out) %in% c('species', 'breed' , 'sex' , 'phys.stat')))  ]
+dat.out.ml <- dat.out[  dat.out$sex == 1 , -c(which(colnames(dat.out) %in% c('species', 'breed' , 'sex' , 'phys.stat')))  ]
+dat.out.Exot.fe <- dat.out[  dat.out$breed ==  2 & dat.out$sex == 2 , -c(which(colnames(dat.out) %in% c('species', 'breed' , 'sex' , 'phys.stat')))  ]
+
+
+
+
+write.xlsx(   dat.out.Bind.fe , str_c(results.out.dir.bv.data, "results.summary.table.Bind.female.xlsx") )
+write.xlsx(   dat.out.ml , str_c(results.out.dir.bv.data, "results.summary.table.male.all.xlsx") )
+write.xlsx(   dat.out.Exot.fe , str_c(results.out.dir.bv.data, "results.summary.table.Exot.female.xlsx") )
 
 

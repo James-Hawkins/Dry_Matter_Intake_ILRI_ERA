@@ -93,7 +93,7 @@ breed.labels <<- c('Bos indicus', 'Exotic/cross')
 # Model levels
 model.class.GBR <<- 1 ; model.class.ME <<- 2
 model.classes.labels <<- c('Gradient boosted' , 'Mixed effects')
-
+model.classes.labels.abbv <<- c('GB' , 'ME')
 phys.levs <<- c(1,2)
 
 

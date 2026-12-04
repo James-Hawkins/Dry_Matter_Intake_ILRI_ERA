@@ -6,72 +6,79 @@
 
 # Goats
 # Breed
-cnd.gt.indg <- (reg.dat$Species == species.goat  & reg.dat$breed.type == 1 ) 
-cnd.gt.cbred <- (reg.dat$Species == species.goat  & reg.dat$breed.type == 2 ) 
-cnd.gt.breed.all <- (reg.dat$Species == species.goat  & reg.dat$breed.type %in% c(1,2) & !is.na(reg.dat$breed.type) ) 
+cnd.gt.indg <- (d.reg.in$Species == species.goat  & d.reg.in$breed.type == 1 ) 
+cnd.gt.cbred <- (d.reg.in$Species == species.goat  & d.reg.in$breed.type == 2 ) 
+cnd.gt.breed.all <- (d.reg.in$Species == species.goat  & d.reg.in$breed.type %in% c(1,2) & !is.na(d.reg.in$breed.type) ) 
 
 # Low vs. high NDF
-cnd.gt.hi.ndf <- (reg.dat$Species == 'Goat' & reg.dat$ndf.level == ndf.lev.hi & !is.na(reg.dat$ndf.level)) 
-cnd.gt.lo.ndf <- (reg.dat$Species == 'Goat' & reg.dat$ndf.level == ndf.lev.lo & !is.na(reg.dat$ndf.level))
-cnd.gt.ndf.all <-   !is.na(reg.dat$Species == 'Goat'  & !is.na(reg.dat$ndf.level)) 
+cnd.gt.hi.ndf <- (d.reg.in$Species == 'Goat' & d.reg.in$ndf.level == ndf.lev.hi & !is.na(d.reg.in$ndf.level)) 
+cnd.gt.lo.ndf <- (d.reg.in$Species == 'Goat' & d.reg.in$ndf.level == ndf.lev.lo & !is.na(d.reg.in$ndf.level))
+cnd.gt.ndf.all <-   !is.na(d.reg.in$Species == 'Goat'  & !is.na(d.reg.in$ndf.level)) 
 
 # Growing vs. mature
-cnd.gt.growing <- (reg.dat$Species == 'Goat' & !reg.dat$is.adult ) 
-cnd.gt.mature <- (reg.dat$Species == 'Goat' &  reg.dat$is.adult) 
-cnd.gt.age.all <-   (!is.na(reg.dat$is.adult) & reg.dat$Species == 'Goat' ) 
+cnd.gt.growing <- (d.reg.in$Species == 'Goat' & !d.reg.in$is.adult ) 
+cnd.gt.mature <- (d.reg.in$Species == 'Goat' &  d.reg.in$is.adult) 
+cnd.gt.age.all <-   (!is.na(d.reg.in$is.adult) & d.reg.in$Species == 'Goat' ) 
 
 # Male vs. female
-cnd.gt.male <- (reg.dat$is.male  ) 
-cnd.gt.female <- ( !reg.dat$is.male  ) 
-cnd.gt.sex.all <-   !is.na(reg.dat$is.male ) 
+cnd.gt.male <- (d.reg.in$is.male  ) 
+cnd.gt.female <- ( !d.reg.in$is.male  ) 
+cnd.gt.sex.all <-   !is.na(d.reg.in$is.male ) 
 
 
 # Sheep
 # Breed
-cnd.sp.indg <- (reg.dat$Species == species.sheep  & reg.dat$breed.type == 1) 
-cnd.sp.cbred <- (reg.dat$Species == species.sheep  & reg.dat$breed.type == 2) 
-cnd.sp.breed.all <- (reg.dat$Species == species.sheep  & reg.dat$breed.type %in% c(1,2) & !is.na(reg.dat$breed.type) ) 
+cnd.sp.indg <- (d.reg.in$Species == species.sheep  & d.reg.in$breed.type == 1) 
+cnd.sp.cbred <- (d.reg.in$Species == species.sheep  & d.reg.in$breed.type == 2) 
+cnd.sp.breed.all <- (d.reg.in$Species == species.sheep  & d.reg.in$breed.type %in% c(1,2) & !is.na(d.reg.in$breed.type) ) 
 
 
 # Low vs. high NDF
-cnd.sp.hi.ndf <- (reg.dat$species.ndf == 'Sheep - High NDF' ) 
-cnd.sp.lo.ndf <- (reg.dat$species.ndf == 'Sheep - Low NDF' ) 
-cnd.sp.ndf.all <-   !is.na(reg.dat$species.ndf  ) 
+cnd.sp.hi.ndf <- (d.reg.in$species.ndf == 'Sheep - High NDF' ) 
+cnd.sp.lo.ndf <- (d.reg.in$species.ndf == 'Sheep - Low NDF' ) 
+cnd.sp.ndf.all <-   !is.na(d.reg.in$species.ndf  ) 
 
 # Growing vs. mature
-cnd.sp.growing <- (!reg.dat$is.adult & reg.dat$Species == "Sheep" ) 
-cnd.sp.mature <- ( reg.dat$is.adult & reg.dat$Species == "Sheep") 
-cnd.sp.age.all <-   !is.na(reg.dat$is.adult & reg.dat$Species == "Sheep") 
+cnd.sp.growing <- (!d.reg.in$is.adult & d.reg.in$Species == "Sheep" ) 
+cnd.sp.mature <- ( d.reg.in$is.adult & d.reg.in$Species == "Sheep") 
+cnd.sp.age.all <-   !is.na(d.reg.in$is.adult & d.reg.in$Species == "Sheep") 
 
 # Male vs. female
 # Sheep
-cnd.sp.male <- (reg.dat$is.male  & reg.dat$Species == "Sheep" & reg.dat$ndf.level == ndf.lev.hi ) 
-cnd.sp.female <- ( !reg.dat$is.male  & reg.dat$Species == "Sheep" & reg.dat$ndf.level == ndf.lev.hi ) 
-cnd.sp.sex.all <-   !is.na(reg.dat$is.male & reg.dat$Species == "Sheep" & reg.dat$ndf.level == ndf.lev.hi ) 
+cnd.sp.male <- (d.reg.in$is.male  & d.reg.in$Species == "Sheep" & d.reg.in$ndf.level == ndf.lev.hi ) 
+cnd.sp.female <- ( !d.reg.in$is.male  & d.reg.in$Species == "Sheep" & d.reg.in$ndf.level == ndf.lev.hi ) 
+cnd.sp.sex.all <-   !is.na(d.reg.in$is.male & d.reg.in$Species == "Sheep" & d.reg.in$ndf.level == ndf.lev.hi ) 
 
 
 
 # Cattle
 # Breed
-cnd.bv.indg <- (reg.dat$Species == species.cattle & reg.dat$breed.type == 1) 
-cnd.bv.cbred <- (reg.dat$Species == species.cattle  & reg.dat$breed.type == 2) 
-cnd.bv.breed.all <- (reg.dat$Species == species.cattle  & reg.dat$breed.type %in% c(1,2) & !is.na(reg.dat$breed.type) ) 
+cnd.bv.indg <- (d.reg.in$Species == species.cattle & d.reg.in$breed.type == 1) 
+cnd.bv.cbred <- (d.reg.in$Species == species.cattle  & d.reg.in$breed.type == 2) 
+cnd.bv.breed.all <- (d.reg.in$Species == species.cattle  & d.reg.in$breed.type %in% c(1,2) & !is.na(d.reg.in$breed.type) ) 
 
 
-# Low vs. high NDF
-cnd.bv.hi.ndf <- ( !is.na(reg.dat$species.ndf) & reg.dat$species.ndf == 'Cattle - High NDF' ) 
-cnd.bv.lo.ndf <- (!is.na(reg.dat$species.ndf) & reg.dat$species.ndf == 'Cattle - Low NDF' ) 
-cnd.bv.ndf.all <-   !is.na(reg.dat$species.ndf  ) 
+# Castrated/lactating vs. intact/non-lactating
+# Males
+cnd.bv.intact <-  (d.reg.in$Species == species.cattle & d.reg.in$sex == 1 & !d.reg.in$is_castrate   ) 
+cnd.bv.castrate <-  (d.reg.in$Species == species.cattle & d.reg.in$sex == 1 & d.reg.in$is_castrate   ) 
+
+
+# Females
+cnd.bv.dry <-  (d.reg.in$Species == species.cattle & d.reg.in$sex == 2 & !d.reg.in$is_lactating   ) 
+cnd.bv.lact <-  (d.reg.in$Species == species.cattle & d.reg.in$sex == 2 & d.reg.in$is_lactating  ) 
+
+
 
 # Growing vs. mature
-cnd.sp.growing <- (!reg.dat$is.adult & reg.dat$Species == species.cattle ) 
-cnd.sp.mature <- ( reg.dat$is.adult & reg.dat$Species == species.cattle) 
-cnd.sp.age.all <-   !is.na(reg.dat$is.adult & reg.dat$Species == species.cattle) 
+cnd.bv.growing <- (!d.reg.in$is.adult & d.reg.in$Species == species.cattle ) 
+cnd.bv.mature <- ( d.reg.in$is.adult & d.reg.in$Species == species.cattle) 
+cnd.bv.age.all <-   !is.na(d.reg.in$is.adult & d.reg.in$Species == species.cattle) 
 
 # Male vs. female
-cnd.bv.male <- (reg.dat$is.male  & reg.dat$Species == species.cattle & reg.dat$ndf.level == ndf.lev.hi & !is.na(reg.dat$ndf.level == ndf.lev.hi ) )  
-cnd.bv.female <- ( !reg.dat$is.male  & reg.dat$Species == species.cattle & reg.dat$ndf.level == ndf.lev.hi & !is.na(reg.dat$ndf.level == ndf.lev.hi )) 
-cnd.bv.sex.all <-   !is.na(reg.dat$is.male & reg.dat$Species == species.cattle & reg.dat$ndf.level == ndf.lev.hi & !is.na(reg.dat$ndf.level == ndf.lev.hi )) 
+cnd.bv.male <- (d.reg.in$is.male  & d.reg.in$Species == species.cattle & d.reg.in$ndf.level == ndf.lev.hi & !is.na(d.reg.in$ndf.level == ndf.lev.hi ) )  
+cnd.bv.female <- ( !d.reg.in$is.male  & d.reg.in$Species == species.cattle & d.reg.in$ndf.level == ndf.lev.hi & !is.na(d.reg.in$ndf.level == ndf.lev.hi )) 
+cnd.bv.sex.all <-   !is.na(d.reg.in$is.male & d.reg.in$Species == species.cattle & d.reg.in$ndf.level == ndf.lev.hi & !is.na(d.reg.in$ndf.level == ndf.lev.hi )) 
 
 
 
@@ -80,11 +87,13 @@ formula.me.all <-    as.formula(
 ~
   bw_kg 
 #+   bw_kg^2
-+ adg_g_day
++ adg_kg_day
 #+ adg_g_day ^2
 #+ CP_nutrition
 #+ NDF_nutrition
 + ( 1 | ue.id))
+
+
 
 
 formula.gbr.all <-    as.formula(
@@ -148,6 +157,350 @@ formula.red <- as.formula(feed_intake_g_d
 # threshold for rejection: > 12.6
 
 
+# ~~~~~~ Castration/LACTATION ~~~~~~~
+# Sheep
+{
+  
+  {
+    form.sp.me.indg.only <-  lm( 
+      
+      formula.me.all
+      
+      , data =  d.reg.in[cnd.sp.indg,]
+      
+    )
+    
+    
+    
+    LL.sp.me.indg <- as.numeric(logLik(form.sp.me.indg.only))
+    
+    
+    form.sp.me.cbred.only <-  lm( 
+      
+      formula.me.all
+      
+      , data =  d.reg.in[cnd.sp.cbred,]
+      
+    )
+    
+    LL.sp.me.cbred <- as.numeric(logLik(  form.sp.me.cbred.only))
+    
+    
+    form.sp.me.all <-  lm( 
+      
+      formula.me.all
+      
+      , data =  d.reg.in[  cnd.sp.breed.all ,]
+      
+    )
+    
+    
+    LL.sp.me.all <- as.numeric(logLik(form.sp.me.all))
+    
+    LR.sp.me.breed <- -2 * (LL.sp.me.all  - (LL.sp.me.indg + LL.sp.me.cbred ))
+    LR.sp.me.breed
+    
+  } # ME
+  
+  {
+    
+    form.gbr.sp.indg.only <-   glmboost( 
+      
+      formula.all.fe
+      
+      , data = d.reg.in[cnd.sp.indg,]
+      
+      # , family =  family
+      ,  control = boost_control(mstop =   1000 , nu = 0.1)
+      , center = FALSE
+    )
+    
+    
+    LL.gbr.sp.indg <- as.numeric(logLik(form.gbr.sp.indg.only ))
+    
+    
+    form.gbr.sp.cb.only <-   glmboost( 
+      
+      formula.all.fe
+      
+      , data = d.reg.in[cnd.sp.cbred,]
+      
+      # , family =  family
+      ,  control = boost_control(mstop =   1000 , nu = 0.1)
+      , center = FALSE
+    )
+    
+    
+    LL.gbr.sp.cb <- as.numeric(logLik(form.gbr.sp.cb.only ))
+    
+    
+    
+    form.gbr.sp.breed.all <-  glmboost( 
+      
+      formula.all.fe
+      
+      , data = d.reg.in[cnd.sp.breed.all,]
+      
+      # , family =  family
+      ,  control = boost_control(mstop =   1000 , nu = 0.1)
+      , center = FALSE
+    )
+    
+    
+    LL.gbr.sp.breed.all <- as.numeric(logLik(form.gbr.sp.breed.all ))
+    
+    
+    LR.sp.gb.breed <- -2 * (LL.gbr.sp.breed.all  - ( LL.gbr.sp.indg + LL.gbr.sp.cb ))
+    LR.sp.gb.breed
+    
+  } # GB
+  
+}
+
+# Goats
+{
+  
+  {
+    form.gt.me.indg.only <-  lm( 
+      
+      formula.me.all
+      
+      , data =  d.reg.in[cnd.gt.indg,]
+      
+    )
+    
+    
+    
+    LL.gt.me.indg <- as.numeric(logLik(form.gt.me.indg.only))
+    
+    
+    form.gt.me.cbred.only <-  lm( 
+      
+      formula.me.all
+      
+      , data =  d.reg.in[cnd.gt.cbred,]
+      
+    )
+    
+    LL.gt.me.cbred <- as.numeric(logLik(  form.gt.me.cbred.only))
+    
+    
+    form.gt.me.all <-  lm( 
+      
+      formula.me.all
+      
+      , data =  d.reg.in[  cnd.gt.breed.all ,]
+      
+    )
+    
+    
+    LL.gt.me.all <- as.numeric(logLik(form.gt.me.all))
+    
+    LR.gt.me.breed <- -2 * (LL.gt.me.all  - (LL.gt.me.indg + LL.gt.me.cbred ))
+    LR.gt.me.breed
+    
+  } # ME
+  
+  {
+    
+    form.gbr.gt.indg.only <-   glmboost( 
+      
+      formula.all.fe
+      
+      , data = d.reg.in[cnd.gt.indg,]
+      
+      # , family =  family
+      ,  control = boost_control(mstop =   1000 , nu = 0.1)
+      , center = FALSE
+    )
+    
+    
+    LL.gbr.gt.indg <- as.numeric(logLik(form.gbr.gt.indg.only ))
+    
+    
+    form.gbr.gt.cb.only <-   glmboost( 
+      
+      formula.all.fe
+      
+      , data = d.reg.in[cnd.gt.cbred,]
+      
+      # , family =  family
+      ,  control = boost_control(mstop =   1000 , nu = 0.1)
+      , center = FALSE
+    )
+    
+    
+    LL.gbr.gt.cb <- as.numeric(logLik(form.gbr.gt.cb.only ))
+    
+    
+    
+    form.gbr.gt.breed.all <-  glmboost( 
+      
+      formula.all.fe
+      
+      , data = d.reg.in[cnd.gt.breed.all,]
+      
+      # , family =  family
+      ,  control = boost_control(mstop =   1000 , nu = 0.1)
+      , center = FALSE
+    )
+    
+    
+    LL.gbr.gt.breed.all <- as.numeric(logLik(form.gbr.gt.breed.all ))
+    
+    
+    LR.gt.gb.breed <- -2 * (LL.gbr.gt.breed.all  - ( LL.gbr.gt.indg + LL.gbr.gt.cb ))
+    LR.gt.gb.breed
+    
+  } # GB
+  
+}
+
+# Cattle
+{
+  
+{
+  # MALES
+    form.bv.me.intact.only <-  lmer( 
+      
+      formula.me.all
+      
+      , data =  d.reg.in[cnd.bv.intact,]
+      
+    )
+    
+    
+    
+    LL.bv.me.intact <- as.numeric(logLik(form.bv.me.intact.only))
+    
+    
+    form.bv.me.castr.only <-  lmer( 
+      
+      formula.me.all
+      
+      , data =  d.reg.in[ cnd.bv.castrate ,]
+      
+    )
+    
+    LL.bv.me.castr <- as.numeric(logLik( form.bv.me.castr.only))
+    
+    
+    form.bv.me.male.all <-  lmer( 
+      
+      formula.me.all
+      
+      , data =  d.reg.in[  cnd.bv.castrate | cnd.bv.intact ,]
+      
+    )
+    
+    
+    LL.bv.me.male.all <- as.numeric(logLik(form.bv.me.male.all ))
+    
+    LR.bv.me.breed.male <- -2 * (LL.bv.me.male.all  - (  LL.bv.me.castr + LL.bv.me.intact))
+    LR.bv.me.breed.male
+    
+    AIC(    form.bv.me.male.all ) / mean( AIC(  form.bv.me.castr.only ) , AIC(  form.bv.me.intact.only )) 
+    
+    
+    # Lactation/dry
+    form.bv.me.dry.only <-  lmer( 
+      
+      formula.me.all
+      
+      , data =  d.reg.in[cnd.bv.dry,]
+      
+    )
+    
+    
+    
+    LL.bv.me.dry <- as.numeric(logLik(form.bv.me.dry.only))
+    
+    
+    form.bv.me.lact.only <-  lmer( 
+      
+      formula.me.all
+      
+      , data =  d.reg.in[ cnd.bv.lact ,]
+      
+    )
+    
+    LL.bv.me.lact <- as.numeric(logLik( form.bv.me.lact.only))
+    
+    
+    form.bv.me.female.all <-  lmer( 
+      
+      formula.me.all
+      
+      , data =  d.reg.in[  cnd.bv.dry | cnd.bv.lact ,]
+      
+    )
+    
+    
+    LL.bv.me.all <- as.numeric(logLik(form.bv.me.female.all ))
+    
+    LR.bv.me.lact <- -2 * (LL.bv.me.all  - (  LL.bv.me.dry + LL.bv.me.lact))
+    LR.bv.me.lact
+    
+    AIC(    form.bv.me.female.all ) / mean( AIC(  form.bv.me.dry.only ) , AIC(  form.bv.me.lact.only )) 
+    
+    
+  } # ME
+  
+{
+    
+    form.gbr.bv.indg.only <-   glmboost( 
+      
+      formula.all.fe
+      
+      , data = d.reg.in[cnd.bv.indg,]
+      
+      # , family =  family
+      ,  control = boost_control(mstop =   1000 , nu = 0.1)
+      , center = FALSE
+    )
+    
+    
+    LL.gbr.bv.indg <- as.numeric(logLik(form.gbr.bv.indg.only ))
+    
+    
+    form.gbr.bv.cb.only <-   glmboost( 
+      
+      formula.all.fe
+      
+      , data = d.reg.in[cnd.bv.cbred,]
+      
+      # , family =  family
+      ,  control = boost_control(mstop =   1000 , nu = 0.1)
+      , center = FALSE
+    )
+    
+    
+    LL.gbr.bv.cb <- as.numeric(logLik(form.gbr.bv.cb.only ))
+    
+    
+    
+    form.gbr.bv.breed.all <-  glmboost( 
+      
+      formula.all.fe
+      
+      , data = d.reg.in[cnd.bv.breed.all,]
+      
+      # , family =  family
+      ,  control = boost_control(mstop =   1000 , nu = 0.1)
+      , center = FALSE
+    )
+    
+    
+    LL.gbr.bv.breed.all <- as.numeric(logLik(form.gbr.bv.breed.all ))
+    
+    
+    LR.bv.gb.breed <- -2 * (LL.gbr.bv.breed.all  - ( LL.gbr.bv.indg + LL.gbr.bv.cb ))
+    LR.bv.gb.breed
+    
+  } # GB
+  
+}
+
 # ~~~~~~ BREED ~~~~~~~
 # Sheep
 {
@@ -157,7 +510,7 @@ formula.red <- as.formula(feed_intake_g_d
     
     formula.me.all
     
-    , data =  reg.dat[cnd.sp.indg,]
+    , data =  d.reg.in[cnd.sp.indg,]
     
   )
   
@@ -170,7 +523,7 @@ formula.red <- as.formula(feed_intake_g_d
     
     formula.me.all
     
-    , data =  reg.dat[cnd.sp.cbred,]
+    , data =  d.reg.in[cnd.sp.cbred,]
     
   )
   
@@ -181,7 +534,7 @@ formula.red <- as.formula(feed_intake_g_d
     
     formula.me.all
     
-    , data =  reg.dat[  cnd.sp.breed.all ,]
+    , data =  d.reg.in[  cnd.sp.breed.all ,]
     
   )
   
@@ -199,7 +552,7 @@ form.gbr.sp.indg.only <-   glmboost(
 
 formula.all.fe
 
-, data = reg.dat[cnd.sp.indg,]
+, data = d.reg.in[cnd.sp.indg,]
 
 # , family =  family
 ,  control = boost_control(mstop =   1000 , nu = 0.1)
@@ -214,7 +567,7 @@ form.gbr.sp.cb.only <-   glmboost(
   
   formula.all.fe
   
-  , data = reg.dat[cnd.sp.cbred,]
+  , data = d.reg.in[cnd.sp.cbred,]
   
   # , family =  family
   ,  control = boost_control(mstop =   1000 , nu = 0.1)
@@ -230,7 +583,7 @@ form.gbr.sp.breed.all <-  glmboost(
   
   formula.all.fe
   
-  , data = reg.dat[cnd.sp.breed.all,]
+  , data = d.reg.in[cnd.sp.breed.all,]
   
   # , family =  family
   ,  control = boost_control(mstop =   1000 , nu = 0.1)
@@ -256,7 +609,7 @@ form.gt.me.indg.only <-  lm(
 
 formula.me.all
 
-, data =  reg.dat[cnd.gt.indg,]
+, data =  d.reg.in[cnd.gt.indg,]
 
 )
 
@@ -269,7 +622,7 @@ form.gt.me.cbred.only <-  lm(
 
 formula.me.all
 
-, data =  reg.dat[cnd.gt.cbred,]
+, data =  d.reg.in[cnd.gt.cbred,]
 
 )
 
@@ -280,7 +633,7 @@ form.gt.me.all <-  lm(
 
 formula.me.all
 
-, data =  reg.dat[  cnd.gt.breed.all ,]
+, data =  d.reg.in[  cnd.gt.breed.all ,]
 
 )
 
@@ -298,7 +651,7 @@ form.gbr.gt.indg.only <-   glmboost(
 
 formula.all.fe
 
-, data = reg.dat[cnd.gt.indg,]
+, data = d.reg.in[cnd.gt.indg,]
 
 # , family =  family
 ,  control = boost_control(mstop =   1000 , nu = 0.1)
@@ -313,7 +666,7 @@ form.gbr.gt.cb.only <-   glmboost(
 
 formula.all.fe
 
-, data = reg.dat[cnd.gt.cbred,]
+, data = d.reg.in[cnd.gt.cbred,]
 
 # , family =  family
 ,  control = boost_control(mstop =   1000 , nu = 0.1)
@@ -329,7 +682,7 @@ form.gbr.gt.breed.all <-  glmboost(
 
 formula.all.fe
 
-, data = reg.dat[cnd.gt.breed.all,]
+, data = d.reg.in[cnd.gt.breed.all,]
 
 # , family =  family
 ,  control = boost_control(mstop =   1000 , nu = 0.1)
@@ -351,11 +704,13 @@ LR.gt.gb.breed
 {
   
 {
+  
+  # All sexes
     form.bv.me.indg.only <-  lm( 
       
       formula.me.all
       
-      , data =  reg.dat[cnd.bv.indg,]
+      , data =  d.reg.in[cnd.bv.indg,]
       
     )
     
@@ -368,7 +723,7 @@ LR.gt.gb.breed
       
       formula.me.all
       
-      , data =  reg.dat[cnd.bv.cbred,]
+      , data =  d.reg.in[cnd.bv.cbred,]
       
     )
     
@@ -379,7 +734,7 @@ LR.gt.gb.breed
       
       formula.me.all
       
-      , data =  reg.dat[  cnd.bv.breed.all ,]
+      , data =  d.reg.in[  cnd.bv.breed.all ,]
       
     )
     
@@ -389,6 +744,49 @@ LR.gt.gb.breed
     LR.bv.me.breed <- -2 * (LL.bv.me.all  - (LL.bv.me.indg + LL.bv.me.cbred ))
     LR.bv.me.breed
     
+    
+    # Male only (for comparing to results of phys.stat disaggregation)
+    form.bv.me.indg.male.only <-  lmer( 
+      
+      formula.me.all
+      
+      , data =  d.reg.in[cnd.bv.indg & d.reg.in$is.male ,]
+      
+    )
+    
+    
+    
+    LL.bv.me.indg.male <- as.numeric(logLik(form.bv.me.indg.male.only))
+    
+    
+    form.bv.me.cbred.male.only <-  lmer( 
+      
+      formula.me.all
+      
+      , data =  d.reg.in[cnd.bv.cbred,]
+      
+    )
+    
+    LL.bv.me.cbred.male <- as.numeric(logLik(  form.bv.me.cbred.male.only))
+    
+    
+    form.bv.me.male.all <-  lmer( 
+      
+      formula.me.all
+      
+      , data =  d.reg.in[  cnd.bv.breed.all & d.reg.in$is.male ,]
+      
+    )
+    
+    
+    LL.bv.me.all.male <- as.numeric(logLik(form.bv.me.male.all))
+    
+    LR.bv.me.breed <- -2 * (LL.bv.me.all.male  - (LL.bv.me.indg.male + LL.bv.me.cbred.male ))
+    LR.bv.me.breed
+    
+    AIC(  form.bv.me.male.all) / mean( AIC(  form.bv.me.cbred.male.only ) , AIC(  form.bv.me.indg.male.only )) 
+    
+    
   } # ME
   
 {
@@ -397,7 +795,7 @@ LR.gt.gb.breed
       
       formula.all.fe
       
-      , data = reg.dat[cnd.bv.indg,]
+      , data = d.reg.in[cnd.bv.indg,]
       
       # , family =  family
       ,  control = boost_control(mstop =   1000 , nu = 0.1)
@@ -412,7 +810,7 @@ LR.gt.gb.breed
       
       formula.all.fe
       
-      , data = reg.dat[cnd.bv.cbred,]
+      , data = d.reg.in[cnd.bv.cbred,]
       
       # , family =  family
       ,  control = boost_control(mstop =   1000 , nu = 0.1)
@@ -428,7 +826,7 @@ LR.gt.gb.breed
       
       formula.all.fe
       
-      , data = reg.dat[cnd.bv.breed.all,]
+      , data = d.reg.in[cnd.bv.breed.all,]
       
       # , family =  family
       ,  control = boost_control(mstop =   1000 , nu = 0.1)
@@ -446,301 +844,7 @@ LR.gt.gb.breed
   
 }
 
-# ~~~~~~ NDF ~~~~~~~
 
-{
-  
-{
-form.sp.me.lo.ndf.only <-  lm( 
-
-formula.me.all
-
-, data =  reg.dat[cnd.sp.lo.ndf,]
-
-)
-
-
-
-LL.sp.me.lo.ndf <- as.numeric(logLik(form.sp.me.lo.ndf.only))
-
-
-form.sp.me.hi.ndf.only <-  lm( 
-
-formula.me.all
-
-, data =  reg.dat[cnd.sp.hi.ndf,]
-
-)
-
-LL.sp.me.hi.ndf <- as.numeric(logLik(  form.sp.me.hi.ndf.only))
-
-
-form.sp.me.ndf.all <-  lm( 
-
-formula.me.all
-
-, data =  reg.dat[  cnd.sp.ndf.all ,]
-
-)
-
-
-LL.sp.me.ndf.all <- as.numeric(logLik(form.sp.me.ndf.all))
-
-LR.sp.me.ndf <- -2 * (    LL.sp.me.ndf.all - (LL.sp.me.lo.ndf + LL.sp.me.hi.ndf ))
-LR.sp.me.ndf
-
-} # ME
-  
-{
-
-form.gbr.sp.lo.ndf.only <-   glmboost( 
-
-formula.all.fe
-
-, data = reg.dat[cnd.sp.lo.ndf,]
-
-# , family =  family
-,  control = boost_control(mstop =   1000 , nu = 0.1)
-, center = FALSE
-)
-
-
-LL.gbr.sp.lo.ndf <- as.numeric(logLik(form.gbr.sp.lo.ndf.only ))
-
-
-form.gbr.sp.hi.ndf.only <-   glmboost( 
-
-formula.all.fe
-
-, data = reg.dat[cnd.sp.hi.ndf,]
-
-# , family =  family
-,  control = boost_control(mstop =   1000 , nu = 0.1)
-, center = FALSE
-)
-
-
-LL.gbr.sp.hi.ndf <- as.numeric(logLik(form.gbr.sp.hi.ndf.only))
-
-
-
-form.gbr.sp.ndf.all <-  glmboost( 
-
-formula.all.fe
-
-, data = reg.dat[cnd.sp.ndf.all,]
-
-# , family =  family
-,  control = boost_control(mstop =   1000 , nu = 0.1)
-, center = FALSE
-)
-
-
-LL.gbr.sp.ndf.all <- as.numeric(logLik(form.gbr.sp.ndf.all ))
-
-
-LR.sp.gb.ndf <- -2 * (  LL.gbr.sp.ndf.all - ( LL.gbr.sp.lo.ndf + LL.gbr.sp.hi.ndf  ))
-LR.sp.gb.ndf
-
-} # GB
-  
-} # Sheep
-
-{
-  
-{
-    form.gt.me.lo.ndf.only <-  lm( 
-      
-      formula.me.all
-      
-      , data =  reg.dat[cnd.gt.lo.ndf,]
-      
-    )
-    
-    
-    
-    LL.gt.me.lo.ndf <- as.numeric(logLik(form.gt.me.lo.ndf.only))
-    
-    
-    form.gt.me.hi.ndf.only <-  lm( 
-      
-      formula.me.all
-      
-      , data =  reg.dat[cnd.gt.hi.ndf,]
-      
-    )
-    
-    LL.gt.me.hi.ndf <- as.numeric(logLik(  form.gt.me.hi.ndf.only))
-    
-    
-    form.gt.me.ndf.all <-  lm( 
-      
-      formula.me.all
-      
-      , data =  reg.dat[  cnd.gt.ndf.all ,]
-      
-    )
-    
-    
-    LL.gt.me.ndf.all <- as.numeric(logLik(form.gt.me.ndf.all))
-    
-    LR.gt.me.ndf <- -2 * (    LL.gt.me.ndf.all - (LL.gt.me.lo.ndf + LL.gt.me.hi.ndf ))
-    LR.gt.me.ndf
-    
-  } # ME
-  
-{
-    
-    form.gbr.gt.lo.ndf.only <-   glmboost( 
-      
-      formula.all.fe
-      
-      , data = reg.dat[cnd.gt.lo.ndf,]
-      
-      # , family =  family
-      ,  control = boost_control(mstop =   1000 , nu = 0.1)
-      , center = FALSE
-    )
-    
-    
-    LL.gbr.gt.lo.ndf <- as.numeric(logLik(form.gbr.gt.lo.ndf.only ))
-    
-    
-    form.gbr.gt.hi.ndf.only <-   glmboost( 
-      
-      formula.all.fe
-      
-      , data = reg.dat[cnd.gt.hi.ndf,]
-      
-      # , family =  family
-      ,  control = boost_control(mstop =   1000 , nu = 0.1)
-      , center = FALSE
-    )
-    
-    
-    LL.gbr.gt.hi.ndf <- as.numeric(logLik(form.gbr.gt.hi.ndf.only))
-    
-    
-    
-    form.gbr.gt.ndf.all <-  glmboost( 
-      
-      formula.all.fe
-      
-      , data = reg.dat[cnd.gt.ndf.all,]
-      
-      # , family =  family
-      ,  control = boost_control(mstop =   1000 , nu = 0.1)
-      , center = FALSE
-    )
-    
-    
-    LL.gbr.gt.ndf.all <- as.numeric(logLik(form.gbr.gt.ndf.all ))
-    
-    
-    LR.gt.gb.ndf <- -2 * (  LL.gbr.gt.ndf.all - ( LL.gbr.gt.lo.ndf + LL.gbr.gt.hi.ndf  ))
-    LR.gt.gb.ndf
-    
-  } # GB
-  
-} # Goats
-
-{
-  
-{
-    form.bv.me.lo.ndf.only <-  lm( 
-      
-      formula.me.all
-      
-      , data =  reg.dat[cnd.bv.lo.ndf,]
-      
-    )
-    
-    
-    
-    LL.bv.me.lo.ndf <- as.numeric(logLik(form.bv.me.lo.ndf.only))
-    
-    
-    form.bv.me.hi.ndf.only <-  lm( 
-      
-      formula.me.all
-      
-      , data =  reg.dat[cnd.bv.hi.ndf,]
-      
-    )
-    
-    LL.bv.me.hi.ndf <- as.numeric(logLik(  form.bv.me.hi.ndf.only))
-    
-    
-    form.bv.me.ndf.all <-  lm( 
-      
-      formula.me.all
-      
-      , data =  reg.dat[  cnd.bv.ndf.all ,]
-      
-    )
-    
-    
-    LL.bv.me.ndf.all <- as.numeric(logLik(form.bv.me.ndf.all))
-    
-    LR.bv.me.ndf <- -2 * (    LL.bv.me.ndf.all - (LL.bv.me.lo.ndf + LL.bv.me.hi.ndf ))
-    LR.bv.me.ndf
-    
-  } # ME
-  
-{
-    
-form.gbr.bv.lo.ndf.only <-   glmboost( 
-      
-      formula.all.fe
-      
-      , data = reg.dat[cnd.bv.lo.ndf,]
-      
-      # , family =  family
-      ,  control = boost_control(mstop =   1000 , nu = 0.1)
-      , center = FALSE
-    )
-    
-    
-    LL.gbr.bv.lo.ndf <- as.numeric(logLik(form.gbr.bv.lo.ndf.only ))
-    
-    
-    form.gbr.bv.hi.ndf.only <-   glmboost( 
-      
-      formula.all.fe
-      
-      , data = reg.dat[cnd.bv.hi.ndf,]
-      
-      # , family =  family
-      ,  control = boost_control(mstop =   1000 , nu = 0.1)
-      , center = FALSE
-    )
-    
-    
-    LL.gbr.bv.hi.ndf <- as.numeric(logLik(form.gbr.bv.hi.ndf.only))
-    
-    
-    
-    form.gbr.bv.ndf.all <-  glmboost( 
-      
-      formula.all.fe
-      
-      , data = reg.dat[cnd.bv.ndf.all,]
-      
-      # , family =  family
-      ,  control = boost_control(mstop =   1000 , nu = 0.1)
-      , center = FALSE
-    )
-    
-    
-    LL.gbr.bv.ndf.all <- as.numeric(logLik(form.gbr.bv.ndf.all ))
-    
-    
-    LR.bv.gb.ndf <- -2 * (  LL.gbr.bv.ndf.all - ( LL.gbr.bv.lo.ndf + LL.gbr.bv.hi.ndf  ))
-    LR.bv.gb.ndf
-    
-  } # GB
-  
-} # Cattle
 
 # ~~~~~ Age status  ~~~~~~~~~
 
@@ -752,7 +856,7 @@ form.gbr.bv.lo.ndf.only <-   glmboost(
       
       formula.me.all
       
-      , data =  reg.dat[cnd.sp.growing,]
+      , data =  d.reg.in[cnd.sp.growing,]
       
     )
     
@@ -765,7 +869,7 @@ form.gbr.bv.lo.ndf.only <-   glmboost(
       
       formula.me.all
       
-      , data =  reg.dat[cnd.sp.mature,]
+      , data =  d.reg.in[cnd.sp.mature,]
       
     )
     
@@ -776,7 +880,7 @@ form.gbr.bv.lo.ndf.only <-   glmboost(
       
       formula.me.all
       
-      , data =  reg.dat[  cnd.sp.age.all ,]
+      , data =  d.reg.in[  cnd.sp.age.all ,]
       
     )
     
@@ -794,7 +898,7 @@ form.gbr.bv.lo.ndf.only <-   glmboost(
       
       formula.all.fe
       
-      , data = reg.dat[cnd.sp.growing,]
+      , data = d.reg.in[cnd.sp.growing,]
       
       # , family =  family
       ,  control = boost_control(mstop =   1000 , nu = 0.1)
@@ -809,7 +913,7 @@ form.gbr.bv.lo.ndf.only <-   glmboost(
       
       formula.all.fe
       
-      , data = reg.dat[cnd.sp.mature,]
+      , data = d.reg.in[cnd.sp.mature,]
       
       # , family =  family
       ,  control = boost_control(mstop =   1000 , nu = 0.1)
@@ -825,7 +929,7 @@ form.gbr.bv.lo.ndf.only <-   glmboost(
       
       formula.all.fe
       
-      , data = reg.dat[cnd.sp.age.all,]
+      , data = d.reg.in[cnd.sp.age.all,]
       
       # , family =  family
       ,  control = boost_control(mstop =   1000 , nu = 0.1)
@@ -851,7 +955,7 @@ form.gt.me.growing.only <-  lm(
 
 formula.me.all
 
-, data =  reg.dat[cnd.gt.growing,]
+, data =  d.reg.in[cnd.gt.growing,]
 
 )
 
@@ -864,7 +968,7 @@ form.gt.me.mature.only <-  lm(
 
 formula.me.all
 
-, data =  reg.dat[cnd.gt.mature,]
+, data =  d.reg.in[cnd.gt.mature,]
 
 )
 
@@ -875,7 +979,7 @@ form.gt.me.age.all <-  lm(
 
 formula.me.all
 
-, data =  reg.dat[  cnd.gt.age.all ,]
+, data =  d.reg.in[  cnd.gt.age.all ,]
 
 )
 
@@ -893,7 +997,7 @@ LR.gt.me.age
       
       formula.all.fe
       
-      , data = reg.dat[cnd.gt.growing,]
+      , data = d.reg.in[cnd.gt.growing,]
       
       # , family =  family
       ,  control = boost_control(mstop =   1000 , nu = 0.1)
@@ -908,7 +1012,7 @@ LR.gt.me.age
       
       formula.all.fe
       
-      , data = reg.dat[cnd.gt.mature,]
+      , data = d.reg.in[cnd.gt.mature,]
       
       # , family =  family
       ,  control = boost_control(mstop =   1000 , nu = 0.1)
@@ -924,7 +1028,7 @@ LR.gt.me.age
       
       formula.all.fe
       
-      , data = reg.dat[cnd.gt.age.all,]
+      , data = d.reg.in[cnd.gt.age.all,]
       
       # , family =  family
       ,  control = boost_control(mstop =   1000 , nu = 0.1)
@@ -950,7 +1054,7 @@ LR.gt.me.age
       
       formula.me.all
       
-      , data =  reg.dat[cnd.bv.growing,]
+      , data =  d.reg.in[cnd.bv.growing,]
       
     )
     
@@ -963,7 +1067,7 @@ LR.gt.me.age
       
       formula.me.all
       
-      , data =  reg.dat[cnd.bv.mature,]
+      , data =  d.reg.in[cnd.bv.mature,]
       
     )
     
@@ -974,7 +1078,7 @@ LR.gt.me.age
       
       formula.me.all
       
-      , data =  reg.dat[  cnd.bv.age.all ,]
+      , data =  d.reg.in[  cnd.bv.age.all ,]
       
     )
     
@@ -992,7 +1096,7 @@ LR.gt.me.age
       
       formula.all.fe
       
-      , data = reg.dat[cnd.bv.growing,]
+      , data = d.reg.in[cnd.bv.growing,]
       
       # , family =  family
       ,  control = boost_control(mstop =   1000 , nu = 0.1)
@@ -1007,7 +1111,7 @@ LR.gt.me.age
       
       formula.all.fe
       
-      , data = reg.dat[cnd.bv.mature,]
+      , data = d.reg.in[cnd.bv.mature,]
       
       # , family =  family
       ,  control = boost_control(mstop =   1000 , nu = 0.1)
@@ -1023,7 +1127,7 @@ LR.gt.me.age
       
       formula.all.fe
       
-      , data = reg.dat[cnd.bv.age.all,]
+      , data = d.reg.in[cnd.bv.age.all,]
       
       # , family =  family
       ,  control = boost_control(mstop =   1000 , nu = 0.1)
@@ -1051,7 +1155,7 @@ LR.gt.me.age
       
       formula.me.all
       
-      , data =  reg.dat[cnd.sp.male,]
+      , data =  d.reg.in[cnd.sp.male,]
       
     )
     
@@ -1064,7 +1168,7 @@ LR.gt.me.age
       
       formula.me.all
       
-      , data =  reg.dat[cnd.sp.female,]
+      , data =  d.reg.in[cnd.sp.female,]
       
     )
     
@@ -1075,7 +1179,7 @@ LR.gt.me.age
       
       formula.me.all
       
-      , data =  reg.dat[  cnd.sp.sex.all ,]
+      , data =  d.reg.in[  cnd.sp.sex.all ,]
       
     )
     
@@ -1093,7 +1197,7 @@ LR.gt.me.age
       
       formula.all.fe
       
-      , data = reg.dat[cnd.sp.male,]
+      , data = d.reg.in[cnd.sp.male,]
       
       # , family =  family
       ,  control = boost_control(mstop =   1000 , nu = 0.1)
@@ -1108,7 +1212,7 @@ LR.gt.me.age
       
       formula.all.fe
       
-      , data = reg.dat[cnd.sp.female,]
+      , data = d.reg.in[cnd.sp.female,]
       
       # , family =  family
       ,  control = boost_control(mstop =   1000 , nu = 0.1)
@@ -1124,7 +1228,7 @@ LR.gt.me.age
       
       formula.all.fe
       
-      , data = reg.dat[cnd.sp.sex.all,]
+      , data = d.reg.in[cnd.sp.sex.all,]
       
       # , family =  family
       ,  control = boost_control(mstop =   1000 , nu = 0.1)
@@ -1149,7 +1253,7 @@ form.gt.me.male.only <-  lm(
 
 formula.me.all
 
-, data =  reg.dat[cnd.gt.male,]
+, data =  d.reg.in[cnd.gt.male,]
 
 )
 
@@ -1162,7 +1266,7 @@ form.gt.me.female.only <-  lm(
 
 formula.me.all
 
-, data =  reg.dat[cnd.gt.female,]
+, data =  d.reg.in[cnd.gt.female,]
 
 )
 
@@ -1173,7 +1277,7 @@ form.gt.me.sex.all <-  lm(
 
 formula.me.all
 
-, data =  reg.dat[  cnd.gt.sex.all ,]
+, data =  d.reg.in[  cnd.gt.sex.all ,]
 
 )
 
@@ -1191,7 +1295,7 @@ form.gbr.gt.male.only <-   glmboost(
 
 formula.all.fe
 
-, data = reg.dat[cnd.gt.male,]
+, data = d.reg.in[cnd.gt.male,]
 
 # , family =  family
 ,  control = boost_control(mstop =   1000 , nu = 0.1)
@@ -1206,7 +1310,7 @@ form.gbr.gt.female.only <-   glmboost(
 
 formula.all.fe
 
-, data = reg.dat[cnd.gt.female,]
+, data = d.reg.in[cnd.gt.female,]
 
 # , family =  family
 ,  control = boost_control(mstop =   1000 , nu = 0.1)
@@ -1222,7 +1326,7 @@ form.gbr.gt.sex.all <-  glmboost(
 
 formula.all.fe
 
-, data = reg.dat[cnd.gt.sex.all,]
+, data = d.reg.in[cnd.gt.sex.all,]
 
 # , family =  family
 ,  control = boost_control(mstop =   1000 , nu = 0.1)
@@ -1247,7 +1351,7 @@ LR.gt.gb.sex
       
       formula.me.all
       
-      , data =  reg.dat[cnd.bv.male,]
+      , data =  d.reg.in[cnd.bv.male,]
       
     )
     
@@ -1260,7 +1364,7 @@ LR.gt.gb.sex
       
       formula.me.all
       
-      , data =  reg.dat[cnd.bv.female,]
+      , data =  d.reg.in[cnd.bv.female,]
       
     )
     
@@ -1271,7 +1375,7 @@ LR.gt.gb.sex
       
       formula.me.all
       
-      , data =  reg.dat[  cnd.bv.sex.all ,]
+      , data =  d.reg.in[  cnd.bv.sex.all ,]
       
     )
     
@@ -1289,7 +1393,7 @@ LR.gt.gb.sex
       
       formula.all.fe
       
-      , data = reg.dat[cnd.bv.male,]
+      , data = d.reg.in[cnd.bv.male,]
       
       # , family =  family
       ,  control = boost_control(mstop =   1000 , nu = 0.1)
@@ -1304,7 +1408,7 @@ LR.gt.gb.sex
       
       formula.all.fe
       
-      , data = reg.dat[cnd.bv.female,]
+      , data = d.reg.in[cnd.bv.female,]
       
       # , family =  family
       ,  control = boost_control(mstop =   1000 , nu = 0.1)
@@ -1320,7 +1424,7 @@ LR.gt.gb.sex
       
       formula.all.fe
       
-      , data = reg.dat[cnd.bv.sex.all,]
+      , data = d.reg.in[cnd.bv.sex.all,]
       
       # , family =  family
       ,  control = boost_control(mstop =   1000 , nu = 0.1)

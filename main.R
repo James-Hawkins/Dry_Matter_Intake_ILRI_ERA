@@ -15,6 +15,7 @@ colnames( d.reg.out)
 
 
 
+
 for ( r in 1 : (  nrow(d.reg.out.null)  )  ){
   
 if (r == 1) { d.reg.out <- d.reg.out.null ; start.time <- Sys.time()}
@@ -23,7 +24,7 @@ if (r == 1) { d.reg.out <- d.reg.out.null ; start.time <- Sys.time()}
 
 if (FALSE){
   
-r <- 3
+r <-1
 
 }
 
@@ -408,7 +409,7 @@ if (  mc == model.class.GBR  ){
   ws.intercept.coef.se <- as.numeric(  x.vars.se[ ordered.var.names.Int[1] ]  ) 
   d.reg.out[ mod.vers.form.condition , vn.coef.se.ws.intercept ] <-  round( ws.intercept.coef.se , rd.decs.SEs)
  
-  d.reg.out[ mod.vers.form.condition , vn.coef.sign.ws.intercept ] <- stat.significance( ws.intercept.coef , ws.intercept.coef.se , anim.samp  ,  num.pred.vars )
+  d.reg.out[ mod.vers.form.condition , vn.coef.sign.ws.intercept ] <- stat.significance( ws.intercept.coef , ws.intercept.coef.se , anim.samp  ,  num.pred.vars , FALSE)
 
   
 

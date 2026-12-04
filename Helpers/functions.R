@@ -2084,8 +2084,8 @@ mean.offset <- mean(  na.omit( bs.dat$offset )   )
 sd.intercept <- sd( na.omit(bs.dat$intercept ))
 sd.offset <- sd( na.omit( bs.dat$offset ))
 
-if ( !is.na(mean.intercept) & !is.na(sd.intercept)) { sign.intercept <- stat.significance( mean.intercept , sd.intercept , anim.samp  ,  k )  } else {  sign.intercept  <- NA }
-if ( !is.na(mean.offset) & !is.na(sd.offset)) { sign.offset <- stat.significance( mean.offset  , sd.offset , anim.samp  ,  k )  } else {  sign.offset  <- NA }
+if ( !is.na(mean.intercept) & !is.na(sd.intercept)) { sign.intercept <- stat.significance( mean.intercept , sd.intercept , anim.samp  ,  k  , FALSE)  } else {  sign.intercept  <- NA }
+if ( !is.na(mean.offset) & !is.na(sd.offset)) { sign.offset <- stat.significance( mean.offset  , sd.offset , anim.samp  ,  k , FALSE)  } else {  sign.offset  <- NA }
 
 
 d.reg.out[mod.vers.form.condition , vn.coef.se.ws.intercept  ] <- sd.intercept 
@@ -2101,7 +2101,7 @@ return (d.reg.out)
 
 
 
-stat.significance <- function( coef, se , anim.samp , k ){
+stat.significance <<- function( coef, se , anim.samp , k  , omit.ns){
   
   
   test <- function(){
@@ -2118,7 +2118,7 @@ stat.significance <- function( coef, se , anim.samp , k ){
   # sign <- ifelse( !between(  0 , ( coef - range.90.pca ) , ( coef + range.90.pca  ) ) , 90 , 0)
   
   
-  if (coef == 0) { return ('ns' ) }
+  if (  coef == 0   ) { if ( !omit.ns) {  return ('ns' ) } else { return ('')}}
   
   t.stat <-  abs( coef)  / se 
   
@@ -2132,7 +2132,7 @@ stat.significance <- function( coef, se , anim.samp , k ){
   # if (sign == 90){ sign <- ifelse( !between(0, ( coef - range.90.pca ), ( coef + range.90.pca  ) ), 95 , 0) }
   # if (sign == 95){ sign <-  ifelse( !between(0, ( coef - range.90.pca ), ( coef + range.90.pca  ) ), 99 , 0)}
   
-  if ( p.value > 0.1000 ){  stars <- 'ns'  }
+  if ( p.value > 0.1000  ){ if( !omit.ns) { stars <- 'ns'  } else { stars <- ''}}
   if (  p.value < 0.1000 ){  stars <- '*'  }
   if (  p.value < 0.05000 ){  stars <- '**'  }
   if (  p.value < 0.0100 ){  stars <- '***'  }
@@ -2160,13 +2160,14 @@ assign.sign <<- function( data , r ){
 
 gen.gg.model.label <<- function( breed, phys.stat , sex ,rank , cur.mod , mc, omit.mc ){
   
-  # test: breed <- 1 ; ndf <- ndf.lev.lo ; sex <- sex.male ; rank <- 3; cur.mod <- 6 ; mc <- 1
+  # test: breed <- 2 ;  sex <- sex.male ; rank <- 3; cur.mod <- 6 ; mc <- 1
   
   # STRATA LABEL
   
   # Breed
-  if ( breed == breed.indig){   strata.lab <- 'Bos-i/'   }
-  if ( breed == breed.cbred){   strata.lab <- 'Exot/'   }
+  if ( length(breed.indig) > 1){ strata.lab <- ''   
+  } else if ( breed == breed.indig){   strata.lab <- 'Bos-i/'   
+  } else if ( breed == breed.cbred){   strata.lab <- 'Exot/'   }
   
   # Phys status
   if ( sex == 1 & phys.stat == 1 ){   strata.lab <- str_c(  strata.lab , 'Castr/' )  }
@@ -2312,7 +2313,7 @@ extract.coefficients <<- function( data, sample , model, mc , row.cond , x.vars 
       if (   ( length(coef.se ) > 0 )   )  {
       if ( !( is.na(coef.se)  | is.na(coef) ) ){  
         
-        sign <- stat.significance(  coef , coef.se , anim.samp , k )
+        sign <- stat.significance(  coef , coef.se , anim.samp , k , FALSE)
      
        }  else {   sign <- ''  }
       } 
@@ -2411,3 +2412,51 @@ gen.dat.out <<- function(){
   )
   return (dat.out)}
 
+
+
+duplicate.formulae <<- function(  ){
+  
+  
+  
+GBR.mod.1.bv.Btau.castr.male  <<- GBR.mod.1.bv.Btau.non.castr.male  <<- GBR.mod.1.bv.Bind.non.castr.male  <<- GBR.mod.1.bv.Bind.castr.male  
+GBR.mod.2.bv.Btau.castr.male  <<- GBR.mod.2.bv.Btau.non.castr.male  <<- GBR.mod.2.bv.Bind.non.castr.male  <<- GBR.mod.2.bv.Bind.castr.male 
+GBR.mod.3.bv.Btau.castr.male  <<- GBR.mod.3.bv.Btau.non.castr.male  <<- GBR.mod.3.bv.Bind.non.castr.male  <<- GBR.mod.3.bv.Bind.castr.male 
+GBR.mod.4.bv.Btau.castr.male  <<- GBR.mod.4.bv.Btau.non.castr.male  <<- GBR.mod.4.bv.Bind.non.castr.male  <<- GBR.mod.4.bv.Bind.castr.male 
+GBR.mod.5.bv.Btau.castr.male  <<- GBR.mod.5.bv.Btau.non.castr.male  <<- GBR.mod.5.bv.Bind.non.castr.male  <<- GBR.mod.5.bv.Bind.castr.male 
+GBR.mod.6.bv.Btau.castr.male  <<- GBR.mod.6.bv.Btau.non.castr.male  <<- GBR.mod.6.bv.Bind.non.castr.male  <<- GBR.mod.6.bv.Bind.castr.male 
+GBR.mod.7.bv.Btau.castr.male  <<- GBR.mod.7.bv.Btau.non.castr.male  <<- GBR.mod.7.bv.Bind.non.castr.male  <<- GBR.mod.7.bv.Bind.castr.male 
+GBR.mod.8.bv.Btau.castr.male  <<- GBR.mod.8.bv.Btau.non.castr.male  <<- GBR.mod.8.bv.Bind.non.castr.male  <<- GBR.mod.8.bv.Bind.castr.male 
+GBR.mod.9.bv.Btau.castr.male  <<- GBR.mod.9.bv.Btau.non.castr.male  <<- GBR.mod.9.bv.Bind.non.castr.male  <<- GBR.mod.9.bv.Bind.castr.male 
+  
+ME.mod.1.bv.Btau.castr.male  <<- ME.mod.1.bv.Btau.non.castr.male  <<- ME.mod.1.bv.Bind.non.castr.male  <<- GBR.mod.1.bv.Bind.castr.male  
+ME.mod.2.bv.Btau.castr.male  <<- ME.mod.2.bv.Btau.non.castr.male  <<- ME.mod.2.bv.Bind.non.castr.male  <<- GBR.mod.2.bv.Bind.castr.male 
+ME.mod.3.bv.Btau.castr.male  <<- ME.mod.3.bv.Btau.non.castr.male  <<- ME.mod.3.bv.Bind.non.castr.male  <<- GBR.mod.3.bv.Bind.castr.male 
+ME.mod.4.bv.Btau.castr.male  <<- ME.mod.4.bv.Btau.non.castr.male  <<- ME.mod.4.bv.Bind.non.castr.male  <<- GBR.mod.4.bv.Bind.castr.male 
+ME.mod.5.bv.Btau.castr.male  <<- ME.mod.5.bv.Btau.non.castr.male  <<- ME.mod.5.bv.Bind.non.castr.male  <<- GBR.mod.5.bv.Bind.castr.male 
+ME.mod.6.bv.Btau.castr.male  <<- ME.mod.6.bv.Btau.non.castr.male  <<- ME.mod.6.bv.Bind.non.castr.male  <<- GBR.mod.6.bv.Bind.castr.male 
+ME.mod.7.bv.Btau.castr.male  <<- ME.mod.7.bv.Btau.non.castr.male  <<- ME.mod.7.bv.Bind.non.castr.male  <<- GBR.mod.7.bv.Bind.castr.male 
+ME.mod.8.bv.Btau.castr.male  <<- ME.mod.8.bv.Btau.non.castr.male  <<- ME.mod.8.bv.Bind.non.castr.male  <<- GBR.mod.8.bv.Bind.castr.male 
+ME.mod.9.bv.Btau.castr.male  <<- ME.mod.9.bv.Btau.non.castr.male  <<- ME.mod.9.bv.Bind.non.castr.male  <<- GBR.mod.9.bv.Bind.castr.male 
+
+GBR.mod.1.bv.Btau.lact.female  <<- GBR.mod.1.bv.Btau.non.lact.female  <<- GBR.mod.1.bv.Bind.non.lact.female  <<- GBR.mod.1.bv.Bind.lact.female  
+GBR.mod.2.bv.Btau.lact.female  <<- GBR.mod.2.bv.Btau.non.lact.female  <<- GBR.mod.2.bv.Bind.non.lact.female  <<- GBR.mod.2.bv.Bind.lact.female 
+GBR.mod.3.bv.Btau.lact.female  <<- GBR.mod.3.bv.Btau.non.lact.female  <<- GBR.mod.3.bv.Bind.non.lact.female  <<- GBR.mod.3.bv.Bind.lact.female 
+GBR.mod.4.bv.Btau.lact.female  <<- GBR.mod.4.bv.Btau.non.lact.female  <<- GBR.mod.4.bv.Bind.non.lact.female  <<- GBR.mod.4.bv.Bind.lact.female 
+GBR.mod.5.bv.Btau.lact.female  <<- GBR.mod.5.bv.Btau.non.lact.female  <<- GBR.mod.5.bv.Bind.non.lact.female  <<- GBR.mod.5.bv.Bind.lact.female 
+GBR.mod.6.bv.Btau.lact.female  <<- GBR.mod.6.bv.Btau.non.lact.female  <<- GBR.mod.6.bv.Bind.non.lact.female  <<- GBR.mod.6.bv.Bind.lact.female 
+GBR.mod.7.bv.Btau.lact.female  <<- GBR.mod.7.bv.Btau.non.lact.female  <<- GBR.mod.7.bv.Bind.non.lact.female  <<- GBR.mod.7.bv.Bind.lact.female 
+GBR.mod.8.bv.Btau.lact.female  <<- GBR.mod.8.bv.Btau.non.lact.female  <<- GBR.mod.8.bv.Bind.non.lact.female  <<- GBR.mod.8.bv.Bind.lact.female 
+GBR.mod.9.bv.Btau.lact.female  <<- GBR.mod.9.bv.Btau.non.lact.female  <<- GBR.mod.9.bv.Bind.non.lact.female  <<- GBR.mod.9.bv.Bind.lact.female 
+
+ME.mod.1.bv.Btau.lact.female  <<- ME.mod.1.bv.Btau.non.lact.female  <<- ME.mod.1.bv.Bind.non.lact.female  <<- GBR.mod.1.bv.Bind.lact.female  
+ME.mod.2.bv.Btau.lact.female  <<- ME.mod.2.bv.Btau.non.lact.female  <<- ME.mod.2.bv.Bind.non.lact.female  <<- GBR.mod.2.bv.Bind.lact.female 
+ME.mod.3.bv.Btau.lact.female  <<- ME.mod.3.bv.Btau.non.lact.female  <<- ME.mod.3.bv.Bind.non.lact.female  <<- GBR.mod.3.bv.Bind.lact.female 
+ME.mod.4.bv.Btau.lact.female  <<- ME.mod.4.bv.Btau.non.lact.female  <<- ME.mod.4.bv.Bind.non.lact.female  <<- GBR.mod.4.bv.Bind.lact.female 
+ME.mod.5.bv.Btau.lact.female  <<- ME.mod.5.bv.Btau.non.lact.female  <<- ME.mod.5.bv.Bind.non.lact.female  <<- GBR.mod.5.bv.Bind.lact.female 
+ME.mod.6.bv.Btau.lact.female  <<- ME.mod.6.bv.Btau.non.lact.female  <<- ME.mod.6.bv.Bind.non.lact.female  <<- GBR.mod.6.bv.Bind.lact.female 
+ME.mod.7.bv.Btau.lact.female  <<- ME.mod.7.bv.Btau.non.lact.female  <<- ME.mod.7.bv.Bind.non.lact.female  <<- GBR.mod.7.bv.Bind.lact.female 
+ME.mod.8.bv.Btau.lact.female  <<- ME.mod.8.bv.Btau.non.lact.female  <<- ME.mod.8.bv.Bind.non.lact.female  <<- GBR.mod.8.bv.Bind.lact.female 
+ME.mod.9.bv.Btau.lact.female  <<- ME.mod.9.bv.Btau.non.lact.female  <<- ME.mod.9.bv.Bind.non.lact.female  <<- GBR.mod.9.bv.Bind.lact.female 
+
+
+}
