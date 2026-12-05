@@ -9,12 +9,9 @@ CV.prep() # Prepare data frame to store k-fold CV results
 
 formulae.defs() # Define formulae
 
-
+d.reg.out$sex
 
 colnames( d.reg.out)
-
-
-d.reg
 
 
 for ( r in 1 : (  nrow(d.reg.out.null)  )  ){
@@ -25,7 +22,7 @@ if (r == 1) { d.reg.out <- d.reg.out.null ; start.time <- Sys.time()}
 
 if (FALSE){
   
-r <-1
+r <- 87
 
 }
 
@@ -277,6 +274,7 @@ d.reg.out[r, vn.all.treatment.IDs ] <- listify(all.ids)
 try.reg <- try ( model.return <-  gen.reg.model(  train.data ,  formula , d.reg.out[r, 'mod.vers'] ) , silent = TRUE )
 
   
+
 if (  inherits(try.reg, "try-error") |  length(model.return) ==0  ) {
   
   print(paste('Skipping iteration due to insufficient sample size ' , r )) 

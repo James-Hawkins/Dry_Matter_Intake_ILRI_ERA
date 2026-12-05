@@ -189,7 +189,7 @@ d[d$Stage.harmonized !=  "gestating.adult.female" & !is.na(d$Stage.harmonized) ,
 
 d$is_lactating <- FALSE
 d[( d$Stage.harmonized ==  "lactating.adult.female" |   d$milk_kg_day > 0 ) & !is.na(d$Stage.harmonized) & !is.na(d$milk_kg_day)  , 'is_lactating' ] <-  TRUE
-d[( d$Stage.harmonized !=  "lactating.adult.female" |   d$milk_kg_day == 0  ) & !is.na(d$Stage.harmonized) & !is.na(d$milk_kg_day) , 'is_lactating' ] <-  FALSE
+d[( d$Stage.harmonized !=  "lactating.adult.female" &  d$milk_kg_day == 0 & d$Stage.harmonized != "gestating.adult.female"  ) & !is.na(d$Stage.harmonized) & !is.na(d$milk_kg_day) , 'is_lactating' ] <-  FALSE
   
 d$is_castrate <- FALSE
 d[  (  d$Stage.harmonized ==  "adult.male.castrate"  | d$Stage.harmonized ==  "growing.male.castrate"   ) & !is.na(d$Stage.harmonized) , 'is_castrate' ] <-  TRUE
@@ -197,8 +197,8 @@ d[  !(  d$Stage.harmonized ==  "adult.male.castrate"  | d$Stage.harmonized ==  "
 
 
 d$is.exotic <- NA
-d[ d$breed.type == 2 &  !is.na(d$breed.type) , 'is.exotic'] <- TRUE
-d[ d$breed.type == 1 &  !is.na(d$breed.type) , 'is.exotic'] <- FALSE
+d[ d$breed.type == 2 &  !is.na(d$breed.type) , 'is.exotic'] <- 1
+d[ d$breed.type == 1 &  !is.na(d$breed.type) , 'is.exotic'] <- 0
 
 
 table(  d [ d$is.male & d$breed.type %in% breed.indig & !is.na(d$breed.type) , 'is_castrate']  )
@@ -473,9 +473,6 @@ d.reg.in[   !is.na(d.reg.in$ADL_nutrition) , 'ADL_nutrition'] <- d.reg.in[   !is
 } # Data pre-processing
 
 
-
-
-d.reg.in$CP_nutrition
 
 source(  str_c(  settings.dir   ,  'model.specs.R') ) ; source(  'refresh.R') 
 

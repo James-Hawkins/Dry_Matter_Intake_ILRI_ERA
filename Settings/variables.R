@@ -108,7 +108,7 @@ mod.tier.3 <<- c(7:9)
 
 tier.label.1 <<- 'Animal\n' ;   tier.label.2 <<- 'Animal & diet\ncomposition'  ;   tier.label.3 <<- 'Animal & diet\ncomp. transformations'
 
-
+pred.var.EXOT <<-  'is.exotic' 
 pred.var.GRAZ <<-  'is.extensive' 
 pred.var.BW <<-   'bw_kg'
 pred.var.MBW <<-   'Met_bw_kg'
@@ -303,6 +303,9 @@ vn.test.w.ccc <<- "CCC.weighted"
 
 vn.coef.int <<- "coef.int" 
 vn.coef.offset.plus.intercept <<- "test.coef.offset.plus.intercept" 
+
+vn.coef.EXOT <- 'coef.EXOT'
+vn.coef.GRAZ <- 'coef.GRAZ'
 
 vn.coef.BW <<- "coef.BW" 
 vn.coef.MBW <<- "coef.MBW" 
@@ -531,6 +534,7 @@ vn.coef.ws.offset <<- 'ws.coef.offset'
 vn.coef.ws.offset.plus.intercept <<- 'ws.coef.offset.plus.intercept'
 
 vn.coef.ws.GRAZ <<- 'ws.coef.GRAZ'
+vn.coef.ws.EXOT <<- 'ws.coef.EXOT'
 
 vn.coef.ws.bw <<- 'ws.coef.bw_kg'
 vn.coef.ws.bw.e25 <<- 'ws.coef.bw_kg.e25'
@@ -671,6 +675,7 @@ vn.coef.se.ws.intercept <<- 'ws.coef.se.intercept'
 vn.coef.se.ws.offset <<- 'ws.coef.se.offset'
 
 vn.coef.se.ws.GRAZ <<- 'ws.coef.se.GRAZ'
+vn.coef.se.ws.EXOT <<- 'ws.coef.se.EXOT'
 
 vn.coef.se.ws.bw <<- 'ws.coef.se.bw_kg'
 vn.coef.se.ws.bw.e25 <<- 'ws.coef.se.bw_kg.e25'
@@ -819,6 +824,7 @@ vn.coef.sign.ws.intercept <<- 'ws.coef.sign.intercept'
 vn.coef.sign.ws.offset <<- 'ws.coef.sign.offset'
 
 vn.coef.sign.ws.GRAZ <<- 'ws.coef.sign.GRAZ'
+vn.coef.sign.ws.EXOT <<- 'ws.coef.sign.EXOT'
 
 vn.coef.sign.ws.bw <<- 'ws.coef.sign.bw_kg'
 vn.coef.sign.ws.bw.e25 <<- 'ws.coef.sign.bw_kg.e25'
@@ -966,6 +972,7 @@ vn.coef.sign.ws.DM.log <<- 'ws.coef.sign.DM.log'
 # Variance inflation factors
 vn.VIF.bw <<- 'vif.bw_kg'
 vn.VIF.GRAZ <<- 'vif.GRAZ'
+vn.VIF.EXOT <<- 'vif.EXOT'
 vn.VIF.mbw <<- 'vif.Met_bw_kg'
 vn.VIF.bw_fM <<- 'vif.BW_frac_Mat'
 vn.VIF.ADG <<- 'vif.ADG'
@@ -987,8 +994,10 @@ vn.VIF.DM <- 'vif.DM'
 # Coefficient estimates - BOOTSTRAP
 {
 vn.coef.bs.intercept <<- 'bs.coef.intercept'
+vn.coef.bs.offset <<- 'bs.coef.offset'
   
 vn.coef.bs.GRAZ <<- 'bs.coef.GRAZ'
+vn.coef.bs.EXOT <<- 'bs.coef.EXOT'
 
 vn.coef.bs.bw <<- 'bs.coef.bw_kg'
 vn.coef.bs.bw.e25 <<- 'bs.coef.bw_kg.e25'
@@ -1121,11 +1130,13 @@ vn.coef.bs.DM.cbd <<- 'bs.coef.DM.cbd'
 vn.coef.bs.DM.log <<- 'bs.coef.DM.log'
 }
 
-# Coefficient estimates - TEST DATASET
+# Coefficient estimates - TRAIN DATASET
 {
   vn.coef.train.intercept <<- 'train.coef.intercept'
+  vn.coef.train.offset <<- 'train.coef.offset'
   
   vn.coef.train.GRAZ <<- 'train.coef.GRAZ'
+  vn.coef.train.EXOT <<- 'train.coef.EXOT'
   
   vn.coef.train.bw <<- 'train.coef.bw_kg'
   vn.coef.train.bw.e25 <<- 'train.coef.bw_kg.e25'

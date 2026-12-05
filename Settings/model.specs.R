@@ -37,7 +37,7 @@ fold.by.exp <<- TRUE
 
 
 # GBR compute SEs
-compute.GBR.SEs <<-   TRUE ; num.boostraps <<- 3  # Bootstraps must be sufficiently high, e.g. > 20
+compute.GBR.SEs <<-  TRUE  ; num.boostraps <<- 2  # Bootstraps must be sufficiently high, e.g. > 20
 
 # GBR report SEs in coefficients table (excel file)
 report.GBR.stability <<- FALSE

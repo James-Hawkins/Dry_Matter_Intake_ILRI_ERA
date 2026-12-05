@@ -7,7 +7,7 @@
   
 {
   
-d.reg.in.min.vars <-  ( !is.na(d.reg.in$feed_intake_g_d) & !is.na(d.reg.in$bw_kg)  &  !is.na(d.reg.in$Sample.size)  & !is.na(d.reg.in$is.extensive ))
+d.reg.in.min.vars <-  ( !is.na(d.reg.in$feed_intake_g_d) & !is.na(d.reg.in$bw_kg)  &  !is.na(d.reg.in$Sample.size)  & !is.na(d.reg.in$is.extensive )  & !is.na(d.reg.in$is.exotic))
   
 
 d.reg.in.dont.exclude <- ( d.reg.in.min.vars )

@@ -26,10 +26,9 @@ for ( r in 1 : 3){  # Rankings among tier (1 to 3)
 
 if (   FALSE   ){  
         
- s <-  species[1] ; p <- 2 ; t <- 2; r <- 1 ; mc <- 1 ;  b <- breeds[1] ;  sx <- sexes[2]
+ s <-  species[1] ; p <- 1 ; t <- 1; r <- 2 ; mc <- 1 ;  b <- breeds[1] ;  sx <- sexes[1] 
       
 
- 
  r.count <- 43
  
  
@@ -115,6 +114,7 @@ if (   r.count == 1   ){    dat.out <- gen.dat.out()        }
         
         
         coef.GRAZ <- round( dat.row[,  vn.coef.ws.GRAZ  ] , rd.decs.coefs)
+        coef.EXOT <- round( dat.row[,  vn.coef.ws.EXOT  ] , rd.decs.coefs)
         
         # extract coefs by variable category
         coefs.BW <- round( dat.row[,  vns.coef.ws.BW[c(1:num.transfs)]   ] , rd.decs.coefs)
@@ -141,7 +141,8 @@ if (   r.count == 1   ){    dat.out <- gen.dat.out()        }
         offset.se <- round( dat.row[,vn.coef.se.ws.offset ] , rd.decs.offs)
         
         coef.se.GRAZ <- round( dat.row[,  vn.coef.se.ws.GRAZ  ] , rd.decs.coefs)
-
+        coef.se.EXOT <- round( dat.row[,  vn.coef.se.ws.EXOT  ] , rd.decs.coefs)
+        
         coefs.se.BW <- round( dat.row[,  vns.coef.se.ws.BW[c(1:num.transfs)]   ] , rd.decs.coefs)
         coefs.se.MBW <- round( dat.row[,  vns.coef.se.ws.MBW[c(1:num.transfs)]   ] , rd.decs.coefs)
         coefs.se.ADG <- round( dat.row[,  vns.coef.se.ws.ADG[c(1:num.transfs)]   ] , rd.decs.coefs)
@@ -166,6 +167,7 @@ if (   r.count == 1   ){    dat.out <- gen.dat.out()        }
         offset.sign <-  dat.row[,vn.coef.sign.ws.offset ] 
         
         coef.sign.GRAZ <- dat.row[,  vn.coef.sign.ws.GRAZ  ] 
+        coef.sign.EXOT <- dat.row[,  vn.coef.sign.ws.EXOT  ] 
         
         coefs.sign.BW <- dat.row[,  vns.coef.sign.ws.BW[c(1:num.transfs)]   ] 
         coefs.sign.MBW <- dat.row[,  vns.coef.sign.ws.MBW[c(1:num.transfs)]   ] 
@@ -260,15 +262,15 @@ if (   r.count == 1   ){    dat.out <- gen.dat.out()        }
         
         
         if (  !is.na( coef.GRAZ ) & !is.na(coef.se.GRAZ) )  {  coef.GRAZ <- str_c(  coef.GRAZ ,   stat.significance( as.numeric(coef.GRAZ) ,  as.numeric(coef.se.GRAZ) , anim.samp ,  num.rhs.vars  , TRUE ))  }
-      
+        if (  !is.na( coef.EXOT ) & !is.na(coef.se.EXOT) )  {  coef.EXOT <- str_c(  coef.EXOT ,   stat.significance( as.numeric(coef.EXOT) ,  as.numeric(coef.se.EXOT) , anim.samp ,  num.rhs.vars  , TRUE ))  }
+        
         
          for (v in 1 : num.transfs ){  if (  is.na( coefs.BW[v] ) | is.na(coefs.se.BW[v])) {   next } else {  coefs.BW[v] <- str_c(  coefs.BW[v] ,   stat.significance( as.numeric(coefs.BW[v]) ,  as.numeric(coefs.se.BW[v]) , anim.samp ,  num.rhs.vars  , TRUE ))  }}
         for (v in 1 : num.transfs ){  if (  is.na( coefs.BW_fM[v]) | is.na(coefs.se.BW_fM[v])) {   next } else {  coefs.BW_fM[v] <- str_c(  coefs.BW_fM[v] ,   stat.significance( as.numeric(coefs.BW_fM[v]) ,  as.numeric(coefs.se.BW_fM[v]) , anim.samp ,  num.rhs.vars  , TRUE ))  }}
         for (v in 1 : num.transfs ){  if (  is.na( coefs.MBW[v] ) | is.na(coefs.se.MBW[v])) {   next } else {  coefs.MBW[v] <- str_c(  coefs.MBW[v] ,   stat.significance( as.numeric(coefs.MBW[v]) ,  as.numeric(coefs.se.MBW[v]) , anim.samp ,  num.rhs.vars  , TRUE))  }}
         for (v in 1 : num.transfs ){  if (  is.na( coefs.ADG[v]) | is.na(coefs.se.ADG[v]) )  {   next } else {  coefs.ADG[v] <- str_c(  coefs.ADG[v] ,   stat.significance( as.numeric(coefs.ADG[v]) ,  as.numeric(coefs.se.ADG[v]) , anim.samp ,  num.rhs.vars  , TRUE))  }}
         for (v in 1 : num.transfs ){  if (  is.na( coefs.MY[v] ) | is.na(coefs.se.MY[v])) {   next } else {  coefs.MY[v] <- str_c(  coefs.MY[v] ,   stat.significance( as.numeric(coefs.MY[v]) ,  as.numeric(coefs.se.MY[v]) , anim.samp ,  num.rhs.vars  , TRUE))  }}
-      # error with SE MY
-        
+   
           for (v in 1 : num.transfs ){  if (  is.na( coefs.NDF[v] ) | is.na(coefs.se.NDF[v])  ) {   next } else {  coefs.NDF[v] <- str_c(  coefs.NDF[v] ,   stat.significance( as.numeric(coefs.NDF[v]) ,  as.numeric(coefs.se.NDF[v]) , anim.samp ,  num.rhs.vars  , TRUE))  }}
         for (v in 1 : num.transfs ){  if (  is.na( coefs.ADF[v] ) | is.na(coefs.se.ADF[v])  ) {   next } else {  coefs.ADF[v] <- str_c(  coefs.ADF[v] ,   stat.significance( as.numeric(coefs.ADF[v]) ,  as.numeric(coefs.se.ADF[v]) , anim.samp ,  num.rhs.vars  , TRUE))  }}
         for (v in 1 : num.transfs ){  if (  is.na( coefs.CP[v] ) | is.na(coefs.se.CP[v]) ) {   next } else {  coefs.CP[v] <- str_c(  coefs.CP[v] ,   stat.significance( as.numeric(coefs.CP[v]) ,  as.numeric(coefs.se.CP[v]) , anim.samp ,  num.rhs.vars  , TRUE ))  }}
@@ -286,6 +288,7 @@ if (   r.count == 1   ){    dat.out <- gen.dat.out()        }
          
         
         form.GRAZ <- coef.GRAZ
+        form.EXOT <- coef.EXOT
         forms.BW <- coefs.BW
         forms.BW_fM <- coefs.BW_fM
         forms.MBW <- coefs.MBW
@@ -307,7 +310,8 @@ if (   r.count == 1   ){    dat.out <- gen.dat.out()        }
         cl.brck <- ') '  ; op.brck <- '('
         
         if (  !is.na( form.GRAZ ) ) {    form.GRAZ <- str_c( form.GRAZ ,   op.brck , coef.se.GRAZ , cl.brck ,   gen.var.alias( GRAZ.var )  )    }   
-      
+        if (  !is.na( form.EXOT ) ) {    form.EXOT <- str_c( form.EXOT ,   op.brck , coef.se.EXOT , cl.brck ,   gen.var.alias( EXOT.var )  )    }   
+        
         
 for (v in 1 : num.transfs ){  if (  is.na( coefs.BW[v] ) ) {   next } else {  forms.BW[v] <- str_c( coefs.BW[v] ,   op.brck , coefs.se.BW[v] , cl.brck ,   gen.var.alias(all.BW.vars[v]  )  )    }   }
 for (v in 1 : num.transfs ){  if (  is.na( coefs.MBW[v] ) ) {   next } else {  forms.MBW[v] <- str_c( coefs.MBW[v] ,  op.brck , coefs.se.MBW[v] , cl.brck ,   gen.var.alias(all.MBW.vars[v] )  )    }   }
@@ -351,40 +355,52 @@ for (v in 1 : num.transfs ){  if (  is.na( coefs.DM.d[v] ) ) {   next } else {  
         forms.DM.d <- forms.MY[ which( !is.na(forms.DM.d)  )    ]
         
         
-        # Concatenate formula string
+        # FORMULA STRING CONCATENATION
         pls <- ' + ' ; space <- ' '
         
         if (  !is.na(intercept) & !is.na(intercept.se ) )   { form.intercept <- str_c( intercept , '(', intercept.se , ')'  )  } else { form.intercept  <- ''}
         
-        form.str <- str_c( 'DMI = ' ,form.intercept   )
+        form.str <- str_c( 'DMI = ' , form.intercept   )
         
         if ( mc  ==  model.class.GBR ){ 
           
-          if (  !is.na( offset ) & !is.na( offset.se ) )   {  form.offset <- str_c( offset , '(', offset.se , ')'  ) ; form.str <- str_c( form.str ,    form.offset   )    } else { form.offset  <- ''}
+          if (  !is.na( offset ) & !is.na( offset.se ) )   {  
+            
+            if (  !is.na(intercept) & !is.na(intercept.se ) )   {  form.offset <- str_c( ' + ' , offset , '(', offset.se , ')'  )    } 
+            if (  is.na(intercept) | is.na(intercept.se ) )   { form.offset <- str_c( offset , '(', offset.se , ')'  )    } 
+            
+          } else { form.offset  <- ''}}
+           
 
-        }
+            form.str <- str_c( form.str ,    form.offset   ) 
+           
+         
         
         # If element 1 == -1 ; add a space
         if ( !is.na(form.GRAZ) & str_sub(form.GRAZ, 1, 1) == '-' ){     form.GRAZ <- str_c('- ' , str_sub(form.GRAZ, start = 2, end = nchar(form.GRAZ))   )        }
-        if (  any(!is.na(forms.BW))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )        }}}
-          if (  any(!is.na(forms.MBW))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )         }}}
-            if (  any(!is.na(forms.BW_fM))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )         }}}
-              if (  any(!is.na(forms.MY))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )        }}}
-                if (  any(!is.na(forms.ADG))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )         }}}
-                  if (  any(!is.na(forms.NDF))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )        }}}
-                    if (  any(!is.na(forms.ADF))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )         }}}
-                      if (  any(!is.na(forms.CP))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )        }}}
-                        if (  any(!is.na(forms.EE))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )        }}}
-                          if (  any(!is.na(forms.Ash))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )        }}}
-                            if (  any(!is.na(forms.ADL))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )         }}}
-                              if (  any(!is.na(forms.NDF.d))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )         }}}
-                                if (  any(!is.na(forms.OM.d))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )         }}}
-                                  if (  any(!is.na(forms.DM.d))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  e <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )         }}}
+        if ( !is.na(form.EXOT) & str_sub(form.EXOT, 1, 1) == '-' ){     form.EXOT <- str_c('- ' , str_sub(form.EXOT, start = 2, end = nchar(form.EXOT))   )        }
+        
+        if (  any(!is.na(forms.BW))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) == '-'   ) {  forms.BW[which(forms.BW == e)]  <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )        }}}
+          if (  any(!is.na(forms.MBW))  ) { for (e in forms.MBW){ if ( str_sub(e, 1, 1) == '-'   ) {  forms.MBW[which(forms.MBW == e)]  <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )         }}}
+            if (  any(!is.na(forms.BW_fM))  ) { for (e in forms.BW_fM){ if ( str_sub(e, 1, 1) == '-'   ) {  forms.BW_fM[ which(forms.BW_fM == e)]  <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )         }}}
+              if (  any(!is.na(forms.MY))  ) { for (e in forms.MY){ if ( str_sub(e, 1, 1) == '-'   ) {  forms.MY[which(forms.MY == e)] <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )        }}}
+                if (  any(!is.na(forms.ADG))  ) { for (e in forms.ADG){ if ( str_sub(e, 1, 1) == '-'   ) {  forms.ADG[which(forms.ADG == e)] <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )         }}}
+                  if (  any(!is.na(forms.NDF))  ) { for (e in forms.NDF){ if ( str_sub(e, 1, 1) == '-'   ) {  forms.NDF[which(forms.NDF == e)] <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )        }}}
+                    if (  any(!is.na(forms.ADF))  ) { for (e in forms.ADF){ if ( str_sub(e, 1, 1) == '-'   ) {  forms.ADF[which(forms.ADF == e)] <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )         }}}
+                      if (  any(!is.na(forms.CP))  ) { for (e in forms.CP){ if ( str_sub(e, 1, 1) == '-'   ) {  forms.CP[which(forms.CP == e)]  <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )        }}}
+                        if (  any(!is.na(forms.EE))  ) { for (e in forms.EE){ if ( str_sub(e, 1, 1) == '-'   ) {  forms.EE[which(forms.EE == e)] <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )        }}}
+                          if (  any(!is.na(forms.Ash))  ) { for (e in forms.Ash){ if ( str_sub(e, 1, 1) == '-'   ) {  forms.Ash[which(forms.Ash == e)]  <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )        }}}
+                            if (  any(!is.na(forms.ADL))  ) { for (e in forms.ADL){ if ( str_sub(e, 1, 1) == '-'   ) {  forms.ADL[which(forms.ADL == e)]  <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )         }}}
+                              if (  any(!is.na(forms.NDF.d))  ) { for (e in forms.NDF.d){ if ( str_sub(e, 1, 1) == '-'   ) {  forms.NDF.d[which(forms.NDF.d == e)] <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )         }}}
+                                if (  any(!is.na(forms.OM.d))  ) { for (e in forms.OM.d){ if ( str_sub(e, 1, 1) == '-'   ) {  forms.OM.d[which(forms.OM.d == e)] <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )         }}}
+                                  if (  any(!is.na(forms.DM.d))  ) { for (e in forms.DM.d){ if ( str_sub(e, 1, 1) == '-'   ) {  forms.DM.d[ which(forms.DM.d == e)] <- str_c('- ' , str_sub( e, start = 2, end = nchar(e))   )         }}}
                                     
         
       
       
        if (  !is.na(form.GRAZ)  ) { if ( str_sub(form.GRAZ, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   form.GRAZ   )  } else { form.str <- str_c( form.str , space ,  form.GRAZ   )} }
+        if (  !is.na(form.EXOT)  ) { if ( str_sub(form.EXOT, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   form.EXOT   )  } else { form.str <- str_c( form.str , space ,  form.EXOT   )} }
+        
         
         if (  any(!is.na(forms.BW))  ) { for (e in forms.BW){ if ( str_sub(e, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   e   )  } else { form.str <- str_c( form.str , space ,   e   )} }}
         if (  any(!is.na(forms.BW_fM))  ) { for (e in forms.BW_fM){ if ( str_sub(e, 1, 1) != '-'   ) {  form.str <- str_c( form.str ,  pls ,   e   )  } else { form.str <- str_c( form.str , space ,   e   )} }}
@@ -409,11 +425,14 @@ for (v in 1 : num.transfs ){  if (  is.na( coefs.DM.d[v] ) ) {   next } else {  
       
         dat.out[ r.count  , 'mod.class'  ] <- model.classes.labels.abbv[ mc ]
         dat.out[ r.count  , 'formula'  ] <- form.str 
-        dat.out[ r.count   , 'ccc' ] <-    dat.row[,vn.ws.w.CCC]
-        dat.out[ r.count   , 'adj.r2' ] <-    dat.row[,vn.ws.w.R2] 
-        dat.out[ r.count   , 'adj.r2.ucb' ] <-    dat.row[,vn.R2.ucb ] 
-        dat.out[ r.count   , 'rmse' ] <-    dat.row[,vn.ws.w.RMSE] 
-        dat.out[ r.count   , 'nrmse' ] <-    dat.row[,vn.ws.w.nRMSE] 
+        
+        # Numeric performance metrics
+
+        dat.out[ r.count   , 'ccc' ] <-      sprintf("%.2f",dat.row[,vn.ws.w.CCC] )
+        dat.out[ r.count   , 'adj.r2' ] <-      sprintf("%.2f",dat.row[,vn.ws.w.R2] )
+        dat.out[ r.count   , 'adj.r2.ucb' ] <-      sprintf("%.2f",dat.row[,vn.R2.ucb ] )
+        dat.out[ r.count   , 'rmse' ] <-     sprintf("%.2f",dat.row[,vn.ws.w.RMSE]  )
+        dat.out[ r.count   , 'nrmse' ] <-     sprintf("%.1f",dat.row[,vn.ws.w.nRMSE]  )
         dat.out[ r.count   , 'loop.iter' ] <-    r.count
         
       if (FALSE){

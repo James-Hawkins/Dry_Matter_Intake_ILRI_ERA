@@ -283,20 +283,20 @@ AIC( scope.me)
   # MALE -  Castrated
   GBR.mod.1.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~ bw_kg   )
   GBR.mod.2.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~  bw_kg   + adg_kg_day      )
-  GBR.mod.3.bv.Bind.castr.male <- as.formula(  feed_intake_kg_d  ~  bw_kg   + BW_frac_Mat  + adg_kg_day     )
+  GBR.mod.3.bv.Bind.castr.male <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat   +  adg_kg_day.sqd  + adg_kg_day     )
   
-  GBR.mod.4.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +    CP_nutrition  )
-  GBR.mod.5.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +    Ash_nutrition    )
-  GBR.mod.6.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +   NDF_nutrition  )
+  GBR.mod.4.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +    CP_nutrition  + NDF_nutrition)
+  GBR.mod.5.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +    CP_nutrition  + Ash_nutrition    )
+  GBR.mod.6.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +   NDF_nutrition  + Ash_nutrition )
   
   GBR.mod.7.bv.Bind.castr.male <- as.formula(  feed_intake_kg_d  ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd +   Ash_nutrition.cbd    )
   GBR.mod.8.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~ bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  NDF_nutrition.cbd  )
   GBR.mod.9.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +   CP_nutrition.cbd  )
   
   # MALE -  Non-castrated
-  GBR.mod.4.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  + CP_nutrition    )
-  GBR.mod.5.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  Ash_nutrition    )
-  GBR.mod.6.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  NDF_nutrition    )
+  GBR.mod.4.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +    CP_nutrition  + NDF_nutrition)
+  GBR.mod.5.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +    CP_nutrition  + Ash_nutrition    )
+  GBR.mod.6.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +   NDF_nutrition  + Ash_nutrition )
   
   GBR.mod.7.bv.Bind.non.castr.male <- as.formula(  feed_intake_kg_d  ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd +   Ash_nutrition.cbd   )
   GBR.mod.8.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d  ~ bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  NDF_nutrition.cbd   )
@@ -304,18 +304,18 @@ AIC( scope.me)
   
   
   # FEMALE - lactating
-  GBR.mod.4.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day  + CP_nutrition )
-  GBR.mod.5.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day    + Ash_nutrition)
-  GBR.mod.6.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day   + NDF_nutrition)
+  GBR.mod.4.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d  ~ bw_kg  +  adg_kg_day +    CP_nutrition  + NDF_nutrition)
+  GBR.mod.5.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~  bw_kg  +  adg_kg_day   +    CP_nutrition  + Ash_nutrition    )
+  GBR.mod.6.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~  bw_kg  +  adg_kg_day  +   NDF_nutrition  + Ash_nutrition )
   
   GBR.mod.7.bv.Bind.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat +  adg_kg_day + Ash_nutrition.cbd  )
   GBR.mod.8.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + EE_nutrition.cbd   )
   GBR.mod.9.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + NDF_nutrition.cbd )
   
   # FEMALE - non - lactating
-  GBR.mod.4.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d  ~ Met_bw_kg + BW_frac_Mat +    adg_kg_day +  NDF_nutrition  )
-  GBR.mod.5.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~  Met_bw_kg + BW_frac_Mat +    adg_kg_day +  CP_nutrition   )
-  GBR.mod.6.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~ Met_bw_kg + BW_frac_Mat +    adg_kg_day +  Ash_nutrition  )
+  GBR.mod.4.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d  ~ bw_kg  +   adg_kg_day +    CP_nutrition  + NDF_nutrition)
+  GBR.mod.5.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~  bw_kg  +   adg_kg_day +    CP_nutrition  + Ash_nutrition    )
+  GBR.mod.6.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~ bw_kg  + adg_kg_day +   NDF_nutrition  + Ash_nutrition )
   
   GBR.mod.7.bv.Bind.non.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat +  adg_kg_day + OM_digest   )
   GBR.mod.8.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + NDF_nutrition.cbd   )
@@ -324,18 +324,19 @@ AIC( scope.me)
   
   # EXOTICS
   # MALE - castrated
-  GBR.mod.4.bv.Btau.castr.male <- GBR.mod.4.bv.Bind.castr.male
-  GBR.mod.5.bv.Btau.castr.male <- GBR.mod.5.bv.Bind.castr.male
-  GBR.mod.6.bv.Btau.castr.male <- GBR.mod.6.bv.Bind.castr.male
+  GBR.mod.4.bv.Btau.castr.male <-as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +    CP_nutrition  + NDF_nutrition)
+  GBR.mod.5.bv.Btau.castr.male <- as.formula(   feed_intake_kg_d ~ bw_kg +  adg_kg_day +    CP_nutrition  + Ash_nutrition    )
+  GBR.mod.6.bv.Btau.castr.male <- as.formula(   feed_intake_kg_d ~ bw_kg +   adg_kg_day +   NDF_nutrition  + Ash_nutrition )
+  
   
   GBR.mod.7.bv.Btau.castr.male <- GBR.mod.7.bv.Bind.castr.male
   GBR.mod.8.bv.Btau.castr.male <- GBR.mod.8.bv.Bind.castr.male
   GBR.mod.9.bv.Btau.castr.male <- GBR.mod.9.bv.Bind.castr.male
   
   # MALE - non castrrated
-  GBR.mod.4.bv.Btau.non.castr.male <- GBR.mod.4.bv.Bind.non.castr.male
-  GBR.mod.5.bv.Btau.non.castr.male <- GBR.mod.5.bv.Bind.non.castr.male
-  GBR.mod.6.bv.Btau.non.castr.male <- GBR.mod.6.bv.Bind.non.castr.male
+  GBR.mod.4.bv.Btau.non.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +    CP_nutrition  + NDF_nutrition)
+  GBR.mod.5.bv.Btau.non.castr.male <- as.formula(   feed_intake_kg_d ~ bw_kg +  adg_kg_day +    CP_nutrition  + Ash_nutrition    )
+  GBR.mod.6.bv.Btau.non.castr.male <- as.formula(   feed_intake_kg_d ~ bw_kg +   adg_kg_day +   NDF_nutrition  + Ash_nutrition )
   
   GBR.mod.7.bv.Btau.non.castr.male <- GBR.mod.7.bv.Bind.non.castr.male
   GBR.mod.8.bv.Btau.non.castr.male <- GBR.mod.8.bv.Bind.non.castr.male
@@ -343,18 +344,18 @@ AIC( scope.me)
   
   
   # FEMALE - lactating
-  GBR.mod.4.bv.Btau.lact.female <- as.formula(   feed_intake_kg_d ~ bw_kg +  BW_frac_Mat + adg_kg_day +  Ash_nutrition  )
-  GBR.mod.5.bv.Btau.lact.female <- as.formula(   feed_intake_kg_d ~ bw_kg +  BW_frac_Mat + adg_kg_day +  NDF_nutrition  )
-  GBR.mod.6.bv.Btau.lact.female <- as.formula(   feed_intake_kg_d ~ bw_kg +  BW_frac_Mat + adg_kg_day +  CP_nutrition  )
+  GBR.mod.4.bv.Btau.lact.female <- as.formula(   feed_intake_kg_d ~ bw_kg +   adg_kg_day +    CP_nutrition  + NDF_nutrition)
+  GBR.mod.5.bv.Btau.lact.female <- as.formula(   feed_intake_kg_d ~ bw_kg +  adg_kg_day +    CP_nutrition  + Ash_nutrition    )
+  GBR.mod.6.bv.Btau.lact.female <- as.formula(   feed_intake_kg_d ~ bw_kg +  adg_kg_day +   NDF_nutrition  + Ash_nutrition )
   
   GBR.mod.7.bv.Btau.lact.female <- GBR.mod.7.bv.Bind.lact.female
   GBR.mod.8.bv.Btau.lact.female <- GBR.mod.8.bv.Bind.lact.female
   GBR.mod.9.bv.Btau.lact.female <- GBR.mod.9.bv.Bind.lact.female
   
   # FEMALE - non - lactating
-  GBR.mod.4.bv.Btau.non.lact.female <- as.formula(   feed_intake_kg_d ~ bw_kg +  BW_frac_Mat + adg_kg_day +  ADF_nutrition  +  CP_nutrition )
-  GBR.mod.5.bv.Btau.non.lact.female <- as.formula(   feed_intake_kg_d ~ bw_kg +  BW_frac_Mat + adg_kg_day +  NDF_nutrition +  CP_nutrition )
-  GBR.mod.6.bv.Btau.non.lact.female <- as.formula(   feed_intake_kg_d ~ bw_kg +  BW_frac_Mat + adg_kg_day +  Ash_nutrition +  CP_nutrition )
+  GBR.mod.4.bv.Btau.non.lact.female <- as.formula(   feed_intake_kg_d ~ bw_kg +  adg_kg_day +    CP_nutrition  + NDF_nutrition)
+  GBR.mod.5.bv.Btau.non.lact.female <- as.formula(   feed_intake_kg_d ~ bw_kg +   adg_kg_day +    CP_nutrition  + Ash_nutrition    )
+  GBR.mod.6.bv.Btau.non.lact.female <- as.formula(   feed_intake_kg_d ~ bw_kg +   adg_kg_day +   NDF_nutrition  + Ash_nutrition )
   
   GBR.mod.7.bv.Btau.non.lact.female <- GBR.mod.7.bv.Bind.non.lact.female
   GBR.mod.8.bv.Btau.non.lact.female <- GBR.mod.8.bv.Bind.non.lact.female
@@ -878,6 +879,11 @@ for (r in 1:nrow(d.reg.out)){
     # Add grazing variable
     new.form <-  update(  form , . ~ . + is.extensive ) 
     
+    # Add breed dummy variable, only if strata is male 
+    if ( d.reg.out[ r  , 'sex'] == 1  ){  new.form <-  update(  new.form  , . ~ . + is.exotic )  }
+    
+   
+    
     # Add milk yield variable if lactating female
     if ( d.reg.out[ r  , 'sex'] == 2 & d.reg.out[ r  , 'phys.stat'] == 1 ){ new.form <- update(  new.form, . ~ . + milk_prod_kg_d )   }
     
@@ -892,6 +898,9 @@ for (r in 1:nrow(d.reg.out)){
 
 
 d.reg.out[d.reg.out$sex == 2 & d.reg.out$phys.stat ==1 & d.reg.out$breed == 2 & d.reg.out$mod.form == 6, vn.formula ]
+
+
+unique( d.reg.out[d.reg.out$sex == 1 , vn.formula ] )
 
 
 d.reg.out.null <- d.reg.out

@@ -6,6 +6,7 @@
 pred.vars <<- c(
   
   pred.var.GRAZ
+  , pred.var.EXOT
   ,  pred.var.BW
   ,   pred.var.MBW
   , pred.var.BW.fM
@@ -35,7 +36,6 @@ all.vars <- c( pred.vars , c(y.var.reg))
 
 vars.outlier.ranges <<- c(
   
- #  'is.extensive'
  'bw_kg'
   , 'feed_intake_kg_d'
   
@@ -397,6 +397,8 @@ variable.names.sub.sample <- c(
     , vn.coef.ws.offset
     
     , vn.coef.ws.GRAZ
+    , vn.coef.ws.EXOT
+    
     , vns.coef.ws.BW 
     ,  vns.coef.ws.MBW
     ,  vns.coef.ws.BW_fM
@@ -610,6 +612,7 @@ variable.names.sub.sample <- c(
     , vn.coef.se.ws.offset
     
     , vn.coef.se.ws.GRAZ
+    , vn.coef.se.ws.EXOT
     , vns.coef.se.ws.BW
     ,  vns.coef.se.ws.MBW
     , vns.coef.se.ws.BW_fM
@@ -817,6 +820,7 @@ variable.names.sub.sample <- c(
     vn.coef.sign.ws.intercept
     , vn.coef.sign.ws.offset
     , vn.coef.sign.ws.GRAZ
+    , vn.coef.sign.ws.EXOT
     
     , vns.coef.sign.ws.BW 
     , vns.coef.sign.ws.MBW 
@@ -1026,7 +1030,10 @@ variable.names.sub.sample <- c(
   vns.coef.bs.All <<- c(
     
     vn.coef.bs.intercept
-    #, vn.coef.bs.offset
+    , vn.coef.bs.offset
+    
+    , vn.coef.bs.GRAZ
+    , vn.coef.bs.EXOT
     
     , vns.coef.bs.BW
     ,  vns.coef.bs.MBW
@@ -1242,8 +1249,10 @@ variable.names.sub.sample <- c(
     
     
     vn.coef.train.intercept
-   # , vn.coef.train.offset
+    , vn.coef.train.offset
+   
    , vn.coef.train.GRAZ
+   , vn.coef.train.EXOT
    
     , vns.coef.train.BW
     ,  vns.coef.train.MBW
@@ -1272,6 +1281,7 @@ variable.names.sub.sample <- c(
 {
 vns.VIF.ALL <<- c(
    vn.VIF.GRAZ
+   , vn.VIF.EXOT
   , vn.VIF.bw 
   , vn.VIF.mbw 
   , vn.VIF.bw_fM
@@ -1298,6 +1308,7 @@ vns.VIF.ALL <<- c(
 coefficients.variables.all <<- c(
   
   model.variables.identifiers
+  
   , vns.coef.ws.ALL 
   , vns.coef.se.ws.ALL
   , vns.coef.sign.ws.ALL
@@ -1476,6 +1487,7 @@ all.x.vars <<- c(
   
   
   'is.extensive'
+  ,   'is.exotic'
   
   , "bw_kg" 
   , "bw_kg.e25" 
@@ -1650,7 +1662,7 @@ main.x.vars <<- all.x.vars[ which(
 ]
 
 
-GRAZ.var <<-   'is.extensive'
+GRAZ.var <<-   'is.extensive' ; EXOT.var <<-   'is.exotic'
 
 all.BW.vars <<- all.x.vars[which(  str_detect(  all.x.vars ,'bw' ) & !(str_detect(  all.x.vars ,'Met' )) ) ] 
 all.MBW.vars <<- all.x.vars[which(  str_detect(  all.x.vars ,'Met_bw' ) ) ] 
@@ -1689,6 +1701,7 @@ suffixes.labs <<-  c(
 form.aliases <<- rep(NA, length(all.x.vars) )
 
 label.alias.GRAZ <<- 'GRZ'
+label.alias.EXOT <<- 'EXOT'
 label.alias.BW <<- 'BW'
 label.alias.MBW <<- 'MBW'
 label.alias.BWFM <<- 'BW/Mat'
@@ -1717,6 +1730,7 @@ for ( e in 1 : length( all.x.vars) ) {
   c.var <- all.x.vars[e]
   
   if ( str_detect( c.var , 'is.ext' )   ){  lab.2.add <- label.alias.GRAZ }
+  if ( str_detect( c.var , 'is.exot' )   ){  lab.2.add <- label.alias.EXOT }
   if ( str_detect( c.var , 'bw_kg' )   ){  lab.2.add <- label.alias.BW }
   if ( str_detect( c.var , 'Met_bw_kg' )   ){  lab.2.add <- label.alias.MBW }
   if ( str_detect( c.var , 'BW_frac_Mat' )   ){  lab.2.add <- label.alias.BWFM  }

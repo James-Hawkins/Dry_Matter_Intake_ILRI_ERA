@@ -155,7 +155,16 @@ gen.gg.df.specific <<- function(  cur.mod , species , breed , phys.stat , sex){
     mod.1.nRMSE <-  round( (  d.reg.out[  reg.out.cond.opt.mod  & !is.na(d.reg.out$w.nRMSE.mean) ,   vn.ws.w.nRMSE ] ) , rd.decs.nRMSE )[1]
     
     
+    # Format decimals
+    mod.1.ccc <-   sprintf("%.2f",mod.1.ccc )
+    mod.1.r2 <-   sprintf("%.2f",mod.1.r2)
+    mod.1.r2.ucb<-   sprintf("%.2f", mod.1.r2.ucb)
+    mod.1.nRMSE  <-   sprintf("%.1f",mod.1.nRMSE  )
+    
+    
     gg.dat.labl.ccc <- paste0("\u03c1 = ",   mod.1.ccc )
+    
+    
     
     
     gg.dat.labl.R2 <- paste0("Adj.R", supsc("2") ,   "= ",  mod.1.r2 )
@@ -752,7 +761,6 @@ cur.nu.index <- as.numeric(  substr(mod.v , 7 , 7))
 
 family.list <- c(   1  ,  2  ) ;   mod.fam.gaussian <- 1 ; mod.fam.laplace <- 2
 
-
 mstop.list <- seq( mstop.min , mstop.max , by =  m.stop.range /    n.mod.v.boost.control.mstop )
 nu.list <- seq( nu.min , nu.max  , by =  nu.range /      n.mod.v.boost.control.nu  )
 
@@ -765,8 +773,7 @@ if (cur.class.index == model.class.ME ){   form <- update(  form, . ~ . - ue.id)
 
 
 
-  
-  
+
 if (  cur.class.index == model.class.GBR  ){  
     
  try.reg <- try(
@@ -819,8 +826,6 @@ if (  TRUE ){
    , weights = reg.weight
   )
   
-  
-
   # summary(  model )
   
   
@@ -959,7 +964,7 @@ for ( v in 1 : length( vars.outlier.ranges ) ){
   
    var <- vars.outlier.ranges[v]
    
-   if ( var == 'is.extensive') { next} # SKip since there are no ranges
+   if ( var == 'is.extensive'  | var == 'is.exotic' ) { next} # SKip since there are no ranges
    
    if (  species %in% species.srs  ) {  min.value  <- outlier.range.minimum.sr[v] ;  max.value <- outlier.range.minimum.sr[v]   }
    if (  species %in% species.cattle  ) {  min.value  <- outlier.range.minimum.bv[v] ;  max.value <- outlier.range.maximum.bv[v]   }
@@ -1168,6 +1173,7 @@ return.x.vars <- function(  form.obj , data.set.type ,r ){
   intercept <-  d.reg.out[r, vn.coef.train.intercept]   
   
   coef.GRAZ <-  d.reg.out[r, vn.coef.train.GRAZ] 
+  coef.EXOT <-  d.reg.out[r, vn.coef.train.EXOT] 
   
   coef.BW.e25 <-  d.reg.out[r, vn.coef.train.bw.e25] 
   coef.BW.sqt <-  d.reg.out[r, vn.coef.train.bw.sqt]
@@ -1290,6 +1296,7 @@ return.x.vars <- function(  form.obj , data.set.type ,r ){
     offset <- d.reg.out[r, vn.coef.ws.offset]
     
     coef.GRAZ <-  d.reg.out[r, vn.coef.ws.GRAZ]  
+    coef.EXOT <-  d.reg.out[r, vn.coef.ws.EXOT] 
     
     coef.BW.e25 <-  d.reg.out[r, vn.coef.ws.bw.e25] 
     coef.BW.sqt <-  d.reg.out[r, vn.coef.ws.bw.sqt]
@@ -1415,6 +1422,7 @@ return.x.vars <- function(  form.obj , data.set.type ,r ){
   # if (  !is.na( offset) ){  x.coefs.list <- c( x.coefs.list ,   offset )  }
   
   if (  !is.na( coef.GRAZ ) ){  x.coefs.list <- c( x.coefs.list ,  coef.GRAZ  )  }
+  if (  !is.na( coef.EXOT ) ){  x.coefs.list <- c( x.coefs.list ,  coef.EXOT  )  }
   
   if (  !is.na(coef.BW.e25) ) {  x.coefs.list <- c( x.coefs.list ,  coef.BW.e25 )  }
   if (  !is.na(coef.BW.sqt) ) {  x.coefs.list <- c( x.coefs.list ,  coef.BW.sqt )  }
@@ -1746,7 +1754,7 @@ gen.var.alias <- function( var ){
   
  # print(paste('current var is', var))
   
-  if (  str_detect( var , fixed(".")) &  var != 'is.extensive' ){
+  if (  str_detect( var , fixed(".")) &  var != 'is.extensive' &  var != 'is.exotic'){
   
   prefx <- substr( var, 1 , (str_length(var)-4)  )
   suffx <- substr( var, (str_length(var)-3) , (str_length(var)) )
@@ -2040,13 +2048,14 @@ bs.dat  <-    extract.coefficients(  bs.dat , 'boot' ,    bs.model , mc , bs.dat
 #' Store standard deviation of coefficients in main dataframe, 
 #' under standard error variable names
 
-for (main.var in c(  pred.var.GRAZ , pred.var.BW , pred.var.MBW , pred.var.BW.fM , pred.var.MY , pred.var.ADG , pred.var.NDF , pred.var.ADF , pred.var.CP , pred.var.EE , pred.var.Ash , pred.var.ADL ,   pred.var.NDF_Dig , pred.var.OM_Dig , pred.var.DM_Dig  ,pred.var.DM)) {
+for (main.var in c(  pred.var.GRAZ , pred.var.EXOT , pred.var.BW , pred.var.MBW , pred.var.BW.fM , pred.var.MY , pred.var.ADG , pred.var.NDF , pred.var.ADF , pred.var.CP , pred.var.EE , pred.var.Ash , pred.var.ADL ,   pred.var.NDF_Dig , pred.var.OM_Dig , pred.var.DM_Dig  ,pred.var.DM)) {
   
   
   # test: main.var <- pred.var.GRAZ
   # ordered.var.names <- extract.ordered.vars(  main.var , model, mc)
   
 if ( main.var == pred.var.GRAZ) {  var.list <-  vn.coef.bs.GRAZ   ; coef.se.var.list <- vn.coef.se.ws.GRAZ
+} else if ( main.var == pred.var.EXOT) {  var.list <-  vn.coef.bs.EXOT   ; coef.se.var.list <- vn.coef.se.ws.EXOT
 } else if ( main.var == pred.var.BW) {  var.list <-  vns.coef.bs.BW   ; coef.se.var.list <- vns.coef.se.ws.BW 
 } else if(main.var == pred.var.MBW) { var.list <- vns.coef.bs.MBW  ; coef.se.var.list <- vns.coef.se.ws.MBW
 } else if(main.var == pred.var.BW.fM) { var.list <- vns.coef.bs.BW_fM  ; coef.se.var.list <- vns.coef.se.ws.BW_fM
@@ -2171,15 +2180,15 @@ gen.gg.model.label <<- function( breed, phys.stat , sex ,rank , cur.mod , mc, om
   
   # Breed
   if ( length(breed.indig) > 1){ strata.lab <- ''   
-  } else if ( breed == breed.indig){   strata.lab <- 'Bos-i/'   
-  } else if ( breed == breed.cbred){   strata.lab <- 'Exot/'   }
+  } else if ( breed == breed.indig){   strata.lab <- 'Bos-i_'   
+  } else if ( breed == breed.cbred){   strata.lab <- 'Exot_'   }
   
   # Phys status
-  if ( sex == 1 & phys.stat == 1 ){   strata.lab <- str_c(  strata.lab , 'Castr/' )  }
-  if ( sex == 1 & phys.stat == 2 ){   strata.lab <- str_c(  strata.lab , 'Intct/' )  }
+  if ( sex == 1 & phys.stat == 1 ){   strata.lab <- str_c(  strata.lab , 'Castr_' )  }
+  if ( sex == 1 & phys.stat == 2 ){   strata.lab <- str_c(  strata.lab , 'Intct_' )  }
   
-  if ( sex == 2 & phys.stat == 1 ){   strata.lab <- str_c(  strata.lab , 'Lact/' )  }
-  if ( sex == 2 & phys.stat == 2 ){   strata.lab <- str_c(  strata.lab , 'Non-lact/' )  }
+  if ( sex == 2 & phys.stat == 1 ){   strata.lab <- str_c(  strata.lab , 'Lact_' )  }
+  if ( sex == 2 & phys.stat == 2 ){   strata.lab <- str_c(  strata.lab , 'Non-lact_' )  }
   
 
   # Sex
@@ -2243,6 +2252,7 @@ extract.coefficients <<- function( data, sample , model, mc , row.cond , x.vars 
     # print(paste('running variable' ,main.var ))
     
     if ( main.var == pred.var.GRAZ ) {  var.list <-  pred.var.GRAZ  ; coef.se.var.list <- vn.coef.se.ws.GRAZ  ; vif.vars <- vn.VIF.GRAZ    ; if (sample == 'whole'){ coef.var.list <- vn.coef.ws.GRAZ  ; sign.var.list <- vn.coef.sign.ws.GRAZ  } else if (sample == "boot"){ coef.var.list <- vn.coef.bs.GRAZ  } else if (sample == "train"){ coef.var.list <- vn.coef.train.GRAZ  }
+    } else if ( main.var == pred.var.EXOT ) {  var.list <-  pred.var.EXOT  ; coef.se.var.list <- vn.coef.se.ws.EXOT  ; vif.vars <- vn.VIF.EXOT    ; if (sample == 'whole'){ coef.var.list <- vn.coef.ws.EXOT  ; sign.var.list <- vn.coef.sign.ws.EXOT  } else if (sample == "boot"){ coef.var.list <- vn.coef.bs.EXOT  } else if (sample == "train"){ coef.var.list <- vn.coef.train.EXOT  }
     
     } else if ( main.var == pred.var.BW ) {  var.list <-  v.list.BW ; coef.se.var.list <- vns.coef.se.ws.BW  ; vif.vars <- vn.VIF.bw    ; if (sample == 'whole'){ coef.var.list <- vns.coef.ws.BW  ; sign.var.list <- vns.coef.sign.ws.BW  } else if (sample == "boot"){ coef.var.list <- vns.coef.bs.BW  } else if (sample == "train"){ coef.var.list <- vns.coef.train.BW  }
     } else if ( main.var == pred.var.MBW) {  var.list <-  v.list.MBW ; coef.se.var.list <- vns.coef.se.ws.MBW  ; vif.vars <- vn.VIF.mbw    ; if (sample == 'whole'){ coef.var.list <- vns.coef.ws.MBW ; sign.var.list <- vns.coef.sign.ws.MBW  } else if (sample == "boot"){ coef.var.list <- vns.coef.bs.MBW  } else if (sample == "train"){ coef.var.list <- vns.coef.train.MBW  }
