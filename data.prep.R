@@ -196,6 +196,10 @@ d[  (  d$Stage.harmonized ==  "adult.male.castrate"  | d$Stage.harmonized ==  "g
 d[  !(  d$Stage.harmonized ==  "adult.male.castrate"  | d$Stage.harmonized ==  "growing.male.castrate"   ) & !is.na(d$Stage.harmonized) , 'is_castrate' ] <-  FALSE
 
 
+d$is.exotic <- NA
+d[ d$breed.type == 2 &  !is.na(d$breed.type) , 'is.exotic'] <- TRUE
+d[ d$breed.type == 1 &  !is.na(d$breed.type) , 'is.exotic'] <- FALSE
+
 
 table(  d [ d$is.male & d$breed.type %in% breed.indig & !is.na(d$breed.type) , 'is_castrate']  )
 table(  d [ d$is.male & d$breed.type %in% breed.cbred & !is.na(d$breed.type) , 'is_castrate']  )
@@ -277,14 +281,21 @@ d.reg.in[d.reg.in$DM_digest >100  & !is.na(d.reg.in$DM_digest) , 'DM_digest'] <-
 d.reg.in[d.reg.in$OM_digest >100  & !is.na(d.reg.in$OM_digest) , 'OM_digest'] <-  (1/10) * d.reg.in[d.reg.in$OM_digest > 100 & !is.na(d.reg.in$OM_digest) , 'OM_digest'] 
 
 
-  
-  
+
+# Variable unit re-definitions
+d.reg.in[   !is.na(d.reg.in$CP_nutrition) , 'CP_nutrition'] <- d.reg.in[   !is.na(d.reg.in$CP_nutrition) , 'CP_nutrition']  / 10
+d.reg.in[   !is.na(d.reg.in$ADF_nutrition) , 'ADF_nutrition'] <- d.reg.in[   !is.na(d.reg.in$ADF_nutrition) , 'ADF_nutrition']  / 10
+d.reg.in[   !is.na(d.reg.in$NDF_nutrition) , 'NDF_nutrition'] <- d.reg.in[   !is.na(d.reg.in$NDF_nutrition) , 'NDF_nutrition']  / 10
+d.reg.in[   !is.na(d.reg.in$EE_nutrition) , 'EE_nutrition'] <- d.reg.in[   !is.na(d.reg.in$EE_nutrition) , 'EE_nutrition']  / 10
+d.reg.in[   !is.na(d.reg.in$Ash_nutrition) , 'Ash_nutrition'] <- d.reg.in[   !is.na(d.reg.in$Ash_nutrition) , 'Ash_nutrition']  / 10
+d.reg.in[   !is.na(d.reg.in$ADL_nutrition) , 'ADL_nutrition'] <- d.reg.in[   !is.na(d.reg.in$ADL_nutrition) , 'ADL_nutrition']  / 10
+
+
   # Variable interaction declarations and re-configurations
   d.reg.in$NDF_x_NDF_digest <- d.reg.in$NDF_digest * d.reg.in$NDF_nutrition
   
-  d.reg.in[ d.reg.in$Species == species.sheep , 'BW_frac_Mat'] <- d.reg.in[ d.reg.in$Species == species.sheep , 'bw_kg']  / 50
-  d.reg.in[ d.reg.in$Species == species.goat, 'BW_frac_Mat'] <- d.reg.in[ d.reg.in$Species == species.goat, 'bw_kg']  / 35
   
+
   d.reg.in[ d.reg.in$Species == species.cattle  & d.reg.in$breed.type == breed.indig, 'BW_frac_Mat'] <- d.reg.in[ d.reg.in$Species == species.cattle & d.reg.in$breed.type == breed.indig , 'bw_kg']  / 300
   d.reg.in[ d.reg.in$Species == species.cattle  & d.reg.in$breed.type == breed.cbred, 'BW_frac_Mat'] <- d.reg.in[ d.reg.in$Species == species.cattle & d.reg.in$breed.type == breed.cbred , 'bw_kg']  / 420 
   
@@ -462,6 +473,9 @@ d.reg.in[d.reg.in$OM_digest >100  & !is.na(d.reg.in$OM_digest) , 'OM_digest'] <-
 } # Data pre-processing
 
 
+
+
+d.reg.in$CP_nutrition
 
 source(  str_c(  settings.dir   ,  'model.specs.R') ) ; source(  'refresh.R') 
 

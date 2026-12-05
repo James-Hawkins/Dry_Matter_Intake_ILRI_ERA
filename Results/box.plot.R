@@ -490,6 +490,7 @@ gg.bp.adg.0 <- gg.bp.generic(   gg.bp.0 ,  d.reg.in , 'adg_kg_day' , y.tit.lwg )
 gg.bp.my.0 <- gg.bp.generic(   gg.bp.0 ,  d.reg.in , 'milk_prod_kg_d' , y.tit.my)
 
 
+# Diet variables
 gg.bp.ndf.0 <- gg.bp.generic(   gg.bp.0 ,  d.reg.in , 'NDF_nutrition' , y.tit.ndf )
 
 
@@ -498,20 +499,24 @@ gg.bp.adf.0 <- gg.bp.generic(   gg.bp.0 ,  d.reg.in , 'ADF_nutrition' , y.tit.ad
 
 gg.bp.cp.0 <- gg.bp.generic(   gg.bp.0 ,  d.reg.in , 'CP_nutrition' , y.tit.cp )
 
-
-gg.bp.ee.0 <- gg.bp.generic(   gg.bp.0 ,  d.reg.in , 'EE_nutrition' , y.tit.ee )
-
 gg.bp.ash.0 <- gg.bp.generic(   gg.bp.0 ,  d.reg.in , 'Ash_nutrition' , y.tit.ash )
+
+
+
+gg.bp.om.d.0 <- gg.bp.generic(   gg.bp.0 ,  d.reg.in , 'OM_digest' , y.tit.OMd  )
+
 
 gg.bp.ndf.d.0 <- gg.bp.generic(   gg.bp.0 ,  d.reg.in , 'NDF_digest' , y.tit.NDFd)
 
 
-gg.bp.adl.0 <- gg.bp.generic(   gg.bp.0 ,  d.reg.in , 'ADL_nutrition' , y.tit.adl )
+#gg.bp.ee.0 <- gg.bp.generic(   gg.bp.0 ,  d.reg.in , 'EE_nutrition' , y.tit.ee )
 
 
-gg.bp.dm.d.0 <- gg.bp.generic(   gg.bp.0 ,  d.reg.in , 'DM_digest' , y.tit.DMd  )
+#gg.bp.adl.0 <- gg.bp.generic(   gg.bp.0 ,  d.reg.in , 'ADL_nutrition' , y.tit.adl )
 
-gg.bp.om.d.0 <- gg.bp.generic(   gg.bp.0 ,  d.reg.in , 'OM_digest' , y.tit.OMd  )
+
+#gg.bp.dm.d.0 <- gg.bp.generic(   gg.bp.0 ,  d.reg.in , 'DM_digest' , y.tit.DMd  )
+
 
 
 } # Gen plots
@@ -524,13 +529,15 @@ gg.bp.om.d.0 <- gg.bp.generic(   gg.bp.0 ,  d.reg.in , 'OM_digest' , y.tit.OMd  
   gg.bp.ndf <- gg.bp.ndf.0  %>%   + theme(  axis.text.x = element_blank())
   gg.bp.adf <- gg.bp.adf.0  %>%   + theme(  axis.text.x = element_blank())
   
-   gg.bp.ash <- gg.bp.ash.0   %>%   + theme(  axis.text.x = element_blank())
-   gg.bp.ee <- gg.bp.ee.0   %>%   + theme(  axis.text.x = element_blank())
-   gg.bp.adl <- gg.bp.adl.0   %>%   + theme(  axis.text.x = element_blank())
-   
+  # gg.bp.ash <- gg.bp.ash.0   %>%   + theme(  axis.text.x = element_blank())
+
+   gg.bp.ash <- gg.bp.ash.0 
    gg.bp.ndf.d <- gg.bp.ndf.d.0   
-   gg.bp.dm.d <- gg.bp.dm.d.0  
    gg.bp.om.d <- gg.bp.om.d.0  
+   
+   # gg.bp.ee <- gg.bp.ee.0   %>%   + theme(  axis.text.x = element_blank())
+   # gg.bp.dm.d <- gg.bp.dm.d.0  
+   #gg.bp.adl <- gg.bp.adl.0   %>%   + theme(  axis.text.x = element_blank())
    
   
   gg.bp.adg <- gg.bp.adg.0 
@@ -546,23 +553,17 @@ gg.bp.nutr.0 <- ggarrange(
 
    gg.bp.ndf
   , gg.bp.adf
-  , gg.bp.adl
-
-  
   , gg.bp.cp
-  , gg.bp.ee
-  , gg.bp.ash
- 
   
+  , gg.bp.ash
   , gg.bp.ndf.d
-  , gg.bp.dm.d 
   , gg.bp.om.d
 
   
-  , nrow = 3
+  , nrow = 2
   , ncol = 3
   
-  , heights = c(1 , 1 , 1.04)
+  , heights = c(1 , 1.04)
   , labels = c(
     
      'a'
@@ -573,9 +574,9 @@ gg.bp.nutr.0 <- ggarrange(
     ,'e'
     ,'f'
     
-    ,'g'
-    ,'h'
-    ,'i'
+  #  ,'g'
+   # ,'h'
+   # ,'i'
     
     )
  , font.label = list(size = 7.25, color = "black", face = "bold")

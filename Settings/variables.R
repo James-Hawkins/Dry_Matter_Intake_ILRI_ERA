@@ -230,10 +230,10 @@ rd.decs.CCC <<- 2
 rd.decs.AIC <<- 0
 rd.decs.VIF <<- 1
 
-rd.decs.int <<- 1
-rd.decs.offs <<- 1
-rd.decs.coefs <<- 2
-rd.decs.SEs <<- 2
+rd.decs.int <<- 2
+rd.decs.offs <<- 2
+rd.decs.coefs <<- 3
+rd.decs.SEs <<- 3
 rd.decs.corr <<- 2
 
 

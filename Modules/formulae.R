@@ -79,15 +79,23 @@ all.x.vars
 x.vars.reg  <- c(
      
   
-  "is.extensive"
+  "is.exotic"
+  , "is.extensive"
   
   # TIER 1 - Animal only 
-  #  , "Met_bw_kg"
+   # , "Met_bw_kg"
    , "bw_kg"   
-  #  ,   "BW_frac_Mat"
+    ,   "BW_frac_Mat"
+  
+  # Daily gain
   
     ,  "adg_kg_day"  
-   #  , "adg_kg_day.sqd"
+    , "adg_kg_day.e25" 
+       , "adg_kg_day.sqt" 
+    , "adg_kg_day.e75" 
+     , "adg_kg_day.sqd" 
+    , "adg_kg_day.cbd" 
+  #    , "adg_kg_day.log" 
  
 
   # If female -- milk yield
@@ -96,7 +104,7 @@ x.vars.reg  <- c(
   
   # TIER 2 - Diet chemical comp.
    , "NDF_nutrition" 
-    , "ADF_nutrition" 
+   # , "ADF_nutrition" 
     ,"CP_nutrition"  
   #   ,"EE_nutrition"  
    ,"Ash_nutrition" 
@@ -147,13 +155,7 @@ x.vars.reg  <- c(
   #   , "Ash_nutrition.cbd" 
   #   , "Ash_nutrition.log" 
   
-  #  , "ADL_nutrition.e25" 
-  #  , "ADL_nutrition.sqt" 
-  #  , "ADL_nutrition.e75" 
-  #   , "ADL_nutrition.sqd" 
-  # , "ADL_nutrition.cbd" 
-  #  , "ADL_nutrition.log" 
-  
+
 
    )
    
@@ -268,6 +270,8 @@ AIC( scope.me)
 } # Formula initialisations
 
 
+
+
 # ~ ------ ~ FORMULA DECLARATIONS
 
 {
@@ -364,18 +368,18 @@ AIC( scope.me)
     
     # Bos indicus
     # MALE -  Castrated
-    ME.mod.4.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg.log  + adg_kg_day  +  adg_kg_day.sqd    )
-    ME.mod.5.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg.log  + adg_kg_day  +  adg_kg_day.sqd    )
-    ME.mod.6.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd    )
+    ME.mod.4.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  NDF_nutrition + CP_nutrition   )
+    ME.mod.5.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  NDF_nutrition + Ash_nutrition  )
+    ME.mod.6.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  Ash_nutrition + CP_nutrition   )
     
     ME.mod.7.bv.Bind.castr.male <- as.formula(  feed_intake_kg_d  ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd +   Ash_nutrition.cbd    )
     ME.mod.8.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~ bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  NDF_nutrition.cbd )
     ME.mod.9.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +   CP_nutrition.cbd  )
     
     # MALE -  Non-castrated
-    ME.mod.4.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  adg_kg_day.sqd   )
-    ME.mod.5.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd     )
-    ME.mod.6.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd    )
+    ME.mod.4.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d  ~  bw_kg  + adg_kg_day  +  NDF_nutrition + CP_nutrition    )
+    ME.mod.5.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  NDF_nutrition + Ash_nutrition    )
+    ME.mod.6.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d ~   bw_kg  + adg_kg_day  +  Ash_nutrition + CP_nutrition  )
     
     ME.mod.7.bv.Bind.non.castr.male <- as.formula(  feed_intake_kg_d  ~   bw_kg  + adg_kg_day  +  adg_kg_day.sqd +   Ash_nutrition.cbd    )
     ME.mod.8.bv.Bind.non.castr.male <- as.formula(   feed_intake_kg_d  ~ bw_kg  + adg_kg_day  +  adg_kg_day.sqd  +  NDF_nutrition.cbd  )
@@ -384,18 +388,18 @@ AIC( scope.me)
     
     
     # FEMALE - lactating
-    ME.mod.4.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day +   NDF_nutrition )  
-    ME.mod.5.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day +   CP_nutrition)
-    ME.mod.6.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day +  Ash_nutrition )
+    ME.mod.4.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day +    NDF_nutrition + CP_nutrition    )
+    ME.mod.5.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day +   NDF_nutrition + Ash_nutrition    )
+    ME.mod.6.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day +   Ash_nutrition + CP_nutrition  )
     
     ME.mod.7.bv.Bind.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat +  adg_kg_day + Ash_nutrition.cbd   )
     ME.mod.8.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + EE_nutrition.cbd  )
     ME.mod.9.bv.Bind.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + NDF_nutrition.cbd  )
     
     # FEMALE - non - lactating
-    ME.mod.4.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day  )
-    ME.mod.5.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day    )
-    ME.mod.6.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day  )
+    ME.mod.4.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day   + NDF_nutrition + CP_nutrition    )
+    ME.mod.5.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day  +   NDF_nutrition + Ash_nutrition    )
+    ME.mod.6.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d ~  BW_frac_Mat +  adg_kg_day +   Ash_nutrition + CP_nutrition  )
     
     ME.mod.7.bv.Bind.non.lact.female <- as.formula(  feed_intake_kg_d  ~  BW_frac_Mat +  adg_kg_day + Ash_nutrition.cbd  )
     ME.mod.8.bv.Bind.non.lact.female <- as.formula(   feed_intake_kg_d  ~ BW_frac_Mat +  adg_kg_day + EE_nutrition.cbd   )
@@ -564,7 +568,7 @@ mod.9.gt.hi.ndf.female <- mod.9.sp.hi.ndf.female
 # ~ ------ ~ DATAFRAME INSERTIONS
 {
 
-if ( formulae.duplicate) {    duplicate.formulae() }  
+duplicate.formulae() 
   
 {
   model.cond <- d.reg.out$mod.class == model.class.GBR
@@ -862,8 +866,6 @@ if (FALSE) {
 } # GOATS
 
 
-
-is.extensive <-  'is.extensive' ; milk.prod <- 'milk_prod_kg_d'
 
 
 for (r in 1:nrow(d.reg.out)){

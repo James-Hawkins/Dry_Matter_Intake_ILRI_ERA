@@ -947,7 +947,7 @@ test <- function(){
 ols.status.variable.range.method <<- function( row.cond ){
   
   
-  # row.cond <-  cnd.bv.Bind.castr.male.pre.ol
+  # row.cond <-  cnd.bv.Btau.non.lact.female.pre.ol
   
 if ( !any(row.cond) ) { return (d.reg.in) }
   
@@ -955,7 +955,7 @@ species <- d.reg.in[ row.cond , 'Species' ][1]
   
 for ( v in 1 : length( vars.outlier.ranges ) ){
   
-  # v <- 1
+  # v <- 3
   
    var <- vars.outlier.ranges[v]
    
@@ -966,7 +966,11 @@ for ( v in 1 : length( vars.outlier.ranges ) ){
    
    
     
-    d.reg.in[  row.cond & ( d.reg.in[, var] > max.value | d.reg.in[, var] < min.value  ) & !is.na(d.reg.in[, var])  , ol.status.range.method.var.name ] <- TRUE
+    d.reg.in[  
+      
+      row.cond & (( d.reg.in[, var] > max.value | d.reg.in[, var] < min.value  ) & !is.na(d.reg.in[, var]) ) 
+      
+      , ol.status.range.method.var.name ] <- TRUE
     
     
 }
@@ -1285,6 +1289,7 @@ return.x.vars <- function(  form.obj , data.set.type ,r ){
     intercept <- d.reg.out[r, vn.coef.ws.intercept]
     offset <- d.reg.out[r, vn.coef.ws.offset]
     
+    coef.GRAZ <-  d.reg.out[r, vn.coef.ws.GRAZ]  
     
     coef.BW.e25 <-  d.reg.out[r, vn.coef.ws.bw.e25] 
     coef.BW.sqt <-  d.reg.out[r, vn.coef.ws.bw.sqt]
@@ -2417,15 +2422,33 @@ gen.dat.out <<- function(){
 duplicate.formulae <<- function(  ){
   
   
-GBR.mod.1.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~ bw_kg   )
-GBR.mod.2.bv.Bind.castr.male <- as.formula(   feed_intake_kg_d ~  bw_kg   + adg_kg_day      )
-GBR.mod.3.bv.Bind.castr.male <- as.formula(  feed_intake_kg_d  ~  bw_kg   + BW_frac_Mat  + adg_kg_day     )
+ME.mod.1.bv.Bind.castr.male <<-  GBR.mod.1.bv.Bind.castr.male <<- as.formula(   feed_intake_kg_d ~ bw_kg   )
+ME.mod.2.bv.Bind.castr.male <<- GBR.mod.2.bv.Bind.castr.male <<- as.formula(   feed_intake_kg_d ~  bw_kg   + adg_kg_day      )
+ME.mod.3.bv.Bind.castr.male <<- GBR.mod.3.bv.Bind.castr.male <<- as.formula(  feed_intake_kg_d  ~  bw_kg   + BW_frac_Mat  + adg_kg_day     )
 
 
-  
+
 GBR.mod.1.bv.Btau.castr.male  <<- GBR.mod.1.bv.Btau.non.castr.male  <<- GBR.mod.1.bv.Bind.non.castr.male  <<- GBR.mod.1.bv.Bind.castr.male  
 GBR.mod.2.bv.Btau.castr.male  <<- GBR.mod.2.bv.Btau.non.castr.male  <<- GBR.mod.2.bv.Bind.non.castr.male  <<- GBR.mod.2.bv.Bind.castr.male 
 GBR.mod.3.bv.Btau.castr.male  <<- GBR.mod.3.bv.Btau.non.castr.male  <<- GBR.mod.3.bv.Bind.non.castr.male  <<- GBR.mod.3.bv.Bind.castr.male 
+
+ME.mod.1.bv.Btau.castr.male  <<- ME.mod.1.bv.Btau.non.castr.male  <<- ME.mod.1.bv.Bind.non.castr.male  <<- GBR.mod.1.bv.Bind.castr.male  
+ME.mod.2.bv.Btau.castr.male  <<- ME.mod.2.bv.Btau.non.castr.male  <<- ME.mod.2.bv.Bind.non.castr.male  <<- GBR.mod.2.bv.Bind.castr.male 
+ME.mod.3.bv.Btau.castr.male  <<- ME.mod.3.bv.Btau.non.castr.male  <<- ME.mod.3.bv.Bind.non.castr.male  <<- GBR.mod.3.bv.Bind.castr.male 
+
+ME.mod.1.bv.Btau.lact.female    <<- ME.mod.1.bv.Bind.lact.female <<- GBR.mod.1.bv.Btau.lact.female    <<- GBR.mod.1.bv.Bind.lact.female  <<-  GBR.mod.1.bv.Bind.castr.male 
+ME.mod.2.bv.Btau.lact.female    <<- ME.mod.2.bv.Bind.lact.female <<- GBR.mod.2.bv.Btau.lact.female    <<- GBR.mod.2.bv.Bind.lact.female <<-  GBR.mod.2.bv.Bind.castr.male 
+ME.mod.3.bv.Btau.lact.female    <<- ME.mod.3.bv.Bind.lact.female <<- GBR.mod.3.bv.Btau.lact.female      <<- GBR.mod.3.bv.Bind.lact.female  <<-  GBR.mod.3.bv.Bind.castr.male 
+
+ME.mod.1.bv.Btau.non.lact.female  <<- ME.mod.1.bv.Bind.non.lact.female <<- GBR.mod.1.bv.Btau.non.lact.female  <<- GBR.mod.1.bv.Bind.non.lact.female <<-  GBR.mod.1.bv.Bind.castr.male 
+ME.mod.2.bv.Btau.non.lact.female  <<- ME.mod.2.bv.Bind.non.lact.female <<- GBR.mod.2.bv.Btau.non.lact.female  <<- GBR.mod.2.bv.Bind.non.lact.female  <<-  GBR.mod.2.bv.Bind.castr.male 
+ME.mod.3.bv.Btau.non.lact.female  <<- ME.mod.3.bv.Bind.non.lact.female <<- GBR.mod.3.bv.Btau.non.lact.female  <<- GBR.mod.3.bv.Bind.non.lact.female  <<-  GBR.mod.3.bv.Bind.castr.male 
+
+
+if ( formulae.duplicate ) { 
+
+
+
 GBR.mod.4.bv.Btau.castr.male  <<- GBR.mod.4.bv.Btau.non.castr.male  <<- GBR.mod.4.bv.Bind.non.castr.male  <<- GBR.mod.4.bv.Bind.castr.male 
 GBR.mod.5.bv.Btau.castr.male  <<- GBR.mod.5.bv.Btau.non.castr.male  <<- GBR.mod.5.bv.Bind.non.castr.male  <<- GBR.mod.5.bv.Bind.castr.male 
 GBR.mod.6.bv.Btau.castr.male  <<- GBR.mod.6.bv.Btau.non.castr.male  <<- GBR.mod.6.bv.Bind.non.castr.male  <<- GBR.mod.6.bv.Bind.castr.male 
@@ -2433,9 +2456,6 @@ GBR.mod.7.bv.Btau.castr.male  <<- GBR.mod.7.bv.Btau.non.castr.male  <<- GBR.mod.
 GBR.mod.8.bv.Btau.castr.male  <<- GBR.mod.8.bv.Btau.non.castr.male  <<- GBR.mod.8.bv.Bind.non.castr.male  <<- GBR.mod.8.bv.Bind.castr.male 
 GBR.mod.9.bv.Btau.castr.male  <<- GBR.mod.9.bv.Btau.non.castr.male  <<- GBR.mod.9.bv.Bind.non.castr.male  <<- GBR.mod.9.bv.Bind.castr.male 
   
-ME.mod.1.bv.Btau.castr.male  <<- ME.mod.1.bv.Btau.non.castr.male  <<- ME.mod.1.bv.Bind.non.castr.male  <<- GBR.mod.1.bv.Bind.castr.male  
-ME.mod.2.bv.Btau.castr.male  <<- ME.mod.2.bv.Btau.non.castr.male  <<- ME.mod.2.bv.Bind.non.castr.male  <<- GBR.mod.2.bv.Bind.castr.male 
-ME.mod.3.bv.Btau.castr.male  <<- ME.mod.3.bv.Btau.non.castr.male  <<- ME.mod.3.bv.Bind.non.castr.male  <<- GBR.mod.3.bv.Bind.castr.male 
 ME.mod.4.bv.Btau.castr.male  <<- ME.mod.4.bv.Btau.non.castr.male  <<- ME.mod.4.bv.Bind.non.castr.male  <<- GBR.mod.4.bv.Bind.castr.male 
 ME.mod.5.bv.Btau.castr.male  <<- ME.mod.5.bv.Btau.non.castr.male  <<- ME.mod.5.bv.Bind.non.castr.male  <<- GBR.mod.5.bv.Bind.castr.male 
 ME.mod.6.bv.Btau.castr.male  <<- ME.mod.6.bv.Btau.non.castr.male  <<- ME.mod.6.bv.Bind.non.castr.male  <<- GBR.mod.6.bv.Bind.castr.male 
@@ -2444,9 +2464,6 @@ ME.mod.8.bv.Btau.castr.male  <<- ME.mod.8.bv.Btau.non.castr.male  <<- ME.mod.8.b
 ME.mod.9.bv.Btau.castr.male  <<- ME.mod.9.bv.Btau.non.castr.male  <<- ME.mod.9.bv.Bind.non.castr.male  <<- GBR.mod.9.bv.Bind.castr.male 
 
 # Lactating female
-ME.mod.1.bv.Btau.lact.female    <<- ME.mod.1.bv.Bind.lact.female <<- GBR.mod.1.bv.Btau.lact.female    <<- GBR.mod.1.bv.Bind.lact.female  
-ME.mod.2.bv.Btau.lact.female    <<- ME.mod.2.bv.Bind.lact.female <<- GBR.mod.2.bv.Btau.lact.female    <<- GBR.mod.2.bv.Bind.lact.female 
-ME.mod.3.bv.Btau.lact.female    <<- ME.mod.3.bv.Bind.lact.female <<- GBR.mod.3.bv.Btau.lact.female      <<- GBR.mod.3.bv.Bind.lact.female 
 ME.mod.4.bv.Btau.lact.female    <<- ME.mod.4.bv.Bind.lact.female <<- GBR.mod.4.bv.Btau.lact.female      <<- GBR.mod.4.bv.Bind.lact.female 
 ME.mod.5.bv.Btau.lact.female    <<- ME.mod.5.bv.Bind.lact.female <<- GBR.mod.5.bv.Btau.lact.female     <<- GBR.mod.5.bv.Bind.lact.female 
 ME.mod.6.bv.Btau.lact.female    <<- ME.mod.6.bv.Bind.lact.female <<- GBR.mod.6.bv.Btau.lact.female     <<- GBR.mod.6.bv.Bind.lact.female 
@@ -2455,9 +2472,6 @@ ME.mod.8.bv.Btau.lact.female    <<- ME.mod.8.bv.Bind.lact.female <<- GBR.mod.8.b
 ME.mod.9.bv.Btau.lact.female    <<- ME.mod.9.bv.Bind.lact.female <<- GBR.mod.9.bv.Btau.lact.female     <<- GBR.mod.9.bv.Bind.lact.female 
 
 # Non - lactating female
-ME.mod.1.bv.Btau.non.lact.female  <<- ME.mod.1.bv.Bind.non.lact.female <<- GBR.mod.1.bv.Btau.non.lact.female  <<- GBR.mod.1.bv.Bind.non.lact.female 
-ME.mod.2.bv.Btau.non.lact.female  <<- ME.mod.2.bv.Bind.non.lact.female <<- GBR.mod.2.bv.Btau.non.lact.female  <<- GBR.mod.2.bv.Bind.non.lact.female  
-ME.mod.3.bv.Btau.non.lact.female  <<- ME.mod.3.bv.Bind.non.lact.female <<- GBR.mod.3.bv.Btau.non.lact.female  <<- GBR.mod.3.bv.Bind.non.lact.female  
 ME.mod.4.bv.Btau.non.lact.female  <<- ME.mod.4.bv.Bind.non.lact.female <<- GBR.mod.4.bv.Btau.non.lact.female  <<- GBR.mod.4.bv.Bind.non.lact.female  
 ME.mod.5.bv.Btau.non.lact.female  <<- ME.mod.5.bv.Bind.non.lact.female <<- GBR.mod.5.bv.Btau.non.lact.female  <<- GBR.mod.5.bv.Bind.non.lact.female   
 ME.mod.6.bv.Btau.non.lact.female  <<- ME.mod.6.bv.Bind.non.lact.female <<- GBR.mod.6.bv.Btau.non.lact.female  <<- GBR.mod.6.bv.Bind.non.lact.female  
@@ -2465,5 +2479,6 @@ ME.mod.7.bv.Btau.non.lact.female  <<- ME.mod.7.bv.Bind.non.lact.female <<- GBR.m
 ME.mod.8.bv.Btau.non.lact.female  <<- ME.mod.8.bv.Bind.non.lact.female <<- GBR.mod.8.bv.Btau.non.lact.female  <<- GBR.mod.8.bv.Bind.non.lact.female   
 ME.mod.9.bv.Btau.non.lact.female  <<- ME.mod.9.bv.Bind.non.lact.female <<- GBR.mod.9.bv.Btau.non.lact.female  <<- GBR.mod.9.bv.Bind.non.lact.female 
 
+}
 
 }

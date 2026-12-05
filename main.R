@@ -410,7 +410,7 @@ if (  mc == model.class.GBR  ){
   ws.intercept.coef.se <- as.numeric(  x.vars.se[ ordered.var.names.Int[1] ]  ) 
   d.reg.out[ mod.vers.form.condition , vn.coef.se.ws.intercept ] <-  round( ws.intercept.coef.se , rd.decs.SEs)
  
-  d.reg.out[ mod.vers.form.condition , vn.coef.sign.ws.intercept ] <- stat.significance( ws.intercept.coef , ws.intercept.coef.se , anim.samp  ,  num.pred.vars , FALSE)
+  d.reg.out[ mod.vers.form.condition , vn.coef.sign.ws.intercept ] <- stat.significance( ws.intercept.coef , ws.intercept.coef.se , total.animal.sample  ,  num.pred.vars , FALSE)
 
   
 

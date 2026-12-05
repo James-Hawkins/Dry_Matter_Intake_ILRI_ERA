@@ -102,7 +102,6 @@ d.reg.in.dont.exclude <- ( d.reg.in.min.vars )
   cnd.bv.Bind.castr.male <- (cnd.bv.Bind.castr.male.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
   cnd.bv.Bind.non.castr.male <- (cnd.bv.Bind.non.castr.male.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
   
-  
   cnd.bv.Btau.castr.male <- (cnd.bv.Btau.castr.male.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
   cnd.bv.Btau.non.castr.male <- (cnd.bv.Btau.non.castr.male.pre.ol &  !(d.reg.in[,ol.status.range.method.var.name]  |  d.reg.in[,ol.status.residual.method.var.name] )  )
   
@@ -465,7 +464,23 @@ for (b in 1 :   n.breeds) {
   d.reg.out[ reg.out.cond.bv.Btau.non.lact.female , vn.total.trt.sample.size ] <- length(unique(d.reg.in[ cnd.bv.Btau.non.lact.female , 'ut.id']))
   
   
+ # Define fraction of mature bodyweight based on 95% percentile bodyweight per strata
+  d.reg.in[  cnd.bv.Bind.castr.male , 'BW_frac_Mat'] <- d.reg.in[  cnd.bv.Bind.castr.male , 'bw_kg']  /  as.numeric( quantile(d.reg.in[  cnd.bv.Bind.castr.male , 'bw_kg'], probs = 0.95) )
+  d.reg.in[  cnd.bv.Bind.non.castr.male , 'BW_frac_Mat'] <- d.reg.in[  cnd.bv.Bind.non.castr.male , 'bw_kg']  /  as.numeric( quantile(d.reg.in[  cnd.bv.Bind.non.castr.male , 'bw_kg'], probs = 0.95) )
+  
+  
+  d.reg.in[  cnd.bv.Btau.castr.male , 'BW_frac_Mat'] <- d.reg.in[  cnd.bv.Btau.castr.male , 'bw_kg']  /  as.numeric( quantile(d.reg.in[  cnd.bv.Btau.castr.male , 'bw_kg'], probs = 0.95) )
+  d.reg.in[  cnd.bv.Btau.non.castr.male , 'BW_frac_Mat'] <- d.reg.in[  cnd.bv.Btau.non.castr.male , 'bw_kg']  /  as.numeric( quantile(d.reg.in[  cnd.bv.Btau.non.castr.male , 'bw_kg'], probs = 0.95) )
+  
+  d.reg.in[  cnd.bv.Bind.lact.female , 'BW_frac_Mat'] <- d.reg.in[  cnd.bv.Bind.lact.female , 'bw_kg']  /  as.numeric( quantile(d.reg.in[  cnd.bv.Bind.lact.female , 'bw_kg'], probs = 0.95) )
+  d.reg.in[  cnd.bv.Bind.non.lact.female, 'BW_frac_Mat'] <- d.reg.in[  cnd.bv.Bind.non.lact.female, 'bw_kg']  /  as.numeric( quantile(d.reg.in[  cnd.bv.Bind.non.lact.female , 'bw_kg'], probs = 0.95) )
+  
+  
+  d.reg.in[   cnd.bv.Btau.lact.female , 'BW_frac_Mat'] <- d.reg.in[   cnd.bv.Btau.lact.female, 'bw_kg']  /  as.numeric( quantile(d.reg.in[   cnd.bv.Btau.lact.female , 'bw_kg'], probs = 0.95) )
+  d.reg.in[    cnd.bv.Btau.non.lact.female , 'BW_frac_Mat'] <- d.reg.in[    cnd.bv.Btau.non.lact.female , 'bw_kg']  /  as.numeric( quantile(d.reg.in[    cnd.bv.Btau.non.lact.female , 'bw_kg'], probs = 0.95) )
+  
 
+  
   
   # Sample sizes
   for ( r in 1:nrow(d.reg.out)) {

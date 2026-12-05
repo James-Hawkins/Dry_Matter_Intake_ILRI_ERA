@@ -35,8 +35,8 @@ all.vars <- c( pred.vars , c(y.var.reg))
 
 vars.outlier.ranges <<- c(
   
-   'is.extensive'
- , 'bw_kg'
+ #  'is.extensive'
+ 'bw_kg'
   , 'feed_intake_kg_d'
   
   
@@ -44,12 +44,12 @@ vars.outlier.ranges <<- c(
   , 'ADF_nutrition'
   
   , 'CP_nutrition'
-  , 'EE_nutrition'
+ # , 'EE_nutrition'
   , 'Ash_nutrition'
   
   , 'adg_kg_day'
   
-  , 'ADL_nutrition'
+#  , 'ADL_nutrition'
   , 'DM_digest'
   , 'OM_digest'
   , 'DM_digest'

@@ -83,7 +83,7 @@ if (   r.count == 1   ){    dat.out <- gen.dat.out()        }
       
       if (  nrow(  dat.row ) == 0 ) { next}
       
-     # dat.row <-    dat.row[1,]
+     dat.row <-    dat.row[1,]
       
      
       mc <- dat.row$mod.class
@@ -94,7 +94,7 @@ if (   r.count == 1   ){    dat.out <- gen.dat.out()        }
       
       
       
-      dat.out[ r.count  ,'mod.id'] <- gen.gg.model.label(  b, p, sx ,    tier.rank , cur.mod , mc , TRUE)
+      dat.out[ r.count  ,'mod.id'] <- gen.gg.model.label(  b , p, sx ,    tier.rank , cur.mod , mc , TRUE)
       dat.out[ r.count  , 'mod.class'  ] <-  dat.row$mod.class
       
       dat.out[ r.count  , 'expmnt.samp.size'  ] <- dat.row[, 'Total.exp.sample']

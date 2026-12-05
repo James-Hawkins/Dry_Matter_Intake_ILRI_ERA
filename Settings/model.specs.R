@@ -37,7 +37,7 @@ fold.by.exp <<- TRUE
 
 
 # GBR compute SEs
-compute.GBR.SEs <<-   TRUE ; num.boostraps <<- 9  # Bootstraps must be sufficiently high, e.g. > 20
+compute.GBR.SEs <<-   TRUE ; num.boostraps <<- 3  # Bootstraps must be sufficiently high, e.g. > 20
 
 # GBR report SEs in coefficients table (excel file)
 report.GBR.stability <<- FALSE
@@ -106,27 +106,26 @@ remove.outliers.range.method <<- TRUE
 remove.outliers.residual.method <<- TRUE
 
 
-cutoff.ol.s.residual.method <<- 2.75 # Number of standard deviations in regression residual for which higher values get omitted from sample
+cutoff.ol.s.residual.method <<- 7.5 # Number of standard deviations in regression residual for which higher values get omitted from sample
 
 outlier.range.minimum.sr <<- c(
-0
-,5
+
+5
   , 0.4
   , 50
   ,80
 ,0
 ,0
-,0
-,-2000
-,0
+
+,-2000 # adg
 ,0
 ,0
 ,0
 )
 
 outlier.range.maximum.sr <<- c(
-  1
-  , 120
+  
+   120
   ,12
   , 900
   , 500
@@ -134,47 +133,42 @@ outlier.range.maximum.sr <<- c(
   , 300
   ,300
   ,2000
-  ,0
+ 
  ,0
  ,0
  ,0
 )
 
 #' ordering
-#vars.outlier.ranges
+#  vars.outlier.ranges
 
 
 # Bovines
 outlier.range.minimum.bv <<- c(
-  0
-  , 5 #'  BW in kg
+5 #'  BW in kg
   , 1.2 #''feed_intake_kg_d'
-  , 50 #' 'NDF_nutrition'
+  , 5.0 #' 'NDF_nutrition'
   , 0.0 #'  'ADF_nutrition'
-  , 50 #'  'CP_nutrition'
-  , 0 #'  ether extract
-  , 3 #'  Ash
-  , -2.000
-  , 0
+  , 1.0 #'  'CP_nutrition'
+  , .3 #'  Ash
+  , -2.500
   , 0
   , 0
   , 0
 )
 
 outlier.range.maximum.bv <<- c(
-  1
-  ,600 #'  BW in kg
+  
+  600 #'  BW in kg
   , 30 #''feed_intake_kg_d'
-  , 800 #' 'NDF_nutrition'
-  ,  750 #'  'ADF_nutrition'
-  , 350 #'  'CP_nutrition'
-  , 65 #'  ether extract
-  , 300 #'  Ash
-  , 2.000
-  , 1000 #' Digestibility
-  , 1000 #' Digestibility
-  , 1000 #' Digestibility
-  , 1000
+  , 90 #' 'NDF_nutrition'
+  ,  90 #'  'ADF_nutrition'
+  , 47 #'  'CP_nutrition'
+  , 30 #'  Ash
+  , 2.500
+  , 100 #' Digestibility
+  , 100 #' Digestibility
+  , 100
 )
 
 
