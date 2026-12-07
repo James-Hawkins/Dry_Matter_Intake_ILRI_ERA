@@ -12,6 +12,48 @@ listify <<- function( d ){
 }
 
 
+get.rounded.char <<- function( number , rd){
+  
+  # test: number <- c(1,2,2,2,NA)  ; rd <- 2
+  
+  if (length(number) ==1  ){
+    
+    if ( is.na(number)) { return (NA) }
+    
+  if (rd == 1) { return ( sprintf(  "%.1f"  ,number )  )}
+  if (rd == 2) { return ( sprintf(  "%.2f"  ,number )  )}
+  if (rd == 3) { return ( sprintf(  "%.3f"  ,number )  )}
+  if (rd == 4) { return ( sprintf(  "%.4f"  ,number )  )}
+  if (rd == 5) { return ( sprintf(  "%.5f"  ,number )  )}
+    
+  }
+  
+  if (   length(number)> 1   ){
+    
+    return.obj <- c()
+    
+    for ( e in 1:length(number)){
+      
+
+      if ( is.na(number[e])  ) {return.obj[e] <- NA ; next}
+        
+      if (rd == 1) {    return.obj[e] <- sprintf(  "%.1f"  ,number[e] )  }
+      if (rd == 2) {    return.obj[e] <- sprintf(  "%.2f"  ,number[e] )    }
+      if (rd == 3) { return.obj[e] <- sprintf(  "%.3f"  ,number[e] )  }
+      if (rd == 4) {return.obj[e] <- sprintf(  "%.4f"  ,number[e] )  }
+      if (rd == 5) { return.obj[e] <- sprintf(  "%.5f"  ,number[e] )  }
+      
+      
+    }
+    
+    
+  }
+  
+  
+  return (   return.obj  )
+}
+
+
 de.listify <<- function( d ){
   
   return (  d[[1]] )
@@ -1959,29 +2001,6 @@ extract.ordered.vars <<- function( variable , model , mc){
   } else { var.names.ordered[7] <- NA }
   
   return (    var.names.ordered   )
-  
-}
-
-
-rev.tform.y <<- function(form.lhs , ws.predicted){
-  
-  test <- function(){
-    
-    form.lhs <<- form.lhs 
-    ws.predicted <<- ws.predicted
-    
-  }
-  
-  if ( str_detect( form.lhs , '.log' )  ){  ws.predicted.r.tformed <<- base.nat.log.e  ^ ws.predicted  }
-  if ( str_detect( form.rhs , '.e25' )  ){  ws.predicted.r.tformed <<- ws.predicted ^ (1/.25) }
-  if ( str_detect( form.rhs , '.sqt' )  ){  ws.predicted.r.tformed <<- ws.predicted ^ (1/.5) }
-  if ( str_detect( form.rhs , '.e75' )  ){  ws.predicted.r.tformed <<- ws.predicted ^ (1/.75) }
-  if ( str_detect( form.rhs , '.sqd' )  ){  ws.predicted.r.tformed <<- ws.predicted ^ (1/.25) }
-  if ( str_detect( form.rhs , '.cbd' )  ){  ws.predicted.r.tformed <<- ws.predicted ^ (1/.25) }
-  if ( str_detect( form.rhs , '.recip' )  ){  ws.predicted.r.tformed <<- 1 / ws.predicted }
-  
-  
-  return (  ws.predicted.r.tformed  )
   
 }
 

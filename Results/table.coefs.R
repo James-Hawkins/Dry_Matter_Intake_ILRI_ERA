@@ -113,54 +113,59 @@ if (   r.count == 1   ){    dat.out <- gen.dat.out()        }
         
         
         
-        coef.GRAZ <- round( dat.row[,  vn.coef.ws.GRAZ  ] , rd.decs.coefs)
-        coef.EXOT <- round( dat.row[,  vn.coef.ws.EXOT  ] , rd.decs.coefs)
+        coef.GRAZ <- get.rounded.char(  dat.row[,  vn.coef.ws.GRAZ  ] ,rd.decs.coefs )
+        coef.EXOT <- get.rounded.char(  dat.row[,  vn.coef.ws.EXOT  ] ,rd.decs.coefs )
         
+        
+   
         # extract coefs by variable category
-        coefs.BW <- round( dat.row[,  vns.coef.ws.BW[c(1:num.transfs)]   ] , rd.decs.coefs)
-        coefs.MBW <- round( dat.row[,  vns.coef.ws.MBW[c(1:num.transfs)]   ] , rd.decs.coefs)
-        coefs.ADG <- round( dat.row[,  vns.coef.ws.ADG[c(1:num.transfs)]   ] , rd.decs.coefs)
-        coefs.BW_fM <- round( dat.row[,  vns.coef.ws.BW_fM[c(1:num.transfs)]   ] , rd.decs.coefs)
-        coefs.MY <- round( dat.row[,  vns.coef.ws.MY[c(1:num.transfs)]   ] , rd.decs.coefs)
+        coefs.BW <-  get.rounded.char(  dat.row[,  vns.coef.ws.BW[c(1:num.transfs)]   ]  ,rd.decs.coefs )
+        coefs.MBW <-  get.rounded.char(  dat.row[,  vns.coef.ws.MBW[c(1:num.transfs)]   ]  ,rd.decs.coefs )
+        coefs.ADG <-  get.rounded.char(  dat.row[,  vns.coef.ws.ADG[c(1:num.transfs)]   ]  ,rd.decs.coefs )
+        coefs.BW_fM <-  get.rounded.char(  dat.row[,  vns.coef.ws.BW_fM[c(1:num.transfs)]   ]  ,rd.decs.coefs )
+        coefs.MY <-  get.rounded.char(  dat.row[,  vns.coef.ws.MY[c(1:num.transfs)]   ]  ,rd.decs.coefs )
         
-        coefs.NDF <- round( dat.row[,  vns.coef.ws.NDF[c(1:num.transfs)]   ] ,rd.decs.coefs)
-        coefs.ADF <- round( dat.row[,  vns.coef.ws.ADF[c(1:num.transfs)]   ] , rd.decs.coefs)
-        coefs.CP <- round( dat.row[,  vns.coef.ws.CP[c(1:num.transfs)]   ] , rd.decs.coefs)
-        coefs.EE <- round( dat.row[,  vns.coef.ws.EE[c(1:num.transfs)]   ] , rd.decs.coefs)
-        coefs.Ash <- round( dat.row[,  vns.coef.ws.Ash[c(1:num.transfs)]   ] , rd.decs.coefs)
-        coefs.ADL <- round( dat.row[,  vns.coef.ws.ADL[c(1:num.transfs)]   ] , rd.decs.coefs)
+        
+        coefs.NDF <-    get.rounded.char(  dat.row[,  vns.coef.ws.NDF[c(1:num.transfs)]   ]  ,rd.decs.coefs )
+        coefs.ADF <-  get.rounded.char(  dat.row[,  vns.coef.ws.ADF[c(1:num.transfs)]   ]  ,rd.decs.coefs )
+        coefs.CP <-  get.rounded.char(  dat.row[,  vns.coef.ws.CP[c(1:num.transfs)]   ]  ,rd.decs.coefs )
+        coefs.EE <- get.rounded.char(  dat.row[,  vns.coef.ws.EE[c(1:num.transfs)]   ]  ,rd.decs.coefs )
+        coefs.Ash <-  get.rounded.char(  dat.row[,  vns.coef.ws.Ash[c(1:num.transfs)]   ]  ,rd.decs.coefs )
+        coefs.ADL <-  get.rounded.char(  dat.row[,  vns.coef.ws.ADL[c(1:num.transfs)]   ]  ,rd.decs.coefs )
         
 
-        coefs.NDF.d <- round( dat.row[,  vns.coef.ws.NDF_Dig[c(1:num.transfs)]   ] , rd.decs.coefs)
-        coefs.OM.d <- round( dat.row[,  vns.coef.ws.OM_Digest[c(1:num.transfs)]   ] , rd.decs.coefs)
-        coefs.DM.d <- round( dat.row[,  vns.coef.ws.DM_Digest[c(1:num.transfs)]   ] , rd.decs.coefs)
+        coefs.NDF.d <-  get.rounded.char(  dat.row[,  vns.coef.ws.NDF_Dig[c(1:num.transfs)]   ]  ,rd.decs.coefs )
+        coefs.OM.d <-  get.rounded.char(  dat.row[,  vns.coef.ws.OM_Digest[c(1:num.transfs)]   ]  ,rd.decs.coefs )
+        coefs.DM.d <-  get.rounded.char(  dat.row[,  vns.coef.ws.DM_Digest[c(1:num.transfs)]   ]  ,rd.decs.coefs )
         
         
         # extract standard errors by variable category
-        intercept.se <- round( dat.row[,vn.coef.se.ws.intercept] , rd.decs.int)
-        offset.se <- round( dat.row[,vn.coef.se.ws.offset ] , rd.decs.offs)
+        intercept.se <- get.rounded.char(  dat.row[,  vn.coef.se.ws.intercept]    ,rd.decs.int )
+        offset.se <- get.rounded.char(  dat.row[,  vn.coef.se.ws.offset]    ,rd.decs.offs )
         
-        coef.se.GRAZ <- round( dat.row[,  vn.coef.se.ws.GRAZ  ] , rd.decs.coefs)
-        coef.se.EXOT <- round( dat.row[,  vn.coef.se.ws.EXOT  ] , rd.decs.coefs)
+        coef.se.GRAZ <- get.rounded.char(  dat.row[,  vn.coef.se.ws.GRAZ]    ,rd.decs.offs )
         
-        coefs.se.BW <- round( dat.row[,  vns.coef.se.ws.BW[c(1:num.transfs)]   ] , rd.decs.coefs)
-        coefs.se.MBW <- round( dat.row[,  vns.coef.se.ws.MBW[c(1:num.transfs)]   ] , rd.decs.coefs)
-        coefs.se.ADG <- round( dat.row[,  vns.coef.se.ws.ADG[c(1:num.transfs)]   ] , rd.decs.coefs)
-        coefs.se.BW_fM <- round( dat.row[,  vns.coef.se.ws.BW_fM[c(1:num.transfs)]   ] , rd.decs.coefs)
-        coefs.se.MY <- round( dat.row[,  vns.coef.se.ws.MY[c(1:num.transfs)]   ] , rd.decs.coefs)
-        
-        coefs.se.NDF <- round( dat.row[,  vns.coef.se.ws.NDF[c(1:num.transfs)]   ] , rd.decs.coefs)
-        coefs.se.ADF <- round( dat.row[,  vns.coef.se.ws.ADF[c(1:num.transfs)]   ] , rd.decs.coefs)
-        coefs.se.CP <- round( dat.row[,  vns.coef.se.ws.CP[c(1:num.transfs)]   ] , rd.decs.coefs)
-        coefs.se.EE <- round( dat.row[,  vns.coef.se.ws.EE[c(1:num.transfs)]   ] , rd.decs.coefs)
-        coefs.se.Ash <- round( dat.row[,  vns.coef.se.ws.Ash[c(1:num.transfs)]   ] , rd.decs.coefs)
-        coefs.se.ADL <- round( dat.row[,  vns.coef.se.ws.ADL[c(1:num.transfs)]   ] , rd.decs.coefs)
+        coef.se.EXOT <- get.rounded.char(  dat.row[,  vn.coef.se.ws.EXOT]    ,rd.decs.offs )
         
         
-        coefs.se.NDF.d <- round( dat.row[,  vns.coef.se.ws.NDF_Dig[c(1:num.transfs)]   ] , rd.decs.coefs)
-        coefs.se.OM.d <- round( dat.row[,  vns.coef.se.ws.OM_Dig[c(1:num.transfs)]   ] , rd.decs.coefs)
-        coefs.se.DM.d <- round( dat.row[,  vns.coef.se.ws.DM_Dig[c(1:num.transfs)]   ] , rd.decs.coefs)
+        coefs.se.BW <-  get.rounded.char(  dat.row[, vns.coef.se.ws.BW[c(1:num.transfs)] ]     ,rd.decs.offs )
         
+        coefs.se.MBW <-  get.rounded.char(  dat.row[,vns.coef.se.ws.MBW[c(1:num.transfs)]  ]     ,rd.decs.offs )
+        coefs.se.ADG <- get.rounded.char(  dat.row[,vns.coef.se.ws.ADG[c(1:num.transfs)]  ]     ,rd.decs.offs )
+        coefs.se.BW_fM <- get.rounded.char( dat.row[, vns.coef.se.ws.BW_fM[c(1:num.transfs)] ]      ,rd.decs.offs )
+        coefs.se.MY <- get.rounded.char(  dat.row[,vns.coef.se.ws.MY[c(1:num.transfs)]  ]     ,rd.decs.offs )
+        
+        coefs.se.NDF <- get.rounded.char(  dat.row[,vns.coef.se.ws.NDF[c(1:num.transfs)]  ]     ,rd.decs.offs )
+        coefs.se.ADF <- get.rounded.char(  dat.row[,vns.coef.se.ws.ADF[c(1:num.transfs)]  ]     ,rd.decs.offs )
+        coefs.se.CP <- get.rounded.char(  dat.row[,vns.coef.se.ws.CP[c(1:num.transfs)]   ]    ,rd.decs.offs )
+        coefs.se.EE <- get.rounded.char(  dat.row[,vns.coef.se.ws.EE[c(1:num.transfs)]   ]    ,rd.decs.offs )
+        coefs.se.Ash <- get.rounded.char( dat.row[, vns.coef.se.ws.Ash[c(1:num.transfs)]  ]     ,rd.decs.offs )
+        coefs.se.ADL <- get.rounded.char( dat.row[, vns.coef.se.ws.ADL[c(1:num.transfs)]  ]     ,rd.decs.offs )
+        
+        
+        coefs.se.NDF.d <- get.rounded.char(  dat.row[,vns.coef.se.ws.NDF_Dig[c(1:num.transfs)]  ]     ,rd.decs.offs )
+        coefs.se.OM.d <- get.rounded.char(  dat.row[,vns.coef.se.ws.OM_Dig[c(1:num.transfs)]   ]    ,rd.decs.offs )
+        coefs.se.DM.d <- get.rounded.char( dat.row[, vns.coef.se.ws.DM_Dig[c(1:num.transfs)]  ]     ,rd.decs.offs )
         
         # EXTRACT SIGNIFICANCE BY VARIABLE CATEGORY
         intercept.sign <- dat.row[,vn.coef.sign.ws.intercept] 
@@ -369,10 +374,14 @@ for (v in 1 : num.transfs ){  if (  is.na( coefs.DM.d[v] ) ) {   next } else {  
             if (  !is.na(intercept) & !is.na(intercept.se ) )   {  form.offset <- str_c( ' + ' , offset , '(', offset.se , ')'  )    } 
             if (  is.na(intercept) | is.na(intercept.se ) )   { form.offset <- str_c( offset , '(', offset.se , ')'  )    } 
             
-          } else { form.offset  <- ''}}
+          } else { form.offset  <- ''}
+          
+          
+          form.str <- str_c( form.str ,    form.offset   ) 
+          }
            
 
-            form.str <- str_c( form.str ,    form.offset   ) 
+            
            
          
         

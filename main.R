@@ -3,15 +3,9 @@
 
 source.all() # Refresh - reload all workspace components
 
-
 CV.prep() # Prepare data frame to store k-fold CV results
 
-
 formulae.defs() # Define formulae
-
-d.reg.out$sex
-
-colnames( d.reg.out)
 
 
 for ( r in 1 : (  nrow(d.reg.out.null)  )  ){
@@ -330,7 +324,7 @@ if ( k == n.folds ){
   
   
 form.lhs <- as.character(formula[[2]])
-ws.observed.tformd <-  all.data[,  form.lhs  ] 
+ws.observed <-  all.data[,  form.lhs  ] 
   
 
 # Estimate model on entire sample (all folds/observations)
@@ -432,27 +426,17 @@ if (  random.exp.int ){  ws.predicted <- predict.manual( formula , all.data ,  w
 if ( !random.exp.int & mc != model.class.ME ){  ws.predicted <- as.numeric(  predict(ws.model , newdata = all.data )  )          } 
 if ( !random.exp.int & mc == model.class.ME ){  ws.predicted <- as.numeric(  predict(ws.model , newdata = all.data , re.form = NA))         } # For now leave as zero until this approach is made robust to ME model
 
-
-if ( y.var.reg != form.lhs ){ ws.predicted.base <-  as.numeric(rev.tform.y(form.lhs , ws.predicted)) } else {
-  
-  ws.predicted.base <-  ws.predicted 
-}
-  
 d.reg.out[ mod.vers.form.condition , vn.ws.predicted] <- listify( ws.predicted ) 
-d.reg.out[ mod.vers.form.condition , vn.ws.predicted.base ] <- listify( ws.predicted.base ) 
 
 
+ws.observed <- all.data[,y.var.reg]
+d.reg.out[ mod.vers.form.condition ,  vn.ws.observed ] <- listify( ws.observed )
 
-ws.observed.base <- all.data[,y.var.reg]
-d.reg.out[ mod.vers.form.condition ,  vn.ws.observed ] <- listify( ws.observed.base )
-
-
-ws.residuals  <- ws.predicted.base  - ws.observed.base
+ws.residuals  <- ws.predicted  - ws.observed
 d.reg.out[ mod.vers.form.condition ,  vn.ws.residuals  ] <- listify(ws.residuals )
 d.reg.out[ mod.vers.form.condition , vn.ws.rms.residuals] <- listify( sqrt(ws.residuals^2) )
 
 # Performance metrics
-
 
 
 # Non-weighted
@@ -461,7 +445,7 @@ d.reg.out[mod.vers.form.condition, vn.ws.RMSE ] <-  de.listify( gen.eval.metrics
 d.reg.out[mod.vers.form.condition, vn.ws.nRMSE ] <-  de.listify( gen.eval.metrics( ws.model  , mc,formula ,   all.data , test.data[,y.var.reg]  , all.ids , all.ids.exmt , ws.model.offset , 'whole' , r)[[3]] )  
 d.reg.out[mod.vers.form.condition, vn.ws.AIC ] <- round( AIC(  ws.model) , rd.decs.AIC )
 
-ccc <- CCC(  as.numeric(ws.predicted.base )  ,  as.numeric(all.data[,y.var.reg] )  , ci = "z-transform", conf.level = 0.95, na.rm = FALSE)
+ccc <- CCC(  as.numeric(ws.predicted )  ,  as.numeric(all.data[,y.var.reg] )  , ci = "z-transform", conf.level = 0.95, na.rm = FALSE)
 d.reg.out[mod.vers.form.condition, vn.ws.CCC ] <- round( ccc$rho.c$est  , rd.decs.CCC )
 
 

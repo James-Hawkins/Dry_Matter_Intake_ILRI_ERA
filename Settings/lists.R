@@ -402,7 +402,6 @@ variable.names.sub.sample <- c(
     , vns.coef.ws.BW 
     ,  vns.coef.ws.MBW
     ,  vns.coef.ws.BW_fM
-    ,  vns.coef.ws.BW_fM
     
     ,  vns.coef.ws.ADG
     ,  vns.coef.ws.MY
@@ -1043,16 +1042,15 @@ variable.names.sub.sample <- c(
     
     ,vns.coef.bs.NDF
     ,vns.coef.bs.ADF
-    
+
     ,vns.coef.bs.CP
     
     ,vns.coef.bs.EE
     ,vns.coef.bs.Ash
-    ,vns.coef.bs.NDF_Dig
-    
     ,vns.coef.bs.EE
     ,vns.coef.bs.Ash
     ,vns.coef.bs.ADL
+    ,vns.coef.bs.NDF_Dig
     ,vns.coef.bs.OM_Dig
     ,vns.coef.bs.DM_Dig
     ,vns.coef.bs.DM
