@@ -3,13 +3,13 @@
 LR.only <<- TRUE # True if only working on large ruminants 
 
 merge.sexes <<- FALSE # Do you merge both male and female (if yes, set n.sexes to 1)
-merge.breeds <<- TRUE # Do you merge both Indigenous (Bos indicus) and exotic (crossbred/purebred Bos taurus)
+merge.breeds <<- FALSE # Do you merge both Indigenous (Bos indicus) and exotic (crossbred/purebred Bos taurus)
 
 # Sub-samples
 n.species <<- 1 # number of species (i.e. sheep, goat, cattle)
 n.phys.stat <<- 2
 n.sexes <<- 2 # number of sexes (i.e. male, female)
-n.breeds <<- 1 # number of breed types 
+n.breeds <<- 2 # number of breed types 
 
 
 
